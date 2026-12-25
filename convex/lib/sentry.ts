@@ -41,7 +41,8 @@ export async function reportError(err: unknown, tags: SentryTags): Promise<void>
     const Sentry = await sentryReady();
     if (!Sentry) return;
     Sentry.captureException(err, { tags });
-    await Sentry.flush(2000);
+    const sent = await Sentry.flush(2000);
+    console.log(`sentry: ${sent ? "sent" : "flush timed out"} (step ${tags.step})`);
   } catch {
     // reporting must never break the step
   }
