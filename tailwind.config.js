@@ -1,77 +1,38 @@
 /** @type {import('tailwindcss').Config} */
+// Tokens live in src/styles/tokens.css (docs/04 §1); Tailwind maps them to utilities.
 export default {
-  darkMode: "selector",
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
-  safelist: ["dark"],
-  prefix: "",
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        sm: "1000px",
-      },
-    },
+    screens: { sm: "480px", md: "768px", lg: "1024px", xl: "1280px" },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
+        paper: "var(--paper)",
+        card: "var(--card)",
+        ink: { DEFAULT: "var(--ink)", soft: "var(--ink-soft)" },
+        tag: { DEFAULT: "var(--tag)", deep: "var(--tag-deep)" },
+        sage: { DEFAULT: "var(--sage)", deep: "var(--sage-deep)" },
+        strike: "var(--strike)",
+        collar: "var(--collar)",
+        cork: "var(--cork)",
+        edge: "var(--card-edge)",
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+      fontFamily: {
+        display: ['"Fraunces"', "Georgia", "serif"],
+        body: ['"Atkinson Hyperlegible"', "system-ui", "sans-serif"],
+        hand: ['"Kalam"', '"Comic Sans MS"', "cursive"],
       },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
+      fontSize: {
+        xs: ["14px", { lineHeight: "1.5" }],
+        sm: ["16px", { lineHeight: "1.5" }],
+        base: ["18px", { lineHeight: "1.5" }],
+        lg: ["22px", { lineHeight: "1.4" }],
+        xl: ["28px", { lineHeight: "1.2" }],
+        "2xl": ["40px", { lineHeight: "1.1" }],
+        "3xl": ["64px", { lineHeight: "1.05" }],
+        "4xl": ["96px", { lineHeight: "1" }],
       },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-      },
+      borderRadius: { card: "var(--radius-card)" },
+      boxShadow: { card: "var(--shadow-card)", lift: "var(--shadow-lift)" },
     },
   },
   plugins: [require("tailwindcss-animate")],

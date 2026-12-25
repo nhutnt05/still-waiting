@@ -9,11 +9,11 @@
 - **Convex deployment:** https://third-koala-339.convex.cloud (dev)
 - **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter
 - **Partner stack:** convex, firecrawl, anchorbrowser
-- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, convex-test
+- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, convex-test
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T12:42:00Z
+- **Last updated:** 2026-12-25T13:10:00Z
 
 ## Partner evidence
 
@@ -60,3 +60,14 @@ Ran a real Shelterluv listing through the deployed pipeline end to end: Firecraw
 the intake date and the shelter's no-cats / no-dogs / heartworm tags came from Shelterluv, and the
 card was ready in about 30 seconds. Shelter names now drop the page-title suffix
 (`convex/ingest/shelterluv.ts`).
+Built the home page and the live pipeline view as a handwritten kennel card on a cork board. The
+wall of long-stay dogs is a realtime query; each card has a live days-waiting counter computed by
+the same code the server uses. Three sample buttons run real saved listings through the same
+workflow. While a dog is being written, the page follows the job row: steps tick off, the photo
+and counter appear early, sentences arrive one by one, and rejected ones are struck through in red
+with the reason (`src/`, `convex/samples.ts`, `convex/fixtures.ts`, `convex/jobs.ts`).
+Pasting a non-listing page (example.com) published a made-up dog, because each invented sentence
+quoted a real but unrelated line. Added a deterministic gate that refuses pages without dog words,
+and a verifier rule that a sentence must share a word with its own quote. The rule removes all four
+invented lines and keeps every one of the 36 real sentences on the dev deployment; 130 tests pass
+(`convex/lib/listingGate.ts`, `convex/lib/verify.ts`, `tests/listingGate.test.ts`).

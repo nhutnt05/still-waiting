@@ -1,0 +1,19 @@
+/* Design tokens (docs/04 §1): a handwritten kennel card pinned to a warm cork board. */
+:root {
+  --paper: #f6f0e6;
+  --card: #fffcf7;
+  --ink: #2a2420;
+  --ink-soft: #6b5f57;
+  --tag: #e8743b;
+  --tag-deep: #c25621;
+  --sage: #6f8f72;
+  --sage-deep: #4d6b50;
+  --strike: #c8423b;
+  --collar: #3d5a80;
+  --cork: #d9b98e;
+  --card-edge: #e9dfd0;
+
+  --shadow-card: 0 1px 0 var(--card-edge), 0 12px 24px -12px rgba(42, 36, 32, 0.25);
+  --shadow-lift: 0 1px 0 var(--card-edge), 0 20px 32px -14px rgba(42, 36, 32, 0.32);
+  --radius-card: 14px;
+}

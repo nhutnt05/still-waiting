@@ -1,78 +1,93 @@
+@import "./styles/tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* To change the theme colors, change the values below
-  or use the "Copy code" button at https://ui.shadcn.com/themes */
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14.3% 4.1%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 20 14.3% 4.1%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
-
-    --primary: 24 9.8% 10%;
-    --primary-foreground: 60 9.1% 97.8%;
-
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
-
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 25 5.3% 44.7%;
-
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-
-    --border: 20 5.9% 90%;
-    --input: 20 5.9% 90%;
-    --ring: 20 14.3% 4.1%;
-
-    --radius: 0.5rem;
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
   }
-
-  .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 60 9.1% 97.8%;
-
-    --card: 20 14.3% 4.1%;
-    --card-foreground: 60 9.1% 97.8%;
-
-    --popover: 20 14.3% 4.1%;
-    --popover-foreground: 60 9.1% 97.8%;
-
-    --primary: 60 9.1% 97.8%;
-    --primary-foreground: 24 9.8% 10%;
-
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.4% 63.9%;
-
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-
-    --border: 12 6.5% 15.1%;
-    --input: 12 6.5% 15.1%;
-    --ring: 24 5.7% 82.9%;
+  body {
+    @apply font-body text-sm md:text-base;
+    min-height: 100vh;
+    position: relative;
+  }
+  /* Paper grain: SVG noise at 4% (docs/04 §1). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--collar);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--tag) 35%, transparent);
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1180px] px-5 md:px-8;
   }
-  body {
-    @apply bg-background text-foreground;
+  .card-paper {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  /* Cork board: warm cork with a faint dot pattern at 6% (docs/04 §1). */
+  .cork {
+    background-color: color-mix(in srgb, var(--cork) 42%, var(--paper));
+    background-image: radial-gradient(rgba(90, 58, 26, 0.06) 1.2px, transparent 1.3px),
+      radial-gradient(rgba(90, 58, 26, 0.06) 1px, transparent 1.1px);
+    background-size: 14px 14px, 23px 23px;
+    background-position: 0 0, 7px 11px;
+    box-shadow: inset 0 1px 0 rgba(90, 58, 26, 0.12), inset 0 -1px 0 rgba(90, 58, 26, 0.12);
+  }
+  .btn-tag {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 font-body font-bold transition-colors;
+    background: var(--tag);
+    color: var(--ink);
+    min-height: 48px;
+  }
+  .btn-tag:hover {
+    background: var(--tag-deep);
+    color: #fff;
+  }
+  .btn-tag:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .link {
+    color: var(--collar);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

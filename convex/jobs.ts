@@ -8,6 +8,7 @@ import { fetchedVia, jobStep } from "./schema";
 import { hashActor } from "./lib/actor";
 import { rateLimiter } from "./lib/rateLimits";
 import { workflow } from "./ingest/workflow";
+import { factsForListing } from "./intros";
 
 export const FAILED_MESSAGE =
   "We couldn't read that page. It may be private or not an adoption listing. Try again or paste another link.";
@@ -24,6 +25,10 @@ export const get = query({
       .first();
     const dog = job.dogId ? await ctx.db.get("dogs", job.dogId) : null;
     const listing = job.listingId ? await ctx.db.get("listings", job.listingId) : null;
+    const shelter = listing ? await ctx.db.get("shelters", listing.shelterId) : null;
+    const photoUrl = listing?.photoStorageId
+      ? await ctx.storage.getUrl(listing.photoStorageId)
+      : (listing?.photoUrl ?? null);
     return {
       _id: job._id,
       step: job.step,
@@ -31,6 +36,10 @@ export const get = query({
       error: job.error,
       source: job.source,
       name: listing?.rawFacts.name ?? null,
+      photoUrl,
+      shelterName: shelter?.name ?? null,
+      timezone: shelter?.timezone ?? null,
+      availableSince: listing ? (factsForListing(listing).availableSince ?? null) : null,
       slug: dog?.slug ?? null,
       sentences: intro?.sentences ?? [],
       stats: intro?.status === "verified" ? intro.stats : null,
@@ -52,7 +61,7 @@ export const retry = mutation({
     const workflowId = await workflow.start(
       ctx,
       internal.ingest.workflow.ingestDog,
-      { jobId, url: job.url, listingId: job.source === "seed" ? job.listingId : undefined },
+      { jobId, url: job.url, listingId: job.via === "fixture" ? job.listingId : undefined },
       { onComplete: internal.jobs.onIngestComplete, context: { jobId } },
     );
     await ctx.db.patch("jobs", jobId, {

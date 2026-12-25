@@ -17,6 +17,7 @@ import { v } from "convex/values";
 import { components, internal } from "../_generated/api";
 import { env, internalAction } from "../_generated/server";
 import { stripContacts } from "../lib/contacts";
+import { looksLikeDogListing } from "../lib/listingGate";
 import { rawFacts as rawFactsValidator } from "../schema";
 import { DEFAULT_MODEL, extractListing } from "../writer/llm";
 import { fetchWithAnchor } from "./anchor";
@@ -159,6 +160,11 @@ export const fetchListing = internalAction({
           console.warn(`shelterluv list failed: ${(e as Error).message.slice(0, 80)}`);
         }
       }
+    }
+
+    // Gate: notes, breed and shelter tags must read like a dog's listing.
+    if (!looksLikeDogListing([notes, facts.breed ?? "", ...attributes].join(" "))) {
+      throw new Error("the page does not read like a dog's adoption listing");
     }
 
     // 4. Privacy

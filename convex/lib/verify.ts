@@ -139,6 +139,33 @@ function clauseNegative(text: string, topic: RegExp): boolean {
   return clauses(rewriteIdioms(text)).some((c) => topic.test(c) && NEG_CUE.test(c));
 }
 
+// Words that carry no claim: pronouns, auxiliaries, fillers. A sentence must share at least
+// one other word with its evidence, so a real quote can't be stapled to an invented line.
+const STOPWORDS = new Set(
+  (
+    "the and but for with that this these those you your yours our ours his her hers him she " +
+    "they them their its it's not can could would should will just very really also too have " +
+    "has had are was were been being what when where who why how all any some more most much " +
+    "here there then than from into onto out off over about like get got make made one ever " +
+    "never always still even only well yes now i'm i've i'll i'd let's dog dogs"
+  ).split(" "),
+);
+
+function contentWords(text: string): string[] {
+  return normalizeForMatch(text)
+    .split(" ")
+    .filter((w) => w.length >= 3 && !STOPWORDS.has(w));
+}
+
+/** True when sentence and evidence share a content word (same first 4 letters, or one is a prefix of the other). */
+export function sharesContentWord(sentence: string, evidence: string): boolean {
+  const ev = contentWords(evidence);
+  const stems = new Set(ev.map((w) => w.slice(0, 4)));
+  return contentWords(sentence).some(
+    (w) => stems.has(w.slice(0, 4)) || ev.some((e) => w.startsWith(e) || e.startsWith(w)),
+  );
+}
+
 /** Original-text sentences of the notes, for quoting in reasons. */
 function noteSentences(notesText: string): string[] {
   return notesText
@@ -338,6 +365,10 @@ function firstFailure(draft: DraftSentence, ctx: VerifyContext): Fail | undefine
     checkHealth(sentence, evidenceWide, ctx) ??
     checkNumbers(sentence, ctx);
   if (f3) return f3;
+  // 3b
+  if (!sharesContentWord(draft.text, evidence)) {
+    return { rule: "evidence_unrelated", reason: "Removed — the quoted notes don't talk about this." };
+  }
   // 4
   const evNorm = normalizeForMatch(evidence);
   for (const m of sentence.matchAll(ABSOLUTES)) {
