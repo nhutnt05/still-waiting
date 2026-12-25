@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T14:22:00Z
+- **Last updated:** 2026-12-25T14:37:00Z
 
 ## Partner evidence
 
@@ -94,3 +94,7 @@ group themselves; 169 tests pass (`convex/photon/`, `convex/lib/photonRoute.ts`,
 Tested the bot live from an iPhone: a shelter link came back as the dog's card within a second, and
 every reply went out on the first attempt. Three quick messages got three identical help lines, so
 the help line is now sent at most once every two minutes per chat (`convex/photon/inbound.ts`).
+Ran a new dog end to end from iMessage: the bot answered "On it" at once, Firecrawl read the page,
+the LLM wrote four sentences that all passed the verifier, and the card came back 34 seconds after
+the link was sent. A ❤️ reply counted on the web card. On iMessage a repeated ❤️ now says it's
+already counted instead of undoing it (`convex/reactions.ts`).
