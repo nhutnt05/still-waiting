@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T12:35:00Z
+- **Last updated:** 2026-12-25T12:42:00Z
 
 ## Partner evidence
 
@@ -56,3 +56,7 @@ sentence by sentence, the verifier decides what ships, the photo is copied into 
 the card is published. Seeded the home wall from six real long-stay dogs with the real writer and
 verifier; tests run the whole workflow with the network and LLM mocked, 102 in total
 (`convex/ingest/`, `convex/writer/`, `convex/dogs.ts`, `convex/seed.ts`, `tests/pipeline.test.ts`).
+Ran a real Shelterluv listing through the deployed pipeline end to end: Firecrawl read the page,
+the intake date and the shelter's no-cats / no-dogs / heartworm tags came from Shelterluv, and the
+card was ready in about 30 seconds. Shelter names now drop the page-title suffix
+(`convex/ingest/shelterluv.ts`).

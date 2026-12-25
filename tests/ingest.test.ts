@@ -5,7 +5,7 @@ vi.mock("anchorbrowser", () => ({ client: { setConfig: vi.fn() }, Tools: { fetch
 
 import { stripContacts } from "../convex/lib/contacts";
 import { parseJsonObject } from "../convex/lib/json";
-import { findAnimal, parseShelterId, parseShelterluvUrl } from "../convex/ingest/shelterluv";
+import { findAnimal, parseShelterId, parseShelterluvUrl, shelterNameFromTitle } from "../convex/ingest/shelterluv";
 import { notesFromPage, toExtracted } from "../convex/ingest/firecrawl";
 import { htmlToText } from "../convex/ingest/anchor";
 import { writerUserMessage } from "../convex/writer/prompt";
@@ -41,6 +41,13 @@ describe("shelterluv", () => {
     });
     expect(parseShelterluvUrl("https://example.org/embed/animal/DDAR-A-31")).toBeNull();
     expect(parseShelterluvUrl("https://new.shelterluv.com/matchme/adopt/DDAR/Dog")).toBeNull();
+  });
+  test("shelter name drops the page suffix from <title>", () => {
+    expect(shelterNameFromTitle("Humane Society of Tampa Bay, Inc. | Apply for Adoption: Dog")).toBe(
+      "Humane Society of Tampa Bay, Inc.",
+    );
+    expect(shelterNameFromTitle("Dizzy Dog Animal Rescue")).toBe("Dizzy Dog Animal Rescue");
+    expect(shelterNameFromTitle("Shelterluv")).toBeNull();
   });
   test("reads window.shelterId from rendered HTML", () => {
     expect(parseShelterId("<script>window.shelterId = 42542;</script>")).toBe(42542);

@@ -76,6 +76,11 @@ export async function fetchShelterluvName(prefix: string): Promise<string | null
   const res = await fetch(`https://new.shelterluv.com/matchme/adopt/${prefix}/Dog`);
   if (!res.ok) return null;
   const m = /<title>([^<]+)<\/title>/i.exec(await res.text());
-  const title = m?.[1].replace(/\s+/g, " ").trim();
-  return title && title.length > 0 ? title : null;
+  return m ? shelterNameFromTitle(m[1]) : null;
+}
+
+/** "Humane Society of Tampa Bay, Inc. | Apply for Adoption: Dog" → "Humane Society of Tampa Bay, Inc." */
+export function shelterNameFromTitle(title: string): string | null {
+  const name = title.replace(/\s+/g, " ").split(/\s+[|–—-]\s+/)[0].trim();
+  return name.length > 0 && !/^shelterluv$/i.test(name) ? name : null;
 }
