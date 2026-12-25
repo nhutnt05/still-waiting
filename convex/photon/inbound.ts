@@ -78,13 +78,17 @@ export const handle = internalMutation({
           }
           try {
             const actorHash = await hashActor(actorKey, env.ACTOR_HASH_SECRET);
-            const r = await toggleReaction(ctx, dog, command.reaction, actorHash, "imessage");
+            const r = await toggleReaction(ctx, dog, command.reaction, actorHash, "imessage", "add");
             const count = command.reaction === "heart" ? r.hearts : r.fosters;
-            const noun = command.reaction === "heart" ? (count === 1 ? "heart" : "hearts") : count === 1 ? "foster offer" : "foster offers";
+            const noun =
+              command.reaction === "heart"
+                ? count === 1 ? "heart" : "hearts"
+                : count === 1 ? "foster offer" : "foster offers";
+            const icon = command.reaction === "heart" ? "❤️" : "🏠";
             await reply(
-              r.on
-                ? `${command.reaction === "heart" ? "❤️" : "🏠"} Counted for ${dog.name}: ${count} ${noun} so far.`
-                : `Took that back. ${dog.name} has ${count} ${noun}.`,
+              r.changed
+                ? `${icon} Counted for ${dog.name}: ${count} ${noun} so far.`
+                : `${icon} Yours is already counted for ${dog.name}: ${count} ${noun} so far. Share the card to find more!`,
             );
           } catch (e) {
             await reply(errorMessage(e));

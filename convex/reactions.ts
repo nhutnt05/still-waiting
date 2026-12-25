@@ -23,7 +23,8 @@ export async function toggleReaction(
   kind: ReactionKind,
   actorHash: string,
   via: "web" | "imessage",
-): Promise<{ on: boolean; hearts: number; fosters: number }> {
+  mode: "toggle" | "add" = "toggle",
+): Promise<{ on: boolean; changed: boolean; hearts: number; fosters: number }> {
   if (dog.status !== "waiting") throw new ConvexError(`${dog.name} has found a home, so reactions are closed.`);
   const limit = await rateLimiter.limit(ctx, "react", { key: actorHash });
   if (!limit.ok) throw new ConvexError("That's a lot of love at once. Give it a few seconds.");
@@ -33,6 +34,8 @@ export async function toggleReaction(
     .withIndex("by_dog_and_actor_and_kind", (q) => q.eq("dogId", dog._id).eq("actorHash", actorHash).eq("kind", kind))
     .unique();
   const field = kind === "heart" ? "hearts" : "fosters";
+  // "add" (iMessage): a second ❤️ means more love, not undo; nothing changes.
+  if (existing && mode === "add") return { on: true, changed: false, hearts: dog.hearts, fosters: dog.fosters };
   let on: boolean;
   if (existing) {
     await ctx.db.delete("reactions", existing._id);
@@ -45,6 +48,7 @@ export async function toggleReaction(
   await ctx.db.patch("dogs", dog._id, { [field]: next });
   return {
     on,
+    changed: true,
     hearts: field === "hearts" ? next : dog.hearts,
     fosters: field === "fosters" ? next : dog.fosters,
   };
@@ -58,7 +62,8 @@ export const react = mutation({
     const dog = await ctx.db.get("dogs", dogId);
     if (!dog) throw new ConvexError("That dog's card isn't here any more.");
     const actorHash = await hashActor(sessionId, env.ACTOR_HASH_SECRET);
-    return await toggleReaction(ctx, dog, kind, actorHash, "web");
+    const { on, hearts, fosters } = await toggleReaction(ctx, dog, kind, actorHash, "web");
+    return { on, hearts, fosters };
   },
 });
 

@@ -167,13 +167,14 @@ describe("inbound handler (Mode B)", () => {
     expect(sent[1].text).toBe("❤️ Counted for Biscuit: 1 heart so far.");
     await t.mutation(internal.photon.inbound.handle, turn([msg("❤️", "pho_usr_bob")]));
     expect(sent[2].text).toBe("❤️ Counted for Biscuit: 2 hearts so far.");
+    // A second ❤️ from the same person is "more love", not an undo.
     await t.mutation(internal.photon.inbound.handle, turn([msg("heart")]));
-    expect(sent[3].text).toBe("Took that back. Biscuit has 1 heart.");
+    expect(sent[3].text).toBe("❤️ Yours is already counted for Biscuit: 2 hearts so far. Share the card to find more!");
     await t.mutation(internal.photon.inbound.handle, turn([msg("foster")]));
     expect(sent[4].text).toBe("🏠 Counted for Biscuit: 1 foster offer so far.");
 
     const dog = await t.run((ctx) => ctx.db.get("dogs", dogId));
-    expect(dog).toMatchObject({ hearts: 1, fosters: 1 });
+    expect(dog).toMatchObject({ hearts: 2, fosters: 1 });
     // Privacy: raw space and sender ids never land in shares or reactions.
     const rows = await t.run(async (ctx) => [
       ...(await ctx.db.query("shares").collect()),
