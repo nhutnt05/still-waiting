@@ -67,7 +67,7 @@ Implement docs/02_CONVEX_BACKEND_SPEC.md §1 and §6 and the libs from docs/01_A
   using the fixtures from P1. Add "test" and "typecheck" scripts that also typecheck convex/.
 Verify: npm run typecheck && npm test. Then `npx convex dev --once` (I'm logged in) must deploy the schema.
 ```
-
+      
 ## P3 — The verifier (the heart of the project)
 ```
 Implement convex/lib/verify.ts exactly as in docs/03_PARTNERS_SPEC.md §4 (rules 1–6, the fallback intro, human-readable

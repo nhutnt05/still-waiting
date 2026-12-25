@@ -6,18 +6,18 @@
 - **Live app:** not deployed
 - **Repo:** none
 - **Frontend:** not deployed
-- **Convex deployment:** not deployed
-- **Components:** none
+- **Convex deployment:** https://third-koala-339.convex.cloud (dev)
+- **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter
 - **Partner stack:** convex, firecrawl, anchorbrowser
-- **Convex features:** schema, queries, mutations, realtime queries
+- **Convex features:** schema, indexes, components, typed env, convex-test
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T09:26:52Z
+- **Last updated:** 2026-12-25T09:41:00Z
 
 ## Partner evidence
 
-- **Convex:** starter schema, query and mutation with a realtime chat view (`convex/schema.ts`, `convex/messages.ts`, `src/Chat/Chat.tsx`)
+- **Convex:** eight-table schema with typed validators and indexes, workflow / action-cache / rate-limiter components and typed env declared in the app config, rate limits defined on the rate-limiter component (`convex/schema.ts`, `convex/convex.config.ts`, `convex/lib/rateLimits.ts`)
 - **Firecrawl:** scrapes adoption pages with markdown + JSON-schema extraction and searches for candidate listings, in data-collection scripts, not app code yet (`scripts/spike-fetch.ts`, `scripts/find-listings.ts`)
 - **Anchor Browser:** Web Unlocker fallback fetch when Firecrawl can't read a page, in the data-collection script; the path exists but was not needed in the first run (`scripts/spike-fetch.ts`)
 
@@ -32,3 +32,11 @@ Then ran the data gate: Firecrawl read 28 of 28 real Shelterluv adoption pages, 
 fallback was not needed. Saved 20 long-stay dogs from 9 shelters as test fixtures, with intake
 dates and shelter tags from Shelterluv's public listing endpoint and contact details stripped
 (`scripts/spike-fetch.ts`, `tests/fixtures/listings/`).
+Replaced the starter chat with the real data model: shelters, listings, dogs, intros (each sentence
+keeps its evidence and kept/removed verdict), jobs, reactions, group chats and shares, with indexes
+for the wall, card and pipeline views. Registered the workflow, action-cache and rate-limiter
+components and declared every API key as optional typed env, then pushed the schema to the dev
+deployment. Added the deterministic core: text and URL normalization, facts from shelter text and
+tags (unclear or conflicting answers stay unknown), days-waiting in the shelter's time zone, and card
+slugs. 48 tests pass on the real fixtures, including a convex-test round trip
+(`convex/lib/`, `tests/`). The workflow and action-cache components are registered but not called yet.

@@ -30,6 +30,18 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly ACTOR_HASH_SECRET: string | undefined;
+  readonly ANCHORBROWSER_API_KEY: string | undefined;
+  readonly ANTHROPIC_API_KEY: string | undefined;
+  readonly ANTHROPIC_BASE_URL: string | undefined;
+  readonly FIRECRAWL_API_KEY: string | undefined;
+  readonly HEDRA_API_KEY: string | undefined;
+  readonly LLM_MODEL: string | undefined;
+  readonly PUBLIC_APP_URL: string | undefined;
+  readonly SENTRY_DSN: string | undefined;
+  readonly SPECTRUM_PROJECT_ID: string | undefined;
+  readonly SPECTRUM_PROJECT_SECRET: string | undefined;
+  readonly SPECTRUM_WEBHOOK_SECRET: string | undefined;
 };
 
 /**

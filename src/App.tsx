@@ -1,16 +1,16 @@
-import { Chat } from "@/Chat/Chat";
-import { ChatIntro } from "@/Chat/ChatIntro";
-import { randomName } from "@/Chat/randomName";
+// Placeholder shell until P5/P6 build the real screens (docs/04_FRONTEND_DESIGN_SPEC.md).
 import { Layout } from "@/Layout";
-import { UserMenu } from "@/components/UserMenu";
-import { useState } from "react";
 
 export default function App() {
-  const [viewer] = useState(randomName());
   return (
-    <Layout menu={<UserMenu>{viewer}</UserMenu>}>
-      <ChatIntro />
-      <Chat viewer={viewer} />
+    <Layout>
+      <section className="container py-16">
+        <h2 className="text-3xl font-semibold">Still Waiting</h2>
+        <p className="mt-4 max-w-prose text-muted-foreground">
+          Long-stay shelter dogs, in their own words. Every sentence checked
+          against the shelter's notes.
+        </p>
+      </section>
     </Layout>
   );
 }
