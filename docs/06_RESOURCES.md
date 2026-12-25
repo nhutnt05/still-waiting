@@ -15,7 +15,7 @@
 ## Partners
 | Partner | Docs | Agent docs |
 |---|---|---|
-| Firecrawl | https://docs.firecrawl.dev | https://docs.firecrawl.dev/ai-onboarding |
+| Firecrawl (npm `firecrawl`) | https://docs.firecrawl.dev/sdks/node.md | https://docs.firecrawl.dev/ai-onboarding |
 | Anchor Browser | https://docs.anchorbrowser.io/ | https://docs.anchorbrowser.io/skill.md |
 | Photon | https://photon.codes/docs | https://photon.codes/docs/skill.md |
 | Sentry | https://docs.sentry.io | https://docs.sentry.io/ai/agent-setup/get-started |

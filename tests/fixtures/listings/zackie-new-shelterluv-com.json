@@ -1,0 +1,40 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/AHS-A-103485",
+  "shelterName": "Asheville Humane Society",
+  "fetchedAt": "2026-12-25T09:23:49.499Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Zackie is a gentle, thoughtful guy who takes the world at his own pace. He can be shy in new situations and with new people, but with patience and consistency he steadily builds confidence and has a wonderful relationship with this foster family.\n\nZackie likes having a safe crate space to retreat to, and will thrive in a home with dog savvy teens and adults! He is crate trained and walks well on a loose leash.\n\nOur favorite feedback from Zackie's foster family show his quirky playful side. They report that Zackie is a collector. He collects toys, the remote control, dryer balls, socks... Zackie would love to help you keep all the random items in your home stored in one place. Oh, and did we mention he gets the most adorable zoomies in the evenings?\n\nZackie is currently enjoying a break from the shelter and is in the care of one of our amazing Adoption Ambassadors! If you would like to learn more about Zackie, you may contact his Adoption Ambassador, Adalin, at [contact removed] or email at [contact removed]",
+  "rawFacts": {
+    "name": "Zackie",
+    "shelterName": "Asheville Humane Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/f5873db2191226b6eaffed9b02bac497/af1e5f0df31c94aee2a8e32625a44804.jpeg",
+    "ageText": "3Y/5M/1W",
+    "sex": "Male",
+    "weightText": "50.5 lbs",
+    "breed": "Mixed Breed (Medium)",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "Housetrained",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2025-11-21",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/f5873db2191226b6eaffed9b02bac497/af1e5f0df31c94aee2a8e32625a44804.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 1579,
+    "uniqueId": "AHS-A-103485",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/1579"
+  },
+  "attributes": [
+    "Crate Trained",
+    "Adoption Going Home Package",
+    "Pet Sponsorship - Dog",
+    "Housetrained"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/HSTB-A-149671",
+  "shelterName": "Humane Society of Tampa Bay",
+  "fetchedAt": "2026-12-25T09:21:33.688Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Hi! I'm Thanos, your future bundle of joy and energy! I love running around and playing fetch. While I thrive as the solo star in a home, my playful spirit ensures there's never a dull moment. Adopting me means endless fun and a loyal companion who'll always be there to greet you with excitement at the end of your day. And if you want to take a car ride, I'd love to be your co-pilot. Let's make countless happy memories together!",
+  "rawFacts": {
+    "name": "Thanos",
+    "shelterName": "Humane Society of Tampa Bay",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/1bfbcca4b902d0dcbcdde353f7af4bce/d62f52603b4fa81c706f9ba962ce6b41.jpg",
+    "ageText": "2Y/5M/3W",
+    "sex": "Male",
+    "weightText": "59.1 lbs",
+    "breed": "Terrier / Terrier",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "Housetrained",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-07-15",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/1bfbcca4b902d0dcbcdde353f7af4bce/d62f52603b4fa81c706f9ba962ce6b41.jpg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 5937,
+    "uniqueId": "HSTB-A-149671",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/5937"
+  },
+  "attributes": [
+    "Housetrained",
+    "Single Dog Home",
+    "Doggy Day Out Candidate"
+  ]
+}

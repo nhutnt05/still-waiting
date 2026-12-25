@@ -1,0 +1,39 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/HSTB-A-149443",
+  "shelterName": "Humane Society of Tampa Bay",
+  "fetchedAt": "2026-12-25T09:21:28.308Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Hi, I'm Bobo! I love splashing around and playing in water. When someone sprays water, it's the best game ever! I'm a bit goofy and super sweet. I adore playing games and have lots of love to give. Adopting me means endless fun and a loyal friend forever. Let's make a splash together!",
+  "rawFacts": {
+    "name": "Bobo",
+    "shelterName": "Humane Society of Tampa Bay",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/aca90df8a567f586e1b62639e7309285/efdc6a78d1446fb02445406c08a2f6af.jpeg",
+    "ageText": "9Y/6M/3W",
+    "sex": "Male",
+    "weightText": "89.6 lbs",
+    "breed": "Bulldog, American / Terrier",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "Housetrained",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-05-29",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/aca90df8a567f586e1b62639e7309285/efdc6a78d1446fb02445406c08a2f6af.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 5937,
+    "uniqueId": "HSTB-A-149443",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/5937"
+  },
+  "attributes": [
+    "Housetrained",
+    "Single Dog Home",
+    "Doggy Day Out Candidate"
+  ]
+}

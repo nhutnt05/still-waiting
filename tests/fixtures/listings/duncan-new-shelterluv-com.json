@@ -1,0 +1,39 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/VAN-A-56445",
+  "shelterName": "Vanderburgh Humane Society",
+  "fetchedAt": "2026-12-25T09:23:39.422Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Duncan is a 2-year-old mixed breed who may not hear the world around him, but he has no trouble making connections. Born deaf, this sweet and silly boy is incredibly smart and is learning hand signals to help him navigate the world.\n\nDuncan gets along well with other dogs who are patient and accommodating to his special needs. All he needs is a little patience, lots of love, and someone with an open heart. Duncan is ready to show you that the best conversations don’t always require words. Sometimes, all it takes is a wagging tail, a goofy smile, and a loving gaze.",
+  "rawFacts": {
+    "name": "Duncan",
+    "shelterName": "Vanderburgh Humane Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/c5e7f147e3a22d69521bcae2eba89424/99e4905190e2fbd89a2115d9fb551b6d.jpeg",
+    "ageText": "2Y/8M/4W",
+    "sex": "Male",
+    "weightText": "72 lbs",
+    "breed": "Catahoula Leopard Dog / Mixed Breed (Large)",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "Plays Well with Other Dogs",
+    "houseTrained": "Crate Trained",
+    "energy": "",
+    "specialNeeds": "Deaf",
+    "availableSinceText": "",
+    "intakeDateText": "2026-03-26",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/c5e7f147e3a22d69521bcae2eba89424/99e4905190e2fbd89a2115d9fb551b6d.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 11886,
+    "uniqueId": "VAN-A-56445",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/11886"
+  },
+  "attributes": [
+    "Deaf",
+    "Plays Well with Other Dogs",
+    "Crate Trained"
+  ]
+}

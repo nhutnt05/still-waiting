@@ -1,0 +1,43 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/TDRM-A-60",
+  "shelterName": "Tired Dog Rescue",
+  "fetchedAt": "2026-12-25T09:24:34.040Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Maxx Rebo is a 5-year-old neutered Maltipoo weighing just 9.5 pounds — but don’t let his size fool you, this little guy is full of personality, curiosity, and charm! He is very observant and a bit “nosy” in the cutest way, always wanting to know what’s going on around him. Maxx gets very excited when people leave or come home, often greeting you with happy barking, bouncing, and big energy. Once he bonds with you, he is extremely affectionate and loves to snuggle on his terms. Maxx has a more independent, cat-like personality when it comes to handling. He enjoys attention but does not like excessive petting and will clearly communicate when he’s had enough. He has not bitten his foster, but he has shown warning signals and has attempted to nip during nail trims. Because of this, Maxx will need an experienced dog owner who understands small dog body language and behavior. He will need a home willing to let him decompress at his own pace before any handling, move very slowly, and use patience, structure, and positive reinforcement to build trust. He would do best in an adult-only home with no other dogs, where he can be the center of attention and settle into a calm, predictable routine. Maxx thrives with someone who respects his boundaries while also giving him love, structure, and consistency. With the right person, he will be a loyal, entertaining companion who keeps life interesting in the best way. If you’re looking for a small dog with big personality and you have the experience and patience he needs, Maxx Rebo may be your perfect match. Maxx communicates through body language, and if his warning signals are missed or ignored, he may escalate to biting. Needs a home where visitors are occasional, and someone who is comfortable managing him by putting him up when needed for everyone’s comfort and safety.",
+  "rawFacts": {
+    "name": "Maxx Rebo",
+    "shelterName": "Tired Dog Rescue",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/39b944ee2dfd8c19f720042ef9b35e58/82e29a5e422a3b774b5b322d27ed8286.jpeg",
+    "ageText": "5Y/11M/1W",
+    "sex": "Male",
+    "weightText": "9.5 lbs",
+    "breed": "Maltese / Poodle",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "High energy",
+    "specialNeeds": "Adult-Only Home Preferred, Single Dog Home",
+    "availableSinceText": "",
+    "intakeDateText": "2026-02-13",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/39b944ee2dfd8c19f720042ef9b35e58/82e29a5e422a3b774b5b322d27ed8286.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 100001667,
+    "uniqueId": "TDRM-A-60",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/100001667"
+  },
+  "attributes": [
+    "Adult-Only Home Preferred",
+    "High energy",
+    "Playful",
+    "Independent/aloof",
+    "Single Dog Home",
+    "Slow to warm up",
+    "Territorial"
+  ]
+}

@@ -8,14 +8,15 @@ Browser (React + Vite + Tailwind)            iMessage group (Photon)
    ▼                                            ▼                         │
 Convex ───────────────────────────────────────────────────────────────────┘
   mutations: dogs.submitUrl, reactions.react, …     http.ts: POST /photon/webhook
-  scheduler ─► ingest pipeline (Node actions)
-                 1. fetchListing  ── Firecrawl (JSON extract) ─fallback─► Anchor Browser
+  @convex-dev/workflow ─► ingest pipeline (durable steps; Node actions inside)
+                 1. fetchListing  ── Firecrawl (JSON extract) ─fallback─► Anchor Browser (Web Unlocker)
+                    + enrich      ── Shelterluv public listing (intake date, attributes, status)
                  2. parseFacts    ── pure code (convex/lib/facts.ts)
                  3. writeIntro    ── LLM (structured sentences + evidence)
                  4. verifyIntro   ── pure code (convex/lib/verify.ts)
                  5. storePhoto    ── ctx.storage
   crons: adoptedCheck (daily), dogOfTheDay (daily, optional)
-  components: @convex-dev/rate-limiter
+  components: @convex-dev/rate-limiter, @convex-dev/workflow, @convex-dev/action-cache
   Sentry: src/main.tsx + convex/lib/sentry.ts (Node actions)
 ```
 
@@ -30,9 +31,18 @@ Convex ────────────────────────�
 | verifyIntro | mutation (pure fn) | each sentence kept/removed + reason; final intro | "Checking every word…" (red strike-throughs appear) |
 | publish | mutation | `dogs` row, slug, `status: ready` | card appears |
 
-Every step is idempotent and keyed by `jobId`. On failure, the job is set to `failed` with a user-safe reason, and the error goes to Sentry. Retry is a button that re-schedules from the failed step.
+**Orchestration:** `@convex-dev/workflow` (read `node_modules/@convex-dev/workflow/README.md` after install). It's the component `what-to-use-when.md` recommends for multi-step pipelines: durable steps, built-in retries, queryable status.
+- Each row of the table above is one workflow step.
+- The workflow also patches our own `jobs` row, which the UI reads.
+- `submitUrl` starts the workflow.
+- Retries: network steps (Firecrawl, Anchor, LLM) retry at most 2 times with backoff. Pure steps don't retry.
+- On final failure, `jobs.step = "failed"` with a user-safe reason, and the error goes to Sentry. "Retry" starts a new workflow run for the same job.
+
+**Caching:** `@convex-dev/action-cache` caches the fetch result per normalized URL for 24 h, so a repeated paste or the daily adopted check doesn't pay Firecrawl twice.
 
 **Why verifyIntro is a mutation:** it's pure, deterministic and testable with convex-test, and judges can read it in `convex/` without network calls.
+
+**Time rule:** queries never call `Date.now()` (Convex rule). Queries return `availableSince`; the browser computes the live day count with `lib/days.ts`, which is shared with the client. Server-side "now" happens only in mutations and actions.
 
 ## 3. Deterministic core (no LLM)
 - `convex/lib/normalize.ts`: lowercase, Unicode NFKC, curly→straight quotes, collapse whitespace, strip bullets and emoji.
@@ -47,9 +57,9 @@ Every step is idempotent and keyed by `jobId`. On failure, the job is set to `fa
 |---|---|---|
 | `FIRECRAWL_API_KEY` | ingest | yes |
 | `ANCHORBROWSER_API_KEY` | ingest fallback | yes (fallback path) |
-| `ANTHROPIC_API_KEY` | writer | yes, unless using the Convex AI Gateway |
-| `ANTHROPIC_BASE_URL` | writer (optional relay) | no |
-| `LLM_MODEL` | writer, e.g. `claude-sonnet-5-5` | no (default in code) |
+| `ANTHROPIC_API_KEY` | writer (relay key) | yes |
+| `ANTHROPIC_BASE_URL` | writer: the user's relay base URL (api.llmsrelay.com) | yes |
+| `LLM_MODEL` | writer | no (default `claude-opus-5-5`) |
 | `SPECTRUM_PROJECT_ID`, `SPECTRUM_PROJECT_SECRET` | Photon send | for S1 |
 | `SPECTRUM_WEBHOOK_SECRET` | Photon inbound signature | for S1 |
 | `SENTRY_DSN` | Node actions | no (off when unset) |
@@ -58,10 +68,10 @@ Every step is idempotent and keyed by `jobId`. On failure, the job is set to `fa
 | `ACTOR_HASH_SECRET` | hashing device/space/sender ids | yes |
 | `HEDRA_API_KEY` | optional video | no |
 
-Declare them all as optional in `convex/convex.config.ts` (`defineApp({ env: {...} })`), if the installed Convex version supports it (check `node_modules/convex/docs/`). A missing key turns that feature off with a clear message. It must never crash a deploy.
+Declare them all as `v.optional(v.string())` in `convex/convex.config.ts` with `defineApp({ env: {...} })`. The installed Convex supports this; see `what-to-use-when.md` → "Auth & typed env". Read them only through `import { env } from "./_generated/server"`, never `process.env`, inside `convex/`. A missing key turns that feature off with a clear message. It must never crash a deploy.
 
 ## 5. Hosting
-- Frontend: Convex static hosting if the installed Convex docs describe it (gives a `*.convex.site` live URL). Otherwise Vercel.
+- Frontend: **Vercel** (`node_modules/convex/docs/production/hosting/vercel.mdx`). The installed docs have no Convex static-hosting page, so don't use it.
 - Backend: one Convex prod deployment. Dev and prod have separate env values.
 
 ## 6. Folder layout (target)
@@ -69,7 +79,7 @@ Declare them all as optional in `convex/convex.config.ts` (`defineApp({ env: {..
 convex/
   schema.ts            convex.config.ts      crons.ts        http.ts
   dogs.ts              jobs.ts               reactions.ts    seed.ts
-  ingest/pipeline.ts   ingest/firecrawl.ts   ingest/anchor.ts
+  ingest/workflow.ts   ingest/firecrawl.ts   ingest/anchor.ts
   writer/intro.ts      writer/prompt.ts
   photon/inbound.ts    photon/send.ts
   media/hedra.ts       (optional)

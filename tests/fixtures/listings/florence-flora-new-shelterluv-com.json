@@ -1,0 +1,35 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/DDAR-A-65",
+  "shelterName": "Dizzy Dog Animal Rescue",
+  "fetchedAt": "2026-12-25T09:22:16.795Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Florence, affectionately nicknamed, Flora, Flory, Lory, or Sweetpea, is a playful and energetic dog who loves to wrestle and be chased. She would do best in a home with dogs of similar size and energy level. When playing, Flora could play for hours. She loves to interact with another dog in the home, Furman by licking his face. Flora has experience playing with dogs ranging from a 35-pound Cocker Spaniel to a 60-pound Pyrenees mix.\n\nFlora requires slow and guided introductions to other dogs. She has shown some leash reactivity, exhibiting behaviors like raised hair, whimpering and barking. Her foster parents have worked with her on this behavior. It did take her some time to befriend the resident pup, and Flora may do best as the one and only in the home.\n\nFlora’s compatibility with cats is unknown. She adores the 8-year-old child in the home, but is nervous of new children. Flora does have stranger danger when new people come into the home, and tends to bark at them, especially when they move around quickly. Because of her fear, she may prefer an adult household at this time.\n\nAs mentioned, Flora has some leash reactivity and gets easily spooked, often pulling a lot. However, she has made progress with positive reinforcement and minimal stimuli. She walks much better in calm environments with less activity. She will need consistent training to help her with her leash skills and feeling safe around new dogs and stimuli.\n\nFlora is fully housebroken. She has demonstrated some anxiety in the crate at home. When her foster parents have gone out of town she has gone to boarding where she is crated with no issues. At home, she is able to be out of a crate and unsupervised with zero issues. She is fed separately from the other dogs in the home. Otherwise, she shares her toys well and has no issues with people and food, although she needs reminders to take treats gently.\n\nFlora has high energy needs and requires dedicated outdoor playtimes to do well inside the home. She thrives in a moderately active home with regular outdoor play sessions. She loves playing with the resident dog, bucking around the yard, eating, going for walks, sunbathing, and birdwatching. She is a total love bug and enjoys snuggling. She does well in the car but is terrified of storms, often seeking shelter in a closet or burying her head in a lap.\n\nFlora’s ideal home would be with someone who is often around, enjoys walks or jogs, and will play fetch with her. A home with no other pets or a well balanced dog of similar age, size, and energy level would be ideal. Flora needs an owner who will continue positive reinforcement to help with her anxiety. Flora is very smart, loves learning new tricks, and is very submissive and affectionate. She may be a work in progress, but will reward you with love and companionship for years to come!",
+  "rawFacts": {
+    "name": "Florence (Flora)",
+    "shelterName": "Dizzy Dog Animal Rescue",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/b425aae8590bb0b34138bdd5bb336b6d/20230328132241.png",
+    "ageText": "5Y/9M/3W",
+    "sex": "Female",
+    "weightText": "40 lbs",
+    "breed": "Carolina Dog",
+    "goodWithKids": "Adores the 8-year-old child, but is nervous of new children.",
+    "goodWithCats": "",
+    "goodWithDogs": "Requires slow and guided introductions to other dogs; best with similar size and energy level.",
+    "houseTrained": "Fully housebroken.",
+    "energy": "High energy needs; thrives in a moderately active home.",
+    "specialNeeds": "Needs consistent training for leash reactivity and anxiety.",
+    "availableSinceText": "",
+    "intakeDateText": "2023-03-27",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/b425aae8590bb0b34138bdd5bb336b6d/20230328132241.png",
+  "featured": true,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 42542,
+    "uniqueId": "DDAR-A-65",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/42542"
+  },
+  "attributes": []
+}

@@ -1,0 +1,38 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/ANL-A-82851",
+  "shelterName": "A New Leash on Life, Inc.",
+  "fetchedAt": "2026-12-25T09:24:43.974Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Corey is a handsome brindle boy with a gentle soul who's just waiting for the right person to help him shine. He can be a little shy when meeting new people, but once he gets to know you, his sweet and loyal personality begins to blossom.\n\nLife in the lifesaving center has been overwhelming for Corey. The constant noise, unfamiliar faces, and busy environment make it difficult for him to relax and show everyone just how wonderful he truly is. What Corey really needs is a quiet, patient home where he can decompress, feel safe, and build trust at his own pace.\n\nA securely fenced yard is important for Corey so he can enjoy exploring, playing, and soaking up the sunshine in a space where he feels comfortable. He would also do best in a home without small children, where the environment is calm and predictable. Corey loves running around the yard and going for car rides.\n\nIf you're looking for a faithful companion and understand that the best relationships take a little time, Corey could be the perfect match. Give this deserving boy the chance to leave the shelter behind, and you'll be rewarded with the love of a dog who will be forever grateful for a place to call home.",
+  "rawFacts": {
+    "name": "Corey",
+    "shelterName": "A New Leash on Life, Inc.",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/f40bfb87d6091b338ca424eb084b779a/f6727cf02cd921873773b5a16c2ccd19.png",
+    "ageText": "1Y/8M/2W",
+    "sex": "Male",
+    "weightText": "41 lbs",
+    "breed": "Hound, Plott / Mix",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "Fenced Yard Needed",
+    "availableSinceText": "",
+    "intakeDateText": "2026-04-05",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/f40bfb87d6091b338ca424eb084b779a/f6727cf02cd921873773b5a16c2ccd19.png",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 593,
+    "uniqueId": "ANL-A-82851",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/593"
+  },
+  "attributes": [
+    "Fenced Yard Needed",
+    "☃️🌲 HOME FOR THE HOWLIDAYS - 50% Off Adoption Fee 🌲☃️"
+  ]
+}

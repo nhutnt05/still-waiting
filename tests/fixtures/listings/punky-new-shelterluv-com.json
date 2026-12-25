@@ -1,0 +1,35 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/APSN-A-75960",
+  "shelterName": "A.D.O.P.T. Pet Shelter",
+  "fetchedAt": "2026-12-25T09:23:10.664Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Punky's personality perfectly matches her name! She’s full of spunk, confidence, and contagious energy that keeps life exciting and fun. Punky was found as a stray and is now looking for her forever home! Always ready to go, Punky loves to run, play, and stay busy—whether that’s chasing toys, exploring the outdoors, or learning something new.\n\nThis high-energy girl is looking for an active home that can keep up with her adventurous spirit. She would thrive with a family who enjoys walks, hikes, playtime in the yard, or any activity that lets her stretch her legs and show off her playful side.\n\nAfter a full day of fun, Punky’s sweet nature shines through. She’s affectionate, loyal, and happiest when she’s spending time with her people. With the right outlet for her energy, she’ll make an incredibly devoted and loving companion.\n\nIf you’re searching for a lively, loving pup to join you on all of life’s adventures, Punky might be your perfect match!",
+  "rawFacts": {
+    "name": "Punky",
+    "shelterName": "A.D.O.P.T. Pet Shelter",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/b384f291b5fc81398d12c210e152af93/6790d83215c77c33de91ef51c0f743af.jpg",
+    "ageText": "1Y/5M/0W",
+    "sex": "Female",
+    "weightText": "45 lbs",
+    "breed": "Terrier / Retriever",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-02-20",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/b384f291b5fc81398d12c210e152af93/6790d83215c77c33de91ef51c0f743af.jpg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 640,
+    "uniqueId": "APSN-A-75960",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/640"
+  },
+  "attributes": []
+}

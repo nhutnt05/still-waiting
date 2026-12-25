@@ -4,15 +4,21 @@ Rule: **before writing any partner SDK call, fetch that partner's doc page (link
 
 ## 1. LLM adapter (`convex/writer/llm.ts`)
 
-- Default: the provider SDK with `ANTHROPIC_API_KEY` (and optional `ANTHROPIC_BASE_URL` for a relay). Model from `LLM_MODEL`, default `claude-sonnet-5-5`; use a cheaper model such as `claude-haiku-5-5` for extraction-only fallbacks.
-- Alternative: the **Convex AI Gateway** (`convexGateway("anthropic/…")` via `@convex-dev/ai-sdk-provider`). It only works on a paid Convex plan; see `node_modules/convex/docs/ai-gateway/`. Pick it automatically when `USE_CONVEX_GATEWAY=1`.
-- Output must be JSON. Some relays ignore `json_schema` response formats, so parse the first `{…}` block yourself, validate it with zod, and retry once with a "return only JSON" nudge.
-- Temperature 0.4 for the writer, 0 for extraction.
+- **Default and only required path:** the Anthropic SDK (`@anthropic-ai/sdk`) pointed at the user's relay, **api.llmsrelay.com**. This is intended; don't flag or replace it.
+  - Construct it explicitly from typed env: `new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL })`, with `env` from `./_generated/server`. The base URL value is set by the human with `npx convex env set`. Never hard-code it and never print it.
+  - Model from `env.LLM_MODEL`, default **`claude-opus-5-5`** (already proven to work on this relay in the user's other project). The same model is used for the fallback extraction.
+- **The relay ignores structured-output formats** (`output_config.format` / json_schema). So:
+  - Don't send a schema format.
+  - The system prompt demands "reply with only one JSON object, no markdown".
+  - Code takes the outermost `{…}` from the reply (`parseJsonObject`), validates it with zod, and retries once with a "return only JSON" nudge.
+  - If the retry fails too, the job uses the facts-only fallback intro (§4), never a crash.
+- Temperature 0.4 for the writer, 0 for extraction. Max tokens 800. Timeout 45 s.
+- Not used: the Convex AI Gateway (paid plan only). Leave a one-line comment saying why.
 
 ## 2. Firecrawl (`convex/ingest/firecrawl.ts`, `"use node"`)
 
-- Package `@mendable/firecrawl-js`, env `FIRECRAWL_API_KEY`.
-- One `scrape` call with formats `markdown` + `json` (with a schema). Read the current SDK docs for the exact option shape.
+- Package **`firecrawl`** (the current SDK, `import { Firecrawl } from "firecrawl"`; the older `@mendable/firecrawl-js` name is legacy), env `FIRECRAWL_API_KEY`.
+- One `scrape` call with `formats: ["markdown", { type: "json", schema }]`. Docs: "In v2, the schema is embedded directly inside the format object". The working code is in `scripts/spike-fetch.ts` (P1). Re-use the approach, rewritten as a clean module.
 - JSON schema to request:
   ```json
   { "name": "string", "shelterName": "string", "photoUrl": "string",
@@ -26,11 +32,24 @@ Rule: **before writing any partner SDK call, fetch that partner's doc page (link
 - `notesText` stored for the verifier is `staffNotes` when it's longer than 80 chars and is found (normalized) inside the page markdown. Otherwise it's the main-content markdown section. **The verifier only trusts text that is actually on the page**, never an extractor paraphrase.
 - Timeout 30 s, one retry. Record `fetchedVia: "firecrawl"`.
 
+### 2b. Shelterluv enrichment (`convex/ingest/shelterluv.ts`) — P1 finding, deterministic
+
+Many US shelters host their adoption pages on Shelterluv (`new.shelterluv.com/embed/animal/<UNIQUE-ID>`). All 20 P1 fixtures are Shelterluv pages, from 9 shelters.
+- Firecrawl reads the page (notes, facts, photo). Its rendered HTML contains `window.shelterId = <id>`, but **not** the intake date, because the page's JSON blob is consumed by JS before Firecrawl captures it.
+- The date and status come from Shelterluv's public listing endpoint, the same one the shelter's own embed calls: `GET https://new.shelterluv.com/api/v3/available-animals/<shelterId>?embedded=1`. Find our animal by `uniqueId` (the last URL segment). Take:
+  - `intake_date` (unix seconds) → `availableSince`
+  - `attributes[]` (strings such as "No cats", "Single Dog Home", "Good with Kids", "House training may be needed") → structured facts for the verifier
+  - presence in the list → still available
+- An animal missing from the list later → the adopted check (S2) marks it adopted or gone.
+- Plain `fetch`, no API key, no LLM. Cache with action-cache (24 h). If the endpoint fails, the dog has no counter ("Long stay (per shelter)"); never guess.
+- Shelter name: the `<title>` of `https://new.shelterluv.com/matchme/adopt/<PREFIX>/Dog`, where PREFIX is the part of the unique id before `-A-`. Cache it in `shelters`.
+- Attribute → fact mapping lives in `convex/lib/facts.ts` and is unit-tested (e.g. "No cats" → `goodWithCats: "no"`, "Lived with cats" → `"yes"`, "Single Dog Home" / "No dogs" → `goodWithDogs: "no"`, "Housetrained" → `houseTrained: "yes"`, "House training may be needed" → `"no"`, "Active/Playful" → `energy: "high"`, "HW+" → `specialNeeds: "heartworm positive"`).
+
 ## 3. Anchor Browser fallback (`convex/ingest/anchor.ts`, `"use node"`)
 
 - Package `anchorbrowser`, env `ANCHORBROWSER_API_KEY`, host `api.anchorbrowser.io`.
-- Used when Firecrawl errors, returns a 403 or bot wall, or yields no notes of at least 80 chars.
-- Use Anchor's webpage-fetch / scrape tool (check the docs for the current method) to get rendered markdown or HTML. Then run the same extraction: a cheap LLM call with the same schema, at temperature 0.
+- Used when Firecrawl errors, returns a 403 or bot wall, or yields no notes of at least 80 chars. In P1, Firecrawl read 28/28 Shelterluv pages, so this is the safety net for other sites.
+- Use **Web Unlocker**: `client.setConfig({ auth: () => env.ANCHORBROWSER_API_KEY }); await Tools.fetchWebpage({ body: { url } })`. It returns rendered HTML, solves bot walls, needs no session to clean up, and only successful fetches are billed. Docs: https://docs.anchorbrowser.io/advanced/web-unlocker.md. Convert the HTML to text, then run the same extraction: one LLM call with the same schema, at temperature 0.
 - Record `fetchedVia: "anchorbrowser"`. The pipeline UI shows "Trying a real browser…" when this path runs; that's a nice visible moment.
 
 ## 4. The verifier (`convex/lib/verify.ts`) — the heart of the project
@@ -76,6 +95,10 @@ The writer inserts sentences into `intros` one by one as they're parsed, so the 
 
 - Packages: `spectrum-ts` (with its iMessage provider). Env: `SPECTRUM_PROJECT_ID`, `SPECTRUM_PROJECT_SECRET`, `SPECTRUM_WEBHOOK_SECRET`. Read `https://photon.codes/docs/skill.md` and the spectrum-ts iMessage pages first.
 - **Write this code fresh for this repo.** Build Break requires a new app, so copy no code from older projects; re-derive it from the docs.
+- **Open question to settle first (before any Photon code):** how does the bot take part in a **group** chat? Can it be added to an existing iMessage group, and does it receive every group message or only mentions and replies? Read the spectrum-ts iMessage "connection and routing" and groups pages, quote them, and pick one of these modes:
+  - **Mode A (group):** the bot is a member of the group. A link pasted in the group → card posted to the group; "❤️" / "foster" replies in the group → reactions.
+  - **Mode B (fallback, always works):** the user DMs the bot a link and gets the card text plus link back. They forward it into their group themselves. Reactions happen on the web card page (one tap from the link).
+  Build Mode B first; it's the guaranteed path. Add Mode A only if the docs confirm group delivery and it's tested live. The card page's "Send to group chat" text must match the mode that is actually live.
 - Inbound (HTTP action → internalAction):
   - Message contains a URL → `dogs.submitUrl` with `source: "imessage"` and `photonSpaceId`. Reply "On it — visiting the shelter page 🐾", then send the card when the job is ready (the pipeline calls `photon.send.card` on publish when `photonSpaceId` is set).
   - Message is "❤️" / "heart" / "foster" / "I could foster" and replies to (or follows within 24 h) a card we sent → reaction with `via: "imessage"` for the latest dog shared in that space.
@@ -95,10 +118,10 @@ The writer inserts sentences into `intros` one by one as they're parsed, so the 
 
 ## 8. Sentry
 - Browser: `@sentry/react` in `src/main.tsx` with `VITE_SENTRY_DSN`, an error boundary around routes, `sendDefaultPii: false`, and `tracesSampleRate` 0.1.
-- Node actions: `@sentry/node` initialized lazily in `convex/lib/sentry.ts` with `SENTRY_DSN`. Wrap `pipeline.run`, `photon.inbound.handle` and `adopted.checkAll`. Tag `step` and `fetchedVia`. Never attach notes text, phone numbers or space ids.
+- Node actions: `@sentry/node` initialized lazily in `convex/lib/sentry.ts` with `SENTRY_DSN`. Wrap the workflow's network steps (fetch, write, storePhoto), `photon.inbound.handle` and `adopted.checkAll`. Tag `step` and `fetchedVia`. Never attach notes text, phone numbers or space ids.
 
 ## 9. Data sources and ethics
 - Primary: any public adoption page the user pastes (shelter sites, Petfinder, Adopt-a-Pet, Shelterluv-hosted pages). Respect robots and terms. Fetch only when a person asks, plus at most one re-check a day.
 - Optional browse list: the RescueGroups.org v5 public API (free key) to find long-stay dogs by available date. Only add this if the core is done.
-- Seed wall: 6 real listings snapshotted into `tests/fixtures/listings/` with the shelter name and URL, credited on the card. If a dog gets adopted, keep the card as a happy ending.
+- Fixtures: 20 real listings snapshotted into `tests/fixtures/listings/` (at least 5 shelters or sites), with the shelter name and URL, credited on the card. The 6 marked `featured` form the home wall; all 20 feed the eval. If a dog gets adopted, keep the card as a happy ending.
 - No staff names, no adopter data, no phone numbers or addresses in stored notes. Strip phone-number-shaped and email-shaped text from `notesText` before saving, and log that you did.

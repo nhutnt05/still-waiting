@@ -1,0 +1,35 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/DDAR-A-31",
+  "shelterName": "Dizzy Dog Animal Rescue",
+  "fetchedAt": "2026-12-25T09:22:01.340Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Meet Brody – a 5 year-old, 65-pound neutered male Cattle Dog/Pitbull mix with the perfect mix of playful energy and easygoing charm. Currently in a foster home in HOUSTON, TEXAS, Brody is ready to transport out of state once his forever family is approved. Brody is that rare, wonderful balance of being active enough to enjoy outdoor adventures and mellow enough to fully embrace a lazy day of Netflix and cuddles. Whether he’s chasing a toy in the backyard or melting into your side with his signature tongue-out smile, Brody is the definition of a lovable goofball. He doesn’t mind getting dressed up for holidays or themed events—he’s happy to strut in his rodeo best or festive costume, just as long as he’s doing it with his people. Brody has done best with friendly, laid-back female dogs and tends to prefer a more relaxed playmate. Because of his size and love for running, he may be a bit much for smaller or more timid dogs, but he’s also fully content being your one-and-only pup, as long as he has space to stretch his legs and get some zoomies out in the yard. A home with a secure backyard is ideal for him to enjoy some off-leash play. He’s a gentle sweetheart with people—always happy to meet new faces and has done well with the children he’s met. Because of his playful energy, we recommend a home with older, dog-savvy kids (8–10+) who are steady on their feet and understand how to respectfully interact with dogs. Brody would love nothing more than a buddy to play with, run around the yard, and then wind down with for snuggles. No cats for Brody, please, as he’s not quite sure how to share space with feline friends. When it comes to leash manners, Brody is a total gentleman. He walks calmly on a loose leash, stays close by, and enjoys a good stroll. He’s also fully housebroken and crate trained, and does wonderfully in his crate when left unsupervised, especially since he currently shares a home with other dogs. He loves his plush toys—especially giving their faces a little “customization” with his enthusiastic chomps! Brody is smart, food-motivated, and eager to please. He thrives in a home that offers structure, consistency, and encouragement. His foster mom has put in great work helping him polish his obedience skills, and he’s made huge progress! While he may still get a little excited around assertive male dogs, with calm guidance and continued positive experiences, he’s continued to show how well he can adapt. He would be a great match for someone with experience with Cattle Dogs, Pitbulls, or other intelligent working breeds. These dogs are deeply loyal, affectionate, and thrive when they have a purpose—whether that’s going on a hike, learning a new trick, or just being your loyal shadow. Brody doesn’t need a super active lifestyle, but he would love a couple of daily walks, light adventure time, and maybe a fun activity like scent work, agility, or basic obedience classes to keep his mind sharp and his bond with you strong. At the end of the day, Brody is a happy, affectionate, low-maintenance boy who’s easy to please. All he wants is a soft bed, a few toys, a cozy home, and someone to love him. He’s come so far during his time in foster care and is more than ready to start his next chapter with a family who sees how truly special he is.",
+  "rawFacts": {
+    "name": "Brody",
+    "shelterName": "Dizzy Dog Animal Rescue",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/e96453f56a4d00cf362914e04aa6c7f2/20231109135136.png",
+    "ageText": "7Y/1M/0W",
+    "sex": "Male",
+    "weightText": "62 lbs",
+    "breed": "Cattle Dog / Terrier, Pit Bull",
+    "goodWithKids": "Older, dog-savvy kids (8–10+)",
+    "goodWithCats": "No",
+    "goodWithDogs": "Friendly, laid-back female dogs",
+    "houseTrained": "Yes",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2023-02-27",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/e96453f56a4d00cf362914e04aa6c7f2/20231109135136.png",
+  "featured": true,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 42542,
+    "uniqueId": "DDAR-A-31",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/42542"
+  },
+  "attributes": []
+}

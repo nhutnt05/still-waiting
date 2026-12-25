@@ -1,0 +1,38 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/HES-A-187329",
+  "shelterName": "Humane Educational Society",
+  "fetchedAt": "2026-12-25T09:24:23.706Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Take a look inside this Wallet and you'll find that he's a card-carrying member of the Good Boy's Society of Adorable Dogs! His name may be a bit silly, but his winning smile and sweet personality are serious stuff.\n\nWallet came to us as an adult stray, but whatever he has been through in his past has not affected his charming demeanor or deep love for people and other pups. In fact, he is one of the most loving and outgoing dogs you'll ever meet! Wallet has never met a stranger, human or canine, and the first thing he'll want to do when he meets you is lean right into you for a \"puppy hug,\" followed by rolling right over for some belly rubs.\n\nYou've never seen a cuter smile or more adorable face than Wallet's, and he's sure to charm you as soon as you meet him! If you're looking for a best friend and loving family member, don't lose this Wallet-- come meet him today!",
+  "rawFacts": {
+    "name": "Wallet",
+    "shelterName": "Humane Educational Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/a66daca0ae85fbf5d486d59ccbafbb92/7e35186383819ef65e0f3b5d0d237bbc.jpeg",
+    "ageText": "4Y/9M/3W",
+    "sex": "Male",
+    "weightText": "55 lbs",
+    "breed": "Terrier",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "Dog Selective",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-03-04",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/a66daca0ae85fbf5d486d59ccbafbb92/7e35186383819ef65e0f3b5d0d237bbc.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 5743,
+    "uniqueId": "HES-A-187329",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/5743"
+  },
+  "attributes": [
+    "Spirited Sidekick",
+    "Dog Selective"
+  ]
+}

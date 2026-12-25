@@ -1,0 +1,37 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/AHS-A-106427",
+  "shelterName": "Asheville Humane Society",
+  "fetchedAt": "2026-12-25T09:24:05.930Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Bella may be named after the famous Twilight character, but her intense stare isn’t about supernatural romance: it’s about convincing you she definitely didn’t just have a treat.\n\nThis lovely lady is equal parts eager student and snack enthusiast. She absolutely blossoms during training sessions and is highly motivated by treats, making her a quick learner. While she can be a bit unsure in new situations, she’s gaining confidence every day and discovering the world isn’t so scary after all! Despite this, she would be happiest in a home with adults, and she will flourish in a home as the only pet!\n\nFortunately, Bella’s biggest dilemma isn’t choosing between supernatural sides, it’s deciding whether she wants chicken or peanut butter treats after dinner. So if you’d like to meet this sweet girl and support her treat-loving lifestyle, stop by Asheville Humane Society today.\n\nBella is currently with an adoption ambassador, if you'd like to meet her please email [contact removed] or call at [contact removed]! Please be aware that not all information about an animal is in their bio.",
+  "rawFacts": {
+    "name": "Bella",
+    "shelterName": "Asheville Humane Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/730ee056134a2a03d758270ec028da20/7ce5dea8df05abe65ec7e2ad601cb403.jpeg",
+    "ageText": "5Y/8M/2W",
+    "sex": "Female",
+    "weightText": "54 lbs",
+    "breed": "Mixed Breed (Medium)",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "Foster Needed-Medical (other)",
+    "availableSinceText": "",
+    "intakeDateText": "2026-04-07",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/730ee056134a2a03d758270ec028da20/7ce5dea8df05abe65ec7e2ad601cb403.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 1579,
+    "uniqueId": "AHS-A-106427",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/1579"
+  },
+  "attributes": [
+    "Foster Needed-Medical (other) Dog "
+  ]
+}

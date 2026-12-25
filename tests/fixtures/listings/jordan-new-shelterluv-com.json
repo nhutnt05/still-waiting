@@ -1,0 +1,35 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/LDR-A-150",
+  "shelterName": "Little Dog Rescue",
+  "fetchedAt": "2026-12-25T09:22:36.504Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Meet Jordan: our one and only international pup, here all the way from China!\n\nJordan is the definition of gentle. He’s quiet, thoughtful, and loves to observe what’s going on around him. He’s the kind of dog who fills a home with a very grounding energy. As days wind down, Jordan gravitates toward his person. At bedtime, he wants to be part of the pack and will hop up to join his foster human and siblings. While he isn’t overly cuddly, he forms meaningful bonds in his own way, which makes those connections feel extra special.\n\nHe does wonderfully with other dogs and would thrive in the presence of another furry companion to help him feel comfortable and confident. Jordan is looking for a patient, understanding home that will give him the space, love, and patience to blossom. If you appreciate a more independent, low-pressure companion, Jordan might be exactly who you’ve been waiting for.\n\n-----  A Quick but Important Note to All Adopters: Please remember that none of our dogs arrive fully trained. Most come from tough or uncertain beginnings and may have never lived in a home or known basic routines. That means:  ✧ They are not potty trained on arrival. Most dogs regress in potty training when moving to a new environment.  ✧ They may lack basic manners (like leash walking or appropriate chewing).  ✧ They’re learning, growing, and doing their best—but they will need patience, structure, and compassion to succeed.  The majority of these pups have lived in the confinement of a cage or kennel run for most - if not all - of their lives. Because of this, we strongly discourage the use of crates for anything other than vehicle transport. They deserve the chance to decompress and learn what true freedom and comfort feel like.  Our amazing foster homes work hard to start these dogs on the right path, but they are rescues, not finished products. These dogs need time, consistency, and a loving home willing to meet them where they are.  Also, breed designations are our best guesses based on appearance and behavior. We can't guarantee breed, size, adult weight, or coat type.",
+  "rawFacts": {
+    "name": "Jordan",
+    "shelterName": "Little Dog Rescue",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/a22283a8b621ffe960f3ff279a75a7a7/20240702092706.png",
+    "ageText": "5Y/6M/3W",
+    "sex": "Male",
+    "weightText": "22 lbs",
+    "breed": "Mixed Breed (Small)",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2024-03-14",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/a22283a8b621ffe960f3ff279a75a7a7/20240702092706.png",
+  "featured": true,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 47562,
+    "uniqueId": "LDR-A-150",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/47562"
+  },
+  "attributes": []
+}

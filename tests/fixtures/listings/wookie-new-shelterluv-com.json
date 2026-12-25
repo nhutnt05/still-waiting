@@ -1,0 +1,40 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/VAN-A-55200",
+  "shelterName": "Vanderburgh Humane Society",
+  "fetchedAt": "2026-12-25T09:23:18.815Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Hi my name is Wookie! Looking for a blue-collar boy? I'm your guy! My foster mom says I am a working man and love having jobs. I'm very smart and treat motivated so I could be taught cool tricks! I am a super playful pup and I enjoy playing tug of war with my dog friends. I love to cuddle up in bed at night with my humans. I have lived with cats, children, and other dogs. I can't wait to meet you!",
+  "rawFacts": {
+    "name": "Wookie",
+    "shelterName": "Vanderburgh Humane Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/97d9c5863e54acbb8e19f001b5a16774/66ec572a835452245c513fc4c48407d8.jpeg",
+    "ageText": "1Y/8M/2W",
+    "sex": "Male",
+    "weightText": "52.2 lbs",
+    "breed": "Shepherd / Mixed Breed (Medium)",
+    "goodWithKids": "Lived with children",
+    "goodWithCats": "Not Good with Cats",
+    "goodWithDogs": "Plays Well with Other Dogs",
+    "houseTrained": "Housetrained",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2025-11-04",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/97d9c5863e54acbb8e19f001b5a16774/66ec572a835452245c513fc4c48407d8.jpeg",
+  "featured": true,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 11886,
+    "uniqueId": "VAN-A-55200",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/11886"
+  },
+  "attributes": [
+    "Plays Well with Other Dogs",
+    "Housetrained",
+    "Lived with children",
+    "Not Good with Cats"
+  ]
+}

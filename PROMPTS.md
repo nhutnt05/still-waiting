@@ -45,10 +45,12 @@ Goal: prove we can fetch real adoption pages, before building anything else.
    b. If that fails or the staff notes are < 80 chars, try Anchor Browser's webpage fetch/scrape tool.
    c. Print: which path worked, name, availableSinceText/intakeDateText, notes length, the first 200 chars of the notes, photoUrl.
 3. Help me find 8 real long-stay dog listings from US shelters or Petfinder / Adopt-a-Pet with long staff notes, and test them.
-   Prefer listings that show an intake/available date.
-4. Save the 6 best as snapshots in tests/fixtures/listings/<slug>.json
-   ({ url, shelterName, fetchedAt, fetchedVia, notesText, rawFacts, photoUrl }), with phone/email-shaped text stripped.
-Report a table: url host | path used | has date | notes chars | verdict. If fewer than 4 of 8 work, stop and tell me.
+   Prefer listings that show an intake/available date. If fewer than 4 of 8 work, STOP and tell me (the idea is not buildable).
+4. If the gate passes, collect 20 working listings in total (spread over at least 5 shelters/sites) and save each as a snapshot in
+   tests/fixtures/listings/<slug>.json ({ url, shelterName, fetchedAt, fetchedVia, notesText, rawFacts, photoUrl, featured }),
+   with phone/email-shaped text stripped. Mark the 6 best (longest wait, good photo, rich notes) "featured": true for the home wall;
+   all 20 feed the eval in P8.
+Report a table: url host | path used | has date | notes chars | featured | verdict.
 ```
 
 ## P2 — Schema, config, deterministic libs
@@ -56,8 +58,9 @@ Report a table: url host | path used | has date | notes chars | verdict. If fewe
 Implement docs/02_CONVEX_BACKEND_SPEC.md §1 and §6 and the libs from docs/01_ARCHITECTURE.md §3:
 - Remove the starter demo (convex/messages.ts, src/Chat, src/GetStarted) cleanly.
 - convex/schema.ts with every table, validator and index from the spec (top-of-file comment explaining each table).
-- convex/convex.config.ts: register @convex-dev/rate-limiter (install it, read its README); declare env vars as optional
-  if the installed Convex supports defineApp env (check the docs), else document them in .env.example only.
+- convex/convex.config.ts: install and mount @convex-dev/rate-limiter, @convex-dev/workflow and @convex-dev/action-cache (read each
+  README in node_modules first); declare every env var from docs/01 §4 as v.optional(v.string()) with defineApp({ env }), and read
+  them only via `env` from ./_generated/server. Install convex-helpers (sessions are used in P6).
 - .env.example with every variable NAME from docs/01_ARCHITECTURE.md §4 (no values).
 - convex/lib/normalize.ts, facts.ts, days.ts, slug.ts, rateLimits.ts.
 - Vitest + convex-test setup (read node_modules/convex/docs/testing/), tests for normalize, facts and days (≥ 20 cases),
@@ -78,13 +81,18 @@ Verify: npm test (show the counts). Explain in 5 lines any rule you had to inter
 ## P4 — Writer + pipeline + seed
 ```
 Implement the ingest pipeline from docs/01_ARCHITECTURE.md §2 and docs/02 §2–3:
-- convex/ingest/firecrawl.ts and convex/ingest/anchor.ts ("use node"), using the code proven in P1 (rewritten as clean modules).
-- convex/writer/llm.ts (provider SDK with ANTHROPIC_API_KEY + optional ANTHROPIC_BASE_URL; LLM_MODEL default
-  "claude-sonnet-5-5"; parse the first {…} block and validate with zod; one retry). Optional USE_CONVEX_GATEWAY path per
-  node_modules/convex/docs/ai-gateway/ (paid plan only).
+- convex/ingest/firecrawl.ts, convex/ingest/shelterluv.ts (docs/03 §2b: intake date, attributes and status from the public
+  available-animals endpoint, matched by uniqueId) and convex/ingest/anchor.ts (Web Unlocker fallback), using the approach proven
+  in scripts/spike-fetch.ts (P1), rewritten as clean modules. Add the attribute → fact mapping to lib/facts.ts with tests.
+- convex/writer/llm.ts per docs/03 §1: @anthropic-ai/sdk through my relay (api.llmsrelay.com):
+  new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL }); LLM_MODEL default "claude-opus-5-5".
+  The relay ignores structured-output formats: send none, demand JSON-only in the prompt, take the outermost {…}, validate with zod,
+  retry once, then fall back to the facts-only intro. Never print the key or base URL.
 - convex/writer/prompt.ts per docs/03 §5.
-- dogs.submitUrl (validation, SSRF guard: http(s) only, no IPs/localhost, dedupe, rate limit, schedule pipeline),
-  ingest/pipeline.run (updates jobs.step after every step; inserts draft sentences one by one so the UI can stream them),
+- dogs.submitUrl (validation, SSRF guard: http(s) only, no IPs/localhost, dedupe, rate limit, start the workflow),
+  ingest/workflow.ts: the ingestDog workflow with @convex-dev/workflow (fetch cached by @convex-dev/action-cache → facts → write →
+  verify → storePhoto → publish; patches jobs.step after every step; inserts draft sentences one by one so the UI can stream them;
+  network steps retry ≤ 2×),
   intros.applyVerification (calls lib/verify), dogs.publish, media.storePhoto (≤ 5 MB, image/* only), jobs.get, jobs.retry,
   dogs.getBySlug, dogs.listFeatured.
 - seed.run: load the 6 fixtures as featured dogs WITHOUT network calls (fetchedVia "fixture"), but still run the real writer and
@@ -115,8 +123,10 @@ Implement docs/04 §2.3 (Dog card /d/:slug) and §2.5 (404), plus reactions:
   RemovedList (collapsible), FactsChips (unknown shown honestly), HearMeButton (speechSynthesis, hidden if unsupported),
   ReactionBar (sticky on mobile; optimistic; live counts; paw confetti on the first heart), ShareButton (Web Share → copy link),
   "Ask the shelter" + "Copy a message", the AdoptedRibbon state, the attribution footer.
-- reactions.react: toggle per actorHash (sha256(deviceId + server secret), deviceId random in localStorage), counters
-  updated in the same mutation, rate-limited. Tests for toggling and limits.
+- reactions.react: anonymous sessions via convex-helpers (SessionProvider + useSessionId on the client; read its README section
+  "Session tracking"); actorHash = sha256(sessionId + ACTOR_HASH_SECRET); counters updated in the same mutation; rate-limited.
+  Tests for toggling and limits.
+- The DayCounter computes the day number in the browser from availableSince (queries never call Date.now()).
 - Per-dog <title>. A GET /og/:slug HTTP action with OpenGraph tags that redirects to the card (docs/02 §4).
 Verify: open a seeded card on a phone-sized viewport; heart it in two browsers and watch the counts sync live.
 ```
@@ -125,6 +135,8 @@ Verify: open a seeded card on a phone-sized viewport; heart it in two browsers a
 ```
 Implement docs/03_PARTNERS_SPEC.md §6 with spectrum-ts. First read https://photon.codes/docs/skill.md and the spectrum-ts
 iMessage pages, and quote the lines you rely on. Write the code fresh (no copying from older repos).
+First answer the open question in docs/03 §6: can the bot join an existing group and receive group messages? Build Mode B (DM the bot
+a link → it replies with the card) first; add Mode A (bot in the group, reactions from group replies) only if the docs confirm it.
 - convex/http.ts POST /photon/webhook: signature check with SPECTRUM_WEBHOOK_SECRET (constant-time), 401/503 rules,
   fast 200, then schedule photon.inbound.handle.
 - Routing: a URL → submitUrl(source "imessage", photonSpaceId) + a "On it 🐾" reply; on publish, photon.send.card sends the
@@ -141,7 +153,7 @@ Tell me exactly which env vars to set and how to register the webhook URL in Pho
    fallback). If it's 404 or says "adopted"/"no longer available", set status "adopted" with adoptedDetectedAt. The card shows
    the ribbon live. Tests with mocked fetches.
 2. Sentry: @sentry/react in src/main.tsx (VITE_SENTRY_DSN, error boundary, sendDefaultPii false) and @sentry/node in
-   convex/lib/sentry.ts wrapping pipeline.run, photon.inbound.handle, adopted.checkAll (tags: step, fetchedVia; no notes/ids).
+   convex/lib/sentry.ts wrapping the workflow's network steps, photon.inbound.handle, adopted.checkAll (tags: step, fetchedVia; no notes/ids).
    Read the Sentry docs first.
 3. scripts/eval.ts per docs/05 §2: run the writer + verifier over the 20 listing fixtures + 10 adversarial ones and write
    eval/results.json and eval/RESULTS.md (the totals, removals by rule, "0 unsupported claims shipped", and the

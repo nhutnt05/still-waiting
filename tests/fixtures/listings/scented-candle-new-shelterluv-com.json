@@ -1,0 +1,35 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/AHS-A-106234",
+  "shelterName": "Asheville Humane Society",
+  "fetchedAt": "2026-12-25T09:23:58.663Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Meet Scented Candle, a sweet senior dog with a heart full of love and a gentle spirit. He's happiest living life at a relaxed pace and soaking up time with his favorite people. Scented Candle would do best as the only dog in the home because he has so much love to give and wants all of your affection for himself. Unlike anything you'll find on the shelves at Bath & Body Works, this one-of-a-kind Scented Candle brings a warmth, comfort, and unconditional love that can't be bottled or bought.\nDon't let his senior status fool you. He's got plenty of pep in his step and is always down for an adventure. He loves going on hikes and hanging out on the water with his foster parents. He is equal parts adventure buddy and couch potato. After a little bit of excitement, he is content to couch-rot with some comfy blankets and waste the day away. He loves his people and greets everyone with the cutest little happy tappies. You'll just have to visit him in person to see them for yourself. So if you're looking for a calm, devoted companion to fill your home with cozy vibes and endless affection, Scented Candle is ready to make your house feel even more like home during his golden years.",
+  "rawFacts": {
+    "name": "Scented Candle",
+    "shelterName": "Asheville Humane Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/e0ceff097063f09d433cc8133d04296a/c660a08d2001c3faa62404a69e5a5463.jpeg",
+    "ageText": "8Y/8M/4W",
+    "sex": "Male",
+    "weightText": "73 lbs",
+    "breed": "Mixed Breed (Large)",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-03-27",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/e0ceff097063f09d433cc8133d04296a/c660a08d2001c3faa62404a69e5a5463.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 1579,
+    "uniqueId": "AHS-A-106234",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/1579"
+  },
+  "attributes": []
+}

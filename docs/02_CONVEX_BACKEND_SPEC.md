@@ -22,10 +22,23 @@ listings: defineTable({
   fetchedAt: v.number(),
   fetchedVia: v.union(v.literal("firecrawl"), v.literal("anchorbrowser"), v.literal("fixture")),
   notesText: v.string(),               // staff notes exactly as fetched (source of truth for the verifier)
-  rawFacts: v.any(),                   // extractor JSON, kept for audit
+  rawFacts: v.object({                 // extractor output kept for audit — typed, never v.any() (Convex rule)
+    name: v.optional(v.string()), shelterName: v.optional(v.string()), photoUrl: v.optional(v.string()),
+    ageText: v.optional(v.string()), sex: v.optional(v.string()), weightText: v.optional(v.string()),
+    breed: v.optional(v.string()), goodWithKids: v.optional(v.string()), goodWithCats: v.optional(v.string()),
+    goodWithDogs: v.optional(v.string()), houseTrained: v.optional(v.string()), energy: v.optional(v.string()),
+    specialNeeds: v.optional(v.string()), availableSinceText: v.optional(v.string()),
+    intakeDateText: v.optional(v.string()), adoptionStatusText: v.optional(v.string()),
+  }),
   photoUrl: v.optional(v.string()),
   photoStorageId: v.optional(v.id("_storage")),
   httpStatus: v.optional(v.number()),
+  attributes: v.array(v.string()),     // shelter's own tags, e.g. "No cats", "Single Dog Home" (from Shelterluv)
+  source: v.optional(v.object({        // where the date/status came from (docs/03 §2b)
+    kind: v.literal("shelterluv"),
+    shelterId: v.number(),
+    uniqueId: v.string(),
+  })),
 }).index("by_normalizedUrl", ["normalizedUrl"]),
 
 dogs: defineTable({
@@ -75,6 +88,7 @@ jobs: defineTable({
   dogId: v.optional(v.id("dogs")),
   draftCount: v.number(),                  // sentences written so far (UI streams them)
   photonSpaceId: v.optional(v.string()),   // reply target when source = imessage
+  workflowId: v.optional(v.string()),      // @convex-dev/workflow run driving this job
   createdAt: v.number(), updatedAt: v.number(),
 }).index("by_normalizedUrl", ["normalizedUrl"]),
 
@@ -104,16 +118,16 @@ shares: defineTable({ dogId: v.id("dogs"), spaceHash: v.string(), sentAt: v.numb
 | `dogs.listFeatured` | query | home wall: featured + waiting first, then adopted ("happy endings") |
 | `dogs.getBySlug` | query | card page: dog + kept sentences + shelter + listing url + counts |
 | `jobs.get` | query | live pipeline view: step, draft sentences (kept/removed as they're decided) |
-| `dogs.submitUrl` | mutation | validate URL (http/https, not localhost/IP), rate-limit, dedupe (an existing ready dog → return its slug), insert a job, `ctx.scheduler.runAfter(0, internal.ingest.pipeline.run, { jobId })` |
-| `jobs.retry` | mutation | re-schedule from the failed step (rate-limited) |
-| `reactions.react` | mutation | toggle heart/foster for `actorHash`; update dog counters in the same transaction; rate-limited |
+| `dogs.submitUrl` | mutation | validate URL (http/https, not localhost/IP), rate-limit, dedupe (an existing ready dog → return its slug), insert a job, start the `ingestDog` workflow (`@convex-dev/workflow`) and store its id |
+| `jobs.retry` | mutation | start a new workflow run for a failed job (rate-limited) |
+| `reactions.react` | mutation | args `{ sessionId, dogId, kind }`; toggle heart/foster for `actorHash = sha256(sessionId + ACTOR_HASH_SECRET)`; update dog counters in the same transaction; rate-limited. `sessionId` comes from convex-helpers **sessions** (`useSessionId` on the client; see `node_modules/convex-helpers/README.md`, "Session tracking"), not a hand-rolled localStorage id |
 | `proof.summary` | query | numbers for `/proof`: total intros, sentences, removed by rule, adopted count |
 
 ## 3. Internal functions
 
 | Name | Type | Notes |
 |---|---|---|
-| `ingest.pipeline.run` | internalAction (`"use node"`) | orchestrates fetch → facts → write → verify → publish; updates `jobs.step` via internalMutations between steps |
+| `ingest.workflow.ingestDog` | workflow (`@convex-dev/workflow`) | durable steps: fetch (action, cached by `@convex-dev/action-cache`) → facts → write (action) → verify (mutation) → storePhoto (action) → publish (mutation); patches `jobs.step` after every step; network steps retry at most 2× |
 | `ingest.firecrawl.fetch` | helper in Node action | see partners spec §2 |
 | `ingest.anchor.fetch` | helper in Node action | fallback, see §3 |
 | `writer.intro.write` | helper | LLM call; inserts draft sentences one at a time so the UI streams |
@@ -134,16 +148,23 @@ shares: defineTable({ dogId: v.id("dogs"), spaceHash: v.string(), sentAt: v.numb
 - `dog-of-the-day` (S4): daily at 16:00 UTC, only for opted-in group chats.
 
 ## 6. Components (`convex/convex.config.ts`)
+Install each one, read its `node_modules/@convex-dev/<name>/README.md`, then mount it with `app.use(...)`.
+- `@convex-dev/workflow`: the ingest pipeline (durable steps, retries, status).
+- `@convex-dev/action-cache`: Firecrawl/Anchor fetch results per normalized URL, TTL 24 h.
 - `@convex-dev/rate-limiter`. Limits in `convex/lib/rateLimits.ts`:
   - `submitUrl`: 5 per hour per actor, 60 per hour global
   - `llmWrite`: 120 per day global (cost cap)
   - `react`: 30 per minute per actor
   - `photonInbound`: 20 per minute per space
-- Optional, if time allows and it fits the installed docs: `@convex-dev/action-cache` to cache the Firecrawl result per URL for 24 h.
+- Not a component, but used: `convex-helpers` (sessions for anonymous reactions).
+- Hearts and fosters are plain counter fields updated in the same mutation as the reaction (`what-to-use-when.md`: "one simple total"). Traffic is low; switch to `@convex-dev/sharded-counter` only if writes start conflicting.
 
 ## 7. Rules for every Convex file
 - Validators on every public function's args. Never trust client ids. Derive `actorHash` on the server from a client-generated random device id plus a server secret.
 - Indexes for every query filter. No `.filter()` on large tables.
 - Node-only code in files that start with `"use node"`. Keep mutations and queries in the default runtime.
+- Env only through typed `env` from `./_generated/server` (declared in `convex.config.ts`), never `process.env`.
+- Use explicit table names on `ctx.db` (`ctx.db.get("dogs", id)`, `ctx.db.patch("jobs", id, …)`), bounded reads (`.take(n)` / `.paginate`), and no `.collect().length`.
+- Queries never call `Date.now()`. `listFeatured` orders waiting dogs by `availableSince` ascending (oldest = longest wait) through the `by_featured_and_status` index plus an in-memory sort of at most 24 rows. The client computes the day number.
 - Short top-of-file comment: what it does and which doc page it follows. The AI judge reads these.
 - Errors: user-safe text in `jobs.error`. Full detail to Sentry, with URL host only, never full notes or ids.

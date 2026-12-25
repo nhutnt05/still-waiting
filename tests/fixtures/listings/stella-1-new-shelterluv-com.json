@@ -1,0 +1,40 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/HSTB-A-151098",
+  "shelterName": "Humane Society of Tampa Bay",
+  "fetchedAt": "2026-12-25T09:21:43.929Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "I'm Stella, a tan hound lady with a lot of love to give! 🐾 At 8 years young, I'm spayed and ready for my forever home — no puppy chaos here, just a steady, mature companion. I'm a petite girl at around 49 pounds, and I'm currently heartworm positive, which means I'll need special care and monitoring, but that won't stop me from being your devoted friend. 💛 My adoption fee is $50, and I'm waiting to meet someone who's ready to give me the second chance I deserve. Come say hello — I promise to make it worth your while! 🐶",
+  "rawFacts": {
+    "name": "Stella 1",
+    "shelterName": "Humane Society of Tampa Bay",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/8c460c295753d2247ce92fdd05bbd337/20c8acc11a607497af8c521ccbba85d2.jpg",
+    "ageText": "8Y/2M/4W",
+    "sex": "Female",
+    "weightText": "41.6 lbs",
+    "breed": "Hound",
+    "goodWithKids": "",
+    "goodWithCats": "No cats",
+    "goodWithDogs": "No dogs",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "HW+",
+    "availableSinceText": "",
+    "intakeDateText": "2026-09-27",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/8c460c295753d2247ce92fdd05bbd337/20c8acc11a607497af8c521ccbba85d2.jpg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 5937,
+    "uniqueId": "HSTB-A-151098",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/5937"
+  },
+  "attributes": [
+    "HW+",
+    "Doggy Day Out Candidate",
+    "No dogs",
+    "No cats"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/HSTB-A-150225",
+  "shelterName": "Humane Society of Tampa Bay",
+  "fetchedAt": "2026-12-25T09:21:38.906Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Hi there — I'm Molly, a striking 2-year-old Catahoula Leopard Dog mix with a beautiful white and merle coat! 🐕 I'm spayed and ready for my forever home, and at 28 pounds, I'm the perfect medium-sized companion. My adoption fee is $130, and I'm worth every penny of love and loyalty I'll bring to your life. Come meet me and let's start our adventure together! 💕",
+  "rawFacts": {
+    "name": "Molly",
+    "shelterName": "Humane Society of Tampa Bay",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/6f7daccedf3b15fb13bcadbea77a2224/e356bdc784114c998af94cf76d700648.jpeg",
+    "ageText": "2Y/3M/3W",
+    "sex": "Female",
+    "weightText": "40.4 lbs",
+    "breed": "Catahoula Leopard Dog / Mixed Breed (Medium)",
+    "goodWithKids": "",
+    "goodWithCats": "",
+    "goodWithDogs": "",
+    "houseTrained": "",
+    "energy": "",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-09-05",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/6f7daccedf3b15fb13bcadbea77a2224/e356bdc784114c998af94cf76d700648.jpeg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 5937,
+    "uniqueId": "HSTB-A-150225",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/5937"
+  },
+  "attributes": [
+    "HW+",
+    "Doggy Day Out Candidate",
+    "Shy/Go Slow"
+  ]
+}

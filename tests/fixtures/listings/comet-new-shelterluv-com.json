@@ -1,0 +1,35 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/DDAR-A-246",
+  "shelterName": "Dizzy Dog Animal Rescue",
+  "fetchedAt": "2026-12-25T09:22:26.669Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Comet, AKA Buddy, was saved from the county shelter in San Antonio, after been rescued from the streets. Comet lives with another (female) dog and would be happiest in a home where he has a sibling to snuggle and play with. He was initially wary when being introduced, but is now very friendly and playful. He has a really balanced playstyle and has shown no food/resource aggression around the resident dogs. This sweetie has been around indoor cats and kids, and does well with both. It should be noted that he has a bit of herding instinct in him. We typically recommend a home with kids aged 10 years or older, or those who can understand and respect animal behavior cues. Comet is fully house, crate and leash trained. He sleeps in his kennel at night and does not whine or cry, and he does not pull on the leash. Since going into foster, he has not had any accidents in the house and will alert you when he needs to go potty. Comet doesn't appear to have any issues with separation anxiety but is crated when he isn't able to be supervised as his one vice is loving to taste test all of the things. While he has made strong strides in the time he's been in a foster home, Comet is a bit wary of men. He adores his foster dad, so if his new home is willing to be patient and consistent, Comet will come around. Comet’s favorite thing is to please, so he is easy to train and does not require hard corrections. He is very sweet, affectionate and seeks out cuddles, and is just happy to be anywhere with you. He is a resilient, adaptable dog who is looking for his forever family!",
+  "rawFacts": {
+    "name": "Comet",
+    "shelterName": "Dizzy Dog Animal Rescue",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/07719d419a6e25be90bd45272e65ddbb/20231219095835.png",
+    "ageText": "5Y/2M/1W",
+    "sex": "Male",
+    "weightText": "55 lbs",
+    "breed": "Hound",
+    "goodWithKids": "Yes, with older children (10+) or those who understand animal behavior cues",
+    "goodWithCats": "Yes",
+    "goodWithDogs": "Yes",
+    "houseTrained": "Yes",
+    "energy": "Fairly high but not obnoxious",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2023-10-19",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/07719d419a6e25be90bd45272e65ddbb/20231219095835.png",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 42542,
+    "uniqueId": "DDAR-A-246",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/42542"
+  },
+  "attributes": []
+}

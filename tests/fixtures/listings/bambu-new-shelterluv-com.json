@@ -1,0 +1,39 @@
+{
+  "url": "https://new.shelterluv.com/embed/animal/HES-A-187053",
+  "shelterName": "Humane Educational Society",
+  "fetchedAt": "2026-12-25T09:24:16.058Z",
+  "fetchedVia": "firecrawl",
+  "parser": "firecrawl",
+  "notesText": "Bambu came to us as an owner surrender when his previous owner was no longer able to keep him due to housing restrictions. Despite the changes in his life, Bambu has remained a very sweet and steady boy. He’s happy to be by your side and join you for whatever the day brings, but he’s just as content relaxing on his own.\n\nBambu can be selective with other dogs and would likely thrive as the only pet in his forever home, where he can enjoy all the love and attention for himself. Though he's selective about his doggie friends, he LOVES all people! Happy to be by your side, whether he's playing or relaxing, he's up for anything you are. We think he would do well in a home with school-aged children and older.\n\nAs a student of our Training Team, Bambu is learning leash manners, impulse control and basic obedience. He's come a long way and we know he’ll benefit from continued guidance and consistent training. We are happy to show you all he's learned so far, and how to continue to improve on his solid foundation, going forward!\n\nBambu is ready to begin his next chapter with a family who will provide him with the stability, guidance, and love he truly deserves.",
+  "rawFacts": {
+    "name": "Bambu",
+    "shelterName": "Humane Educational Society",
+    "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/f85bc466d2a756a4ac6726439f4bab52/bd3da7473fef2e3dcc06c8eb9289e341.jpg",
+    "ageText": "3Y/11M/0W",
+    "sex": "Male",
+    "weightText": "53 lbs",
+    "breed": "Retriever, Labrador / Terrier, Pit Bull",
+    "goodWithKids": "Yes",
+    "goodWithCats": "",
+    "goodWithDogs": "Dog Selective",
+    "houseTrained": "Likely Housebroken",
+    "energy": "Fun-Loving Friend",
+    "specialNeeds": "",
+    "availableSinceText": "",
+    "intakeDateText": "2026-01-21",
+    "adoptionStatusText": "available"
+  },
+  "photoUrl": "https://new-s3.shelterluv.com/profile-pictures/f85bc466d2a756a4ac6726439f4bab52/bd3da7473fef2e3dcc06c8eb9289e341.jpg",
+  "featured": false,
+  "source": {
+    "kind": "shelterluv",
+    "shelterId": 5743,
+    "uniqueId": "HES-A-187053",
+    "enrichedFrom": "https://new.shelterluv.com/api/v3/available-animals/5743"
+  },
+  "attributes": [
+    "Likely Housebroken",
+    "Dog Selective",
+    "Fun-Loving Friend"
+  ]
+}
