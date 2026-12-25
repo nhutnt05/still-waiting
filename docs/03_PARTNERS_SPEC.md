@@ -1,0 +1,104 @@
+# 03 — Partners, writer and verifier spec
+
+Rule: **before writing any partner SDK call, fetch that partner's doc page (links in `06_RESOURCES.md`) and quote the line you relied on in a code comment.** Never guess method names, env var names or versions. Every partner must be called from a real code path in `convex/`; an installed package is not enough.
+
+## 1. LLM adapter (`convex/writer/llm.ts`)
+
+- Default: the provider SDK with `ANTHROPIC_API_KEY` (and optional `ANTHROPIC_BASE_URL` for a relay). Model from `LLM_MODEL`, default `claude-sonnet-5-5`; use a cheaper model such as `claude-haiku-5-5` for extraction-only fallbacks.
+- Alternative: the **Convex AI Gateway** (`convexGateway("anthropic/…")` via `@convex-dev/ai-sdk-provider`). It only works on a paid Convex plan; see `node_modules/convex/docs/ai-gateway/`. Pick it automatically when `USE_CONVEX_GATEWAY=1`.
+- Output must be JSON. Some relays ignore `json_schema` response formats, so parse the first `{…}` block yourself, validate it with zod, and retry once with a "return only JSON" nudge.
+- Temperature 0.4 for the writer, 0 for extraction.
+
+## 2. Firecrawl (`convex/ingest/firecrawl.ts`, `"use node"`)
+
+- Package `@mendable/firecrawl-js`, env `FIRECRAWL_API_KEY`.
+- One `scrape` call with formats `markdown` + `json` (with a schema). Read the current SDK docs for the exact option shape.
+- JSON schema to request:
+  ```json
+  { "name": "string", "shelterName": "string", "photoUrl": "string",
+    "ageText": "string", "sex": "string", "weightText": "string", "breed": "string",
+    "goodWithKids": "string", "goodWithCats": "string", "goodWithDogs": "string",
+    "houseTrained": "string", "energy": "string", "specialNeeds": "string",
+    "availableSinceText": "string", "intakeDateText": "string",
+    "staffNotes": "string (the full free-text description written by the shelter, verbatim)",
+    "adoptionStatusText": "string" }
+  ```
+- `notesText` stored for the verifier is `staffNotes` when it's longer than 80 chars and is found (normalized) inside the page markdown. Otherwise it's the main-content markdown section. **The verifier only trusts text that is actually on the page**, never an extractor paraphrase.
+- Timeout 30 s, one retry. Record `fetchedVia: "firecrawl"`.
+
+## 3. Anchor Browser fallback (`convex/ingest/anchor.ts`, `"use node"`)
+
+- Package `anchorbrowser`, env `ANCHORBROWSER_API_KEY`, host `api.anchorbrowser.io`.
+- Used when Firecrawl errors, returns a 403 or bot wall, or yields no notes of at least 80 chars.
+- Use Anchor's webpage-fetch / scrape tool (check the docs for the current method) to get rendered markdown or HTML. Then run the same extraction: a cheap LLM call with the same schema, at temperature 0.
+- Record `fetchedVia: "anchorbrowser"`. The pipeline UI shows "Trying a real browser…" when this path runs; that's a nice visible moment.
+
+## 4. The verifier (`convex/lib/verify.ts`) — the heart of the project
+
+Input: `sentences[] {text, evidence}`, `notesText`, `facts`. Output: per-sentence `{kept, reason?, rule?}`.
+
+Rules, applied in order (first failure removes the sentence):
+
+1. **`evidence_missing`**: `evidence` is empty or under 12 characters.
+2. **`evidence_not_found`**: `normalize(evidence)` is not a substring of `normalize(notesText)`. Normalization: NFKC, lowercase, straight quotes, collapse whitespace, strip bullets, emoji and trailing punctuation.
+3. **`contradicts_<fact>`**: the sentence mentions a risky topic and contradicts the facts, or the facts are `unknown` and the evidence doesn't explicitly cover it. Topics are keyword or regex families:
+   - kids / children / toddlers → `goodWithKids`
+   - cats / kitties → `goodWithCats`
+   - other dogs / dog-friendly / doggy pals → `goodWithDogs`
+   - house-trained / potty / crate → `houseTrained`
+   - calm / couch potato / low-key ↔ energetic / zoomies / active → `energy`
+   - healthy / no health issues / medical → `specialNeeds`
+   - numbers for age or weight → must equal facts within rounding
+4. **`overclaim`**: absolute words with no matching absolute in the evidence ("loves everyone", "perfect with", "never", "always", "100%").
+5. **`third_party_claim`**: claims about the adopter's life ("you'll never be lonely", "will fix your…") are removed.
+6. **`length`**: more than 32 words.
+
+Final rules:
+- If fewer than 2 sentences survive, publish a minimal fallback intro built **from facts only**, with a code template, no LLM: "Hi, I'm {name}. I'm a {age}-year-old {breed}. I've been waiting {days} days." Flag it `fallback: true`.
+- `reason` is human text for the UI, e.g. `Removed — shelter notes say "best as the only pet".` Quote the contradicting snippet when one exists.
+- Pure, synchronous, no I/O: easy to unit-test and easy for judges to read.
+
+## 5. Writer prompt (`convex/writer/prompt.ts`)
+
+System, summarized:
+- You write as the dog, in first person, warm and a little funny, never sad-guilt-tripping.
+- 4–6 sentences, each 8–28 words.
+- Every sentence must be supported by a verbatim quote from STAFF NOTES, copied exactly into `evidence`.
+- Do not mention kids, cats, other dogs, training, health, energy, age or weight unless the notes say it.
+- No promises about the reader's life. No "perfect", "always", "never" unless quoted.
+- Output JSON: `{"sentences":[{"text":"…","evidence":"…"}]}`.
+
+The user message carries FACTS (JSON), STAFF NOTES (verbatim), and DAYS WAITING (number or "unknown").
+
+The writer inserts sentences into `intros` one by one as they're parsed, so the UI shows them appearing. If streaming is awkward, insert them after the call with a 250 ms scheduler stagger.
+
+## 6. Photon iMessage (`convex/photon/*.ts`, `convex/http.ts`)
+
+- Packages: `spectrum-ts` (with its iMessage provider). Env: `SPECTRUM_PROJECT_ID`, `SPECTRUM_PROJECT_SECRET`, `SPECTRUM_WEBHOOK_SECRET`. Read `https://photon.codes/docs/skill.md` and the spectrum-ts iMessage pages first.
+- **Write this code fresh for this repo.** Build Break requires a new app, so copy no code from older projects; re-derive it from the docs.
+- Inbound (HTTP action → internalAction):
+  - Message contains a URL → `dogs.submitUrl` with `source: "imessage"` and `photonSpaceId`. Reply "On it — visiting the shelter page 🐾", then send the card when the job is ready (the pipeline calls `photon.send.card` on publish when `photonSpaceId` is set).
+  - Message is "❤️" / "heart" / "foster" / "I could foster" and replies to (or follows within 24 h) a card we sent → reaction with `via: "imessage"` for the latest dog shared in that space.
+  - "dog of the day on|off" → toggle S4.
+  - Anything else → one short help line. Never echo user text back into logs.
+- Outbound card text (keep it short, no more than 3 lines plus the link):
+  ```
+  🐾 Biscuit has been waiting 412 days.
+  "I nap like it's my job, and I'm very good at my job."
+  Meet him (every word checked against the shelter's notes): https://…/d/biscuit-412d-x7k2
+  ```
+- Send through a single cached Spectrum app instance per Node process. Reset it on error.
+
+## 7. Hedra (optional, off by default) (`convex/media/hedra.ts`)
+- Only when `HEDRA_API_KEY` is set. API v3 is a prepaid wallet. Use `POST /v3/files` (photo) + `elevenlabs-v3` (voice from the kept sentences) + `omnihuman-15` (talking portrait), and estimate first with `POST /v3/models/{model}/estimate`. Store the mp4 in Convex storage once per dog; never regenerate on view. Rate-limit 5 per day.
+- Never claim Hedra in `hackathon.md` unless this code path really runs.
+
+## 8. Sentry
+- Browser: `@sentry/react` in `src/main.tsx` with `VITE_SENTRY_DSN`, an error boundary around routes, `sendDefaultPii: false`, and `tracesSampleRate` 0.1.
+- Node actions: `@sentry/node` initialized lazily in `convex/lib/sentry.ts` with `SENTRY_DSN`. Wrap `pipeline.run`, `photon.inbound.handle` and `adopted.checkAll`. Tag `step` and `fetchedVia`. Never attach notes text, phone numbers or space ids.
+
+## 9. Data sources and ethics
+- Primary: any public adoption page the user pastes (shelter sites, Petfinder, Adopt-a-Pet, Shelterluv-hosted pages). Respect robots and terms. Fetch only when a person asks, plus at most one re-check a day.
+- Optional browse list: the RescueGroups.org v5 public API (free key) to find long-stay dogs by available date. Only add this if the core is done.
+- Seed wall: 6 real listings snapshotted into `tests/fixtures/listings/` with the shelter name and URL, credited on the card. If a dog gets adopted, keep the card as a happy ending.
+- No staff names, no adopter data, no phone numbers or addresses in stored notes. Strip phone-number-shaped and email-shaped text from `notesText` before saving, and log that you did.
