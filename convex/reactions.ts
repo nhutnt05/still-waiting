@@ -25,7 +25,12 @@ export async function toggleReaction(
   via: "web" | "imessage",
   mode: "toggle" | "add" = "toggle",
 ): Promise<{ on: boolean; changed: boolean; hearts: number; fosters: number }> {
-  if (dog.status !== "waiting") throw new ConvexError(`${dog.name} has found a home, so reactions are closed.`);
+  if (dog.status !== "waiting")
+    throw new ConvexError(
+      dog.status === "adopted"
+        ? `${dog.name} has found a home, so reactions are closed.`
+        : `${dog.name} is no longer listed, so reactions are closed.`,
+    );
   const limit = await rateLimiter.limit(ctx, "react", { key: actorHash });
   if (!limit.ok) throw new ConvexError("That's a lot of love at once. Give it a few seconds.");
 

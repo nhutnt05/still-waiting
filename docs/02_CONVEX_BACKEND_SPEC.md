@@ -134,7 +134,7 @@ shares: defineTable({ dogId: v.id("dogs"), spaceHash: v.string(), sentAt: v.numb
 | `intros.applyVerification` | internalMutation | runs `lib/verify.ts`, writes kept/removed + reasons |
 | `dogs.publish` | internalMutation | creates the dog, slug, stores the photo id |
 | `media.storePhoto` | internalAction | downloads the listing photo (size cap 5 MB, image/* only) → `ctx.storage.store` |
-| `adopted.checkAll` | internalAction | cron: re-fetch each waiting dog's listing at most once a day; mark adopted/gone |
+| `adopted.checkAll` | internalAction | cron: re-fetch each waiting dog's listing at most once a day; the page says "adopted" → `adopted`; 404 / "no longer available" / missing from the Shelterluv list → `gone` (we don't claim an adoption we can't see) |
 | `photon.inbound.handle` | internalAction | parse the webhook, route URL → job, "❤️"/"foster" → reaction |
 | `photon.send.card` | internalAction | send the intro + card link to a space |
 | `seed.run` | internalMutation | loads `tests/fixtures/listings/*.json` snapshots as featured dogs (idempotent) |

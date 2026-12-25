@@ -15,9 +15,11 @@
 import { ActionCache } from "@convex-dev/action-cache";
 import { v } from "convex/values";
 import { components, internal } from "../_generated/api";
-import { env, internalAction } from "../_generated/server";
+import type { Id } from "../_generated/dataModel";
+import { type ActionCtx, env, internalAction } from "../_generated/server";
 import { stripContacts } from "../lib/contacts";
 import { looksLikeDogListing } from "../lib/listingGate";
+import { reportError } from "../lib/sentry";
 import { rawFacts as rawFactsValidator } from "../schema";
 import { DEFAULT_MODEL, extractListing } from "../writer/llm";
 import { fetchWithAnchor } from "./anchor";
@@ -101,6 +103,23 @@ export const fetchListing = internalAction({
   args: { jobId: v.id("jobs"), url: v.string() },
   returns: fetchedListing,
   handler: async (ctx, { jobId, url }): Promise<FetchedListing> => {
+    const via = { current: "firecrawl" };
+    try {
+      return await fetchListingInner(ctx, jobId, url, via);
+    } catch (e) {
+      await reportError(e, { step: "fetch", fetchedVia: via.current });
+      throw e;
+    }
+  },
+});
+
+async function fetchListingInner(
+  ctx: ActionCtx,
+  jobId: Id<"jobs">,
+  url: string,
+  via: { current: string },
+): Promise<FetchedListing> {
+  {
     let fetchedVia: "firecrawl" | "anchorbrowser" = "firecrawl";
     let extracted: Extracted = {};
     let notes: string | null = null;
@@ -116,11 +135,13 @@ export const fetchListing = internalAction({
       httpStatus = fc.httpStatus ?? undefined;
     } catch (e) {
       console.warn(`firecrawl failed for ${hostOf(url)}: ${(e as Error).message.slice(0, 120)}`);
+      await reportError(e, { step: "fetch.firecrawl", fetchedVia: "firecrawl" });
     }
 
     // 2. Anchor Browser fallback + LLM extraction
     if (!notes) {
       fetchedVia = "anchorbrowser";
+      via.current = "anchorbrowser";
       await ctx.runMutation(internal.jobs.setVia, { jobId, via: "anchorbrowser" });
       const page = await anchorCache.fetch(ctx, { url });
       shelterId = shelterId ?? page.shelterId;
@@ -184,8 +205,8 @@ export const fetchListing = internalAction({
       shelterluv,
       contactsRemoved: cleaned.removed,
     };
-  },
-});
+  }
+}
 
 function stripEmpty(e: Extracted): Extracted {
   return Object.fromEntries(Object.entries(e).filter(([, value]) => Boolean(value))) as Extracted;

@@ -8,8 +8,12 @@
  * @module
  */
 
+import type * as adopted from "../adopted.js";
+import type * as adoptedDb from "../adoptedDb.js";
 import type * as crons from "../crons.js";
 import type * as dogs from "../dogs.js";
+import type * as eval from "../eval.js";
+import type * as evalData from "../evalData.js";
 import type * as fixtures from "../fixtures.js";
 import type * as http from "../http.js";
 import type * as ingest_anchor from "../ingest/anchor.js";
@@ -22,8 +26,10 @@ import type * as ingest_workflow from "../ingest/workflow.js";
 import type * as intros from "../intros.js";
 import type * as jobs from "../jobs.js";
 import type * as lib_actor from "../lib/actor.js";
+import type * as lib_adoption from "../lib/adoption.js";
 import type * as lib_contacts from "../lib/contacts.js";
 import type * as lib_days from "../lib/days.js";
+import type * as lib_evalSummary from "../lib/evalSummary.js";
 import type * as lib_facts from "../lib/facts.js";
 import type * as lib_imageType from "../lib/imageType.js";
 import type * as lib_json from "../lib/json.js";
@@ -32,6 +38,8 @@ import type * as lib_normalize from "../lib/normalize.js";
 import type * as lib_og from "../lib/og.js";
 import type * as lib_photonRoute from "../lib/photonRoute.js";
 import type * as lib_rateLimits from "../lib/rateLimits.js";
+import type * as lib_scrub from "../lib/scrub.js";
+import type * as lib_sentry from "../lib/sentry.js";
 import type * as lib_slug from "../lib/slug.js";
 import type * as lib_verify from "../lib/verify.js";
 import type * as media from "../media.js";
@@ -40,9 +48,11 @@ import type * as photon_dogOfTheDay from "../photon/dogOfTheDay.js";
 import type * as photon_inbound from "../photon/inbound.js";
 import type * as photon_send from "../photon/send.js";
 import type * as photon_status from "../photon/status.js";
+import type * as proof from "../proof.js";
 import type * as reactions from "../reactions.js";
 import type * as samples from "../samples.js";
 import type * as seed from "../seed.js";
+import type * as sentryReport from "../sentryReport.js";
 import type * as writer_intro from "../writer/intro.js";
 import type * as writer_llm from "../writer/llm.js";
 import type * as writer_prompt from "../writer/prompt.js";
@@ -54,8 +64,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  adopted: typeof adopted;
+  adoptedDb: typeof adoptedDb;
   crons: typeof crons;
   dogs: typeof dogs;
+  eval: typeof eval;
+  evalData: typeof evalData;
   fixtures: typeof fixtures;
   http: typeof http;
   "ingest/anchor": typeof ingest_anchor;
@@ -68,8 +82,10 @@ declare const fullApi: ApiFromModules<{
   intros: typeof intros;
   jobs: typeof jobs;
   "lib/actor": typeof lib_actor;
+  "lib/adoption": typeof lib_adoption;
   "lib/contacts": typeof lib_contacts;
   "lib/days": typeof lib_days;
+  "lib/evalSummary": typeof lib_evalSummary;
   "lib/facts": typeof lib_facts;
   "lib/imageType": typeof lib_imageType;
   "lib/json": typeof lib_json;
@@ -78,6 +94,8 @@ declare const fullApi: ApiFromModules<{
   "lib/og": typeof lib_og;
   "lib/photonRoute": typeof lib_photonRoute;
   "lib/rateLimits": typeof lib_rateLimits;
+  "lib/scrub": typeof lib_scrub;
+  "lib/sentry": typeof lib_sentry;
   "lib/slug": typeof lib_slug;
   "lib/verify": typeof lib_verify;
   media: typeof media;
@@ -86,9 +104,11 @@ declare const fullApi: ApiFromModules<{
   "photon/inbound": typeof photon_inbound;
   "photon/send": typeof photon_send;
   "photon/status": typeof photon_status;
+  proof: typeof proof;
   reactions: typeof reactions;
   samples: typeof samples;
   seed: typeof seed;
+  sentryReport: typeof sentryReport;
   "writer/intro": typeof writer_intro;
   "writer/llm": typeof writer_llm;
   "writer/prompt": typeof writer_prompt;

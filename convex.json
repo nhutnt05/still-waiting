@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/convex/schemas/convex.schema.json",
   "node": {
-    "externalPackages": ["anchorbrowser", "firecrawl"]
+    "externalPackages": ["anchorbrowser", "firecrawl", "@sentry/node"]
   }
 }

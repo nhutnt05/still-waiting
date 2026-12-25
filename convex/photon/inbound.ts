@@ -8,12 +8,14 @@
 // raw space id lives only on the job (needed to reply) and in groupChats (needed for dog of the
 // day). Message text is never logged.
 import { ConvexError, v } from "convex/values";
-import { internalMutation } from "../_generated/server";
+import { internal } from "../_generated/api";
+import { internalMutation, type MutationCtx } from "../_generated/server";
 import { env } from "../_generated/server";
 import { startSubmission } from "../dogs";
 import { hashActor } from "../lib/actor";
 import { HELP_TEXT, ON_IT_TEXT, routeContent } from "../lib/photonRoute";
 import { rateLimiter } from "../lib/rateLimits";
+import { scrubText } from "../lib/scrub";
 import { toggleReaction } from "../reactions";
 import { photon, photonCanSend } from "./client";
 import { sendCard, sendText, spaceHashOf } from "./send";
@@ -26,6 +28,17 @@ function errorMessage(e: unknown): string {
   return e instanceof ConvexError && typeof e.data === "string"
     ? e.data
     : "Something went wrong on our side. Please try again in a minute.";
+}
+
+/** Unexpected (non-ConvexError) failures go to Sentry; the reply still goes out and the turn completes. */
+async function reportUnexpected(ctx: MutationCtx, e: unknown): Promise<void> {
+  if (e instanceof ConvexError) return;
+  const err = e instanceof Error ? e : new Error(String(e));
+  await ctx.scheduler.runAfter(0, internal.sentryReport.report, {
+    step: "photon.inbound.handle",
+    name: err.name,
+    message: scrubText(err.message),
+  });
 }
 
 export const handle = internalMutation({
@@ -61,6 +74,7 @@ export const handle = internalMutation({
             if (dogId) await sendCard(ctx, spaceId, dogId, turnId);
             else await reply(ON_IT_TEXT);
           } catch (e) {
+            await reportUnexpected(ctx, e);
             await reply(errorMessage(e));
           }
           break;
@@ -91,6 +105,7 @@ export const handle = internalMutation({
                 : `${icon} Yours is already counted for ${dog.name}: ${count} ${noun} so far. Share the card to find more!`,
             );
           } catch (e) {
+            await reportUnexpected(ctx, e);
             await reply(errorMessage(e));
           }
           break;

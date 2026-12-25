@@ -8,12 +8,12 @@
 - **Frontend:** not deployed
 - **Convex deployment:** https://third-koala-339.convex.cloud (dev)
 - **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter, @photon-ai/convex
-- **Partner stack:** convex, firecrawl, anchorbrowser, photon
+- **Partner stack:** convex, firecrawl, anchorbrowser, photon, sentry
 - **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, optimistic updates, HTTP actions, crons, convex-helpers sessions, convex-test
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T14:37:00Z
+- **Last updated:** 2026-12-25T15:07:00Z
 
 ## Partner evidence
 
@@ -21,6 +21,7 @@
 - **Firecrawl:** the app's main page reader: one scrape with markdown + JSON-schema extraction per submitted adoption page, cached for 24 h; notes are trusted only if they appear on the page (`convex/ingest/firecrawl.ts`, `convex/ingest/fetch.ts`)
 - **Anchor Browser:** Web Unlocker fallback when Firecrawl fails or finds no notes, followed by one LLM extraction over the page text; the job shows it is using a real browser (`convex/ingest/anchor.ts`, `convex/ingest/fetch.ts`)
 - **Photon:** iMessage bot on the `@photon-ai/convex` component: signed webhooks stored before the 200, link → card replies, ❤️ / "foster" replies and love tapbacks become reactions, a daily dog-of-the-day cron, sends through the component outbox (`convex/photon/`, `convex/http.ts`, `convex/crons.ts`)
+- **Sentry:** `@sentry/react` in the browser (error boundary around the routes, 10% traces) and `@sentry/node` in the Convex Node actions: the fetch, write and adoption-check steps and unexpected iMessage handler failures report with `step` / `fetchedVia` tags only; data collection is off and a scrubber masks phone numbers, emails and space ids (`src/sentry.ts`, `src/main.tsx`, `convex/lib/sentry.ts`, `convex/lib/scrub.ts`, `convex/sentryReport.ts`). Events not yet confirmed in a Sentry project: DSNs are not set.
 
 ## Log
 
@@ -98,3 +99,16 @@ Ran a new dog end to end from iMessage: the bot answered "On it" at once, Firecr
 the LLM wrote four sentences that all passed the verifier, and the card came back 34 seconds after
 the link was sent. A ❤️ reply counted on the web card. On iMessage a repeated ❤️ now says it's
 already counted instead of undoing it (`convex/reactions.ts`).
+
+Added the daily adoption check: a cron at 14:00 UTC re-reads each waiting dog's listing at most once a
+day (Shelterluv's public available list, otherwise Firecrawl with an Anchor fallback). A page that says
+"adopted" turns the card's tag into the sage "Adopted" ribbon; a listing that disappears becomes a grey
+"No longer listed" tag, because we don't know where the dog went. Reactions freeze either way. The first
+live run checked 9 dogs (all still listed), and a second run checked none (`convex/adopted.ts`,
+`convex/adoptedDb.ts`, `convex/lib/adoption.ts`, `tests/adoption.test.ts`).
+Wired Sentry into the browser and the Convex Node actions with privacy defaults (see partner evidence).
+Ran the eval: the real writer and verifier over 20 real listings and 10 adversarial ones. 127 sentences
+written, 23 removed, 0 unsupported claims shipped; 30 of 30 planted false claims caught and 20 of 20
+true ones kept (`convex/eval.ts`, `scripts/eval.ts`, `eval/results.json`, `eval/RESULTS.md`).
+Added the `/proof` page: the eval headline, live counts from `proof.summary`, removals by rule with a
+real example each, and the verifier's rules. 195 tests pass.

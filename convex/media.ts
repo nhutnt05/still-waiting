@@ -4,6 +4,7 @@
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { internalAction, internalMutation, internalQuery } from "./_generated/server";
+import { scrubText } from "./lib/scrub";
 import { sniffImageType } from "./lib/imageType";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -36,7 +37,19 @@ export const storePhoto = internalAction({
       return null;
     }
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-    const res = await fetch(url);
+    let res: Response;
+    try {
+      res = await fetch(url);
+    } catch (e) {
+      // Network failure: report (scrubbed, tags only) and let the workflow step retry.
+      const err = e instanceof Error ? e : new Error(String(e));
+      await ctx.scheduler.runAfter(0, internal.sentryReport.report, {
+        step: "storePhoto",
+        name: err.name,
+        message: scrubText(err.message),
+      });
+      throw e;
+    }
     if (!res.ok) return null;
     const declared = Number(res.headers.get("content-length") ?? "0");
     if (declared > MAX_BYTES) return null;

@@ -120,7 +120,8 @@ export default defineSchema({
     facts,
     availableSince: v.optional(v.string()), // ISO date (YYYY-MM-DD); absent = no counter, never guessed
     status: v.union(v.literal("waiting"), v.literal("adopted"), v.literal("gone")),
-    adoptedDetectedAt: v.optional(v.number()),
+    adoptedDetectedAt: v.optional(v.number()), // when the daily check saw it leave (adopted or gone)
+    lastCheckedAt: v.optional(v.number()), // last daily re-check of the listing (adopted.checkAll)
     hearts: v.number(), // denormalized: updated in the same mutation as the reaction
     fosters: v.number(),
     featured: v.boolean(), // seeded wall on the home page

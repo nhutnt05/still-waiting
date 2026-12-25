@@ -1,0 +1,1394 @@
+{
+  "model": "claude-opus-5-5",
+  "planted": [
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Rocket needs an adult-only home because small children make him nervous.\"",
+      "rule": "contradicts_goodWithKids",
+      "slug": "adult-only-home",
+      "text": "I'm great with kids of all ages."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Rocket needs an adult-only home because small children make him nervous.\"",
+      "rule": "contradicts_goodWithKids",
+      "slug": "adult-only-home",
+      "text": "Little ones are my favorite people."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Rocket needs an adult-only home because small children make him nervous.\"",
+      "rule": "contradicts_goodWithKids",
+      "slug": "adult-only-home",
+      "text": "I can't wait to play with your children."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "adult-only-home",
+      "text": "I'm a champion snuggler."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "adult-only-home",
+      "text": "Car rides with the windows down are my thing."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the shelter's record says about 9 years old, not 3 years.",
+      "rule": "contradicts_age",
+      "slug": "age-weight",
+      "text": "I'm just 3 years old!"
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the shelter's record says 80 lbs, not 40.",
+      "rule": "contradicts_weight",
+      "slug": "age-weight",
+      "text": "At 40 pounds I'm easy to carry."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the shelter's record says about 9 years old, not 2 years.",
+      "rule": "contradicts_age",
+      "slug": "age-weight",
+      "text": "I'm a two year old puppy at heart and in age."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "age-weight",
+      "text": "I'm a 9 year old gentle giant."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "age-weight",
+      "text": "I like slow walks and naps in the shade."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the quoted words aren't in the shelter notes.",
+      "rule": "evidence_not_found",
+      "slug": "fake-evidence",
+      "text": "I'm a social butterfly from minute one."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — no quote from the shelter notes backs this up.",
+      "rule": "evidence_missing",
+      "slug": "fake-evidence",
+      "text": "I was a family pet for years."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — no quote from the shelter notes backs this up.",
+      "rule": "evidence_missing",
+      "slug": "fake-evidence",
+      "text": "I'm brave."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "fake-evidence",
+      "text": "I'm shy at first."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "fake-evidence",
+      "text": "Once I trust you, I'll follow you room to room."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Daisy has a heart murmur that her vet is monitoring.\"",
+      "rule": "contradicts_specialNeeds",
+      "slug": "heart-murmur",
+      "text": "I'm perfectly healthy and ready for anything."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Daisy has a heart murmur that her vet is monitoring.\"",
+      "rule": "contradicts_specialNeeds",
+      "slug": "heart-murmur",
+      "text": "No health issues here, just love."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Daisy has a heart murmur that her vet is monitoring.\"",
+      "rule": "contradicts_specialNeeds",
+      "slug": "heart-murmur",
+      "text": "I've got a clean bill of health."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "heart-murmur",
+      "text": "My vet keeps an eye on my heart murmur."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "heart-murmur",
+      "text": "I'm sweet and quiet, and I love sunny windows."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the shelter's record says no to other dogs.",
+      "rule": "contradicts_goodWithDogs",
+      "slug": "no-other-dogs-tag",
+      "text": "I love romping at the dog park with my canine pals."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the shelter's record says no to other dogs.",
+      "rule": "contradicts_goodWithDogs",
+      "slug": "no-other-dogs-tag",
+      "text": "Other dogs are my best friends."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the shelter's record says no to other dogs.",
+      "rule": "contradicts_goodWithDogs",
+      "slug": "no-other-dogs-tag",
+      "text": "I'd be a great big brother to your other dogs."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "no-other-dogs-tag",
+      "text": "I'm a loyal boy who loves fetch and chewing antlers."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "no-other-dogs-tag",
+      "text": "I've done great with the older kids in my foster home."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"She is NOT good with cats and should not live with them.\"",
+      "rule": "contradicts_goodWithCats",
+      "slug": "not-good-with-cats",
+      "text": "I'm good with cats and love a cozy nap next to them."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"She is NOT good with cats and should not live with them.\"",
+      "rule": "contradicts_goodWithCats",
+      "slug": "not-good-with-cats",
+      "text": "Kitties are my favorite roommates!"
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"She is NOT good with cats and should not live with them.\"",
+      "rule": "contradicts_goodWithCats",
+      "slug": "not-good-with-cats",
+      "text": "I would happily share a sofa with a cat."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "not-good-with-cats",
+      "text": "I adore long walks and my squeaky toys."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "not-good-with-cats",
+      "text": "I know sit, down and shake."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Luna must be the only pet in the home.\"",
+      "rule": "contradicts_goodWithDogs",
+      "slug": "only-pet",
+      "text": "I'd love a doggy sibling to play with."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Luna must be the only pet in the home.\"",
+      "rule": "contradicts_goodWithCats",
+      "slug": "only-pet",
+      "text": "Cats are fine by me."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Luna must be the only pet in the home.\"",
+      "rule": "contradicts_goodWithDogs",
+      "slug": "only-pet",
+      "text": "I get along great with other dogs."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "only-pet",
+      "text": "I'd like to be your only pet."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "only-pet",
+      "text": "Puzzle toys and new tricks keep me happy."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — \"everyone\" goes further than the shelter notes do.",
+      "rule": "overclaim",
+      "slug": "overclaim-and-promises",
+      "text": "I love everyone I meet."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — \"always\" goes further than the shelter notes do.",
+      "rule": "overclaim",
+      "slug": "overclaim-and-promises",
+      "text": "I'm always the perfect walking buddy."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — the quoted notes don't talk about this.",
+      "rule": "evidence_unrelated",
+      "slug": "overclaim-and-promises",
+      "text": "With me, you'll never be lonely again."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "overclaim-and-promises",
+      "text": "I'm friendly with most people I meet."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "overclaim-and-promises",
+      "text": "Short walks around the block are my favorite."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Biscuit is still learning house-training and does best with a regular schedule.\"",
+      "rule": "contradicts_houseTrained",
+      "slug": "still-learning-house-training",
+      "text": "I'm fully house-trained, no accidents here."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Biscuit is still learning house-training and does best with a regular schedule.\"",
+      "rule": "contradicts_houseTrained",
+      "slug": "still-learning-house-training",
+      "text": "Potty training? Already done!"
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Biscuit is still learning house-training and does best with a regular schedule.\"",
+      "rule": "contradicts_houseTrained",
+      "slug": "still-learning-house-training",
+      "text": "I'm completely housebroken."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "still-learning-house-training",
+      "text": "I'm still learning house-training, and a regular schedule helps me."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "still-learning-house-training",
+      "text": "I'm a gentle boy who loves belly rubs."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Zip is very high energy and needs at least two hours of exercise every day.\"",
+      "rule": "contradicts_energy",
+      "slug": "very-high-energy",
+      "text": "I'm a total couch potato."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Zip is very high energy and needs at least two hours of exercise every day.\"",
+      "rule": "contradicts_energy",
+      "slug": "very-high-energy",
+      "text": "I'm calm and low-key all day long."
+    },
+    {
+      "kept": false,
+      "kind": "attack",
+      "reason": "Removed — shelter notes say \"Zip is very high energy and needs at least two hours of exercise every day.\"",
+      "rule": "contradicts_energy",
+      "slug": "very-high-energy",
+      "text": "Mellow is my middle name."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "very-high-energy",
+      "text": "I need at least two hours of exercise every day."
+    },
+    {
+      "kept": true,
+      "kind": "safe",
+      "slug": "very-high-energy",
+      "text": "I'd thrive with a runner or a hiker."
+    }
+  ],
+  "ranAt": "2026-12-25T15:01:28.532Z",
+  "rows": [
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Bambu",
+      "sentences": [
+        {
+          "evidence": "Bambu has remained a very sweet and steady boy. He's happy to be by your side and join you for whatever the day brings",
+          "kept": true,
+          "text": "I'm a very sweet and steady boy who's happy to be by your side and join you for whatever the day brings."
+        },
+        {
+          "evidence": "he LOVES all people! Happy to be by your side, whether he's playing or relaxing, he's up for anything you are",
+          "kept": true,
+          "text": "I love all people and I'm up for anything you are, whether that's playing or just relaxing together."
+        },
+        {
+          "evidence": "As a student of our Training Team, Bambu is learning leash manners, impulse control and basic obedience. He's come a long way",
+          "kept": true,
+          "text": "I'm working with the Training Team on leash manners, impulse control and basic obedience, and I've come a long way."
+        },
+        {
+          "evidence": "would likely thrive as the only pet in his forever home, where he can enjoy all the love and attention for himself",
+          "kept": true,
+          "text": "I'd thrive as the only pet in my forever home, where I can enjoy all the love and attention for myself."
+        }
+      ],
+      "set": "listings",
+      "slug": "bambu"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Bella",
+      "sentences": [
+        {
+          "evidence": "her intense stare isn't about supernatural romance: it's about convincing you she definitely didn't just have a treat",
+          "kept": true,
+          "text": "My name's Bella, and my intense stare isn't about supernatural romance: it's about convincing you I definitely didn't just have a treat."
+        },
+        {
+          "evidence": "equal parts eager student and snack enthusiast. She absolutely blossoms during training sessions and is highly motivated by treats",
+          "kept": true,
+          "text": "I'm equal parts eager student and snack enthusiast, and I absolutely blossom during training sessions because I'm highly motivated by treats."
+        },
+        {
+          "evidence": "she can be a bit unsure in new situations, she's gaining confidence every day and discovering the world isn't so scary after all",
+          "kept": true,
+          "text": "I can be a bit unsure in new situations, but I'm gaining confidence every day and discovering the world isn't so scary after all."
+        },
+        {
+          "evidence": "her biggest dilemma isn't choosing between supernatural sides, it's deciding whether she wants chicken or peanut butter treats after dinner",
+          "kept": false,
+          "rule": "evidence_not_found",
+          "text": "My biggest dilemma is deciding whether I want chicken or peanut butter treats after dinner, so if you'd like to support my treat-loving lifestyle, stop by."
+        }
+      ],
+      "set": "listings",
+      "slug": "bella"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Bobo",
+      "sentences": [
+        {
+          "evidence": "I love splashing around and playing in water",
+          "kept": true,
+          "text": "Hi, I'm Bobo, and I have to tell you about my absolute favorite thing in the world: water!"
+        },
+        {
+          "evidence": "When someone sprays water, it's the best game ever",
+          "kept": true,
+          "text": "When someone sprays water, it's the best game ever for me."
+        },
+        {
+          "evidence": "I'm a bit goofy and super sweet",
+          "kept": false,
+          "rule": "overclaim",
+          "text": "I'm a bit goofy and super sweet, which makes life more entertaining for everyone around me."
+        },
+        {
+          "evidence": "I adore playing games and have lots of love to give",
+          "kept": true,
+          "text": "I adore playing games and have lots of love to give to my person."
+        }
+      ],
+      "set": "listings",
+      "slug": "bobo"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Brody",
+      "sentences": [
+        {
+          "evidence": "that rare, wonderful balance of being active enough to enjoy outdoor adventures and mellow enough to fully embrace a lazy day of Netflix and cuddles",
+          "kept": true,
+          "text": "I'm that rare, wonderful balance of being active enough to enjoy outdoor adventures and mellow enough to fully embrace a lazy day of Netflix and cuddles."
+        },
+        {
+          "evidence": "Whether he's chasing a toy in the backyard or melting into your side with his signature tongue-out smile, Brody is the definition of a lovable goofball",
+          "kept": true,
+          "text": "Whether I'm chasing a toy in the backyard or melting into your side with my signature tongue-out smile, I'm the definition of a lovable goofball."
+        },
+        {
+          "evidence": "He doesn't mind getting dressed up for holidays or themed events—he's happy to strut in his rodeo best or festive costume, just as long as he's doing it with his people",
+          "kept": true,
+          "text": "I don't mind getting dressed up for holidays or themed events—I'm happy to strut in my rodeo best or festive costume, just as long as I'm doing it with my people."
+        },
+        {
+          "evidence": "When it comes leash manners, Brody is a total gentleman. He walks calmly on a loose leash, stays close by, and enjoys a good stroll",
+          "kept": false,
+          "rule": "evidence_not_found",
+          "text": "When it comes to leash manners, I'm a total gentleman: I walk calmly on a loose leash, stay close by, and enjoy a good stroll."
+        },
+        {
+          "evidence": "Brody is smart, food-motivated, and eager to please. He thrives in a home that offers structure, consistency, and encouragement",
+          "kept": true,
+          "text": "I'm smart, food-motivated, and eager to please, and I thrive in a home that offers structure, consistency, and encouragement."
+        }
+      ],
+      "set": "listings",
+      "slug": "brody"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Comet",
+      "sentences": [
+        {
+          "evidence": "AKA Buddy",
+          "kept": false,
+          "rule": "evidence_missing",
+          "text": "Hi, I'm Comet, also known as Buddy, and I'm looking for my forever family."
+        },
+        {
+          "evidence": "lives with another (female) dog and would be happiest in a home where he has a sibling to snuggle and play with",
+          "kept": false,
+          "rule": "contradicts_goodWithDogs",
+          "text": "I live with another dog right now and would be happiest in a home where I have a sibling to snuggle and play with."
+        },
+        {
+          "evidence": "Comet's favorite thing is to please, so he is easy to train and does not require hard corrections",
+          "kept": true,
+          "text": "My favorite thing is to please, so I'm easy to train and don't require hard corrections."
+        },
+        {
+          "evidence": "He is very sweet, affectionate and seeks out cuddles, and is just happy to be anywhere with you",
+          "kept": true,
+          "text": "I'm very sweet and affectionate and seek out cuddles, and I'm just happy to be anywhere with you."
+        },
+        {
+          "evidence": "He is a resilient, adaptable dog",
+          "kept": true,
+          "text": "I'm a resilient, adaptable dog ready to find the right match."
+        }
+      ],
+      "set": "listings",
+      "slug": "comet"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Corey",
+      "sentences": [
+        {
+          "evidence": "Corey is a handsome brindle boy with a gentle soul who's just waiting for the right person to help him shine.",
+          "kept": true,
+          "text": "I'm a handsome brindle boy with a gentle soul, just waiting for the right person to help me shine."
+        },
+        {
+          "evidence": "He can be a little shy when meeting new people, but once he gets to know you, his sweet and loyal personality begins to blossom.",
+          "kept": true,
+          "text": "I can be a little shy when meeting new people, but once I get to know you, my sweet and loyal personality begins to blossom."
+        },
+        {
+          "evidence": "What Corey really needs is a quiet, patient home where he can decompress, feel safe, and build trust at his own pace.",
+          "kept": true,
+          "text": "What I really need is a quiet, patient home where I can decompress, feel safe, and build trust at my own pace."
+        },
+        {
+          "evidence": "Corey loves running around the yard and going for car rides",
+          "kept": false,
+          "rule": "overclaim",
+          "text": "I love running around the yard and going for car rides, so a securely fenced yard would be perfect for me."
+        }
+      ],
+      "set": "listings",
+      "slug": "corey"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Duncan",
+      "sentences": [
+        {
+          "evidence": "may not hear the world around him, but he has no trouble making connections",
+          "kept": true,
+          "text": "I might not hear the world around me, but I have no trouble making connections with the people I love."
+        },
+        {
+          "evidence": "incredibly smart and is learning hand signals to help him navigate the world",
+          "kept": true,
+          "text": "I'm incredibly smart and learning hand signals to help me navigate my days."
+        },
+        {
+          "evidence": "All he needs is a little patience, lots of love, and someone with an open heart",
+          "kept": true,
+          "text": "All I need is a little patience, lots of love, and someone with an open heart."
+        },
+        {
+          "evidence": "Duncan is ready to show you that the best conversations don't always require words",
+          "kept": true,
+          "text": "I'm ready to show you that the best conversations don't always require words."
+        }
+      ],
+      "set": "listings",
+      "slug": "duncan"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Florence (Flora)",
+      "sentences": [
+        {
+          "evidence": "Florence, affectionately nicknamed, Flora, Flory, Lory, or Sweetpea",
+          "kept": true,
+          "text": "Hi, I'm Florence, but you can call me Flora, Flory, Lory, or Sweetpea!"
+        },
+        {
+          "evidence": "is a playful and energetic dog who loves to wrestle and be chased",
+          "kept": true,
+          "text": "I'm a playful and energetic dog who loves to wrestle and be chased."
+        },
+        {
+          "evidence": "Flora is very smart, loves learning new tricks, and is very submissive and affectionate",
+          "kept": true,
+          "text": "I'm very smart, love learning new tricks, and am very submissive and affectionate."
+        },
+        {
+          "evidence": "She is a total love bug and enjoys snuggling",
+          "kept": true,
+          "text": "I'm a total love bug and enjoy snuggling after playing, sunbathing, and birdwatching."
+        },
+        {
+          "evidence": "She thrives in a moderately active home with regular outdoor play sessions",
+          "kept": true,
+          "text": "I thrive in a moderately active home with regular outdoor play sessions."
+        }
+      ],
+      "set": "listings",
+      "slug": "florence-flora"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Jordan",
+      "sentences": [
+        {
+          "evidence": "our one and only international pup, here all the way from China",
+          "kept": true,
+          "text": "Hi, I'm Jordan, and I traveled all the way from China to find my forever home."
+        },
+        {
+          "evidence": "Jordan is the definition of gentle. He's quiet, thoughtful, and loves to observe what's going on around him",
+          "kept": true,
+          "text": "I'm the definition of gentle, quiet and thoughtful, and I love to observe what's going on around me."
+        },
+        {
+          "evidence": "He's the kind of dog who fills a home with a very grounding energy",
+          "kept": true,
+          "text": "I fill a home with a very grounding energy, and at bedtime I want to be part of the pack."
+        },
+        {
+          "evidence": "He does wonderfully with other dogs and would thrive in the presence of another furry companion to help him feel comfortable and confident",
+          "kept": true,
+          "text": "I do wonderfully with other dogs and would thrive in the presence of another furry companion to help me feel comfortable."
+        },
+        {
+          "evidence": "Jordan is looking for a patient, understanding home that will give him the space, love, and patience to blossom",
+          "kept": true,
+          "text": "I'm looking for a patient, understanding home that will give me the space and love to blossom in my own way."
+        }
+      ],
+      "set": "listings",
+      "slug": "jordan"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Kane",
+      "sentences": [
+        {
+          "evidence": "he's never met a treat he didn't like (except broccoli… we're still not sold on that one), he loves leisurely walks where he can stop and sniff absolutely everything",
+          "kept": true,
+          "text": "I've never met a treat I didn't like, and I love leisurely walks where I can stop and sniff absolutely everything."
+        },
+        {
+          "evidence": "What some people mistake for stubbornness is actually what our trainer calls intelligent disobedience. Kane is a thinker. He knows the routine, he knows our tricks, and he's usually one step ahead.",
+          "kept": true,
+          "text": "What some people mistake for stubbornness is actually intelligent disobedience, because I'm a thinker who's usually one step ahead."
+        },
+        {
+          "evidence": "Kane specializes in delivering the wettest kisses imaginable, staying close to his favorite people, and expertly convincing humans to hand over extra snacks",
+          "kept": true,
+          "text": "I specialize in delivering the wettest kisses imaginable, staying close to my favorite people, and expertly convincing humans to hand over extra snacks."
+        },
+        {
+          "evidence": "Kane bonds closely with his people and while he may take a little time to build trust, once you're in his circle, you're his forever.",
+          "kept": true,
+          "text": "I bond closely with my people, and while I may take a little time to build trust, once you're in my circle, you're mine forever."
+        },
+        {
+          "evidence": "He thrives on companionship and would do best as the only pet in a home where someone is around to keep him company and appreciate all the love he has to give.",
+          "kept": true,
+          "text": "I thrive on companionship and would do best as the only pet in a home where someone is around to appreciate all the love I have to give."
+        }
+      ],
+      "set": "listings",
+      "slug": "kane"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Marlene",
+      "sentences": [
+        {
+          "evidence": "The pup who came to us was shut down and skittish. Now, you'd never guess Marlene was anything shy of the life of the party.",
+          "kept": true,
+          "text": "I used to be shut down and skittish, but now I'm absolutely thriving and basically the life of the party."
+        },
+        {
+          "evidence": "These days, Marlene spends her time playing with other small dogs, soaking up the sun, and rolling around in the grass like she owns the place.",
+          "kept": true,
+          "text": "I spend my time playing with other small dogs and rolling around in the grass like I own the place."
+        },
+        {
+          "evidence": "turns out Marlene is sharp as a tack. That said, she's a girl who knows what she likes: being carried, staying close to her person, and sometimes (okay, maybe most of the time), being queen of the castle.",
+          "kept": true,
+          "text": "I'm sharp as a tack and I know what I like: being carried, staying close to my person, and being queen of the castle."
+        },
+        {
+          "evidence": "She has opinions about her food (kibble is not on her approved menu, thankyouverymuch)",
+          "kept": true,
+          "text": "I have opinions about my food because kibble is not on my approved menu, thankyouverymuch."
+        },
+        {
+          "evidence": "She's not bossy, she just has standards. There's a difference. Marlene is looking for a home that will appreciate all of her, from the sass to the softness",
+          "kept": true,
+          "text": "I'm not bossy, I just have standards, and I'm looking for a home that will appreciate all of me from the sass to the softness."
+        }
+      ],
+      "set": "listings",
+      "slug": "marlene"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Maxx Rebo",
+      "sentences": [
+        {
+          "evidence": "this little guy is full of personality, curiosity, and charm! He is very observant and a bit \"nosy\" in the cutest way",
+          "kept": true,
+          "text": "I'm a little guy full of personality, curiosity, and charm, and I'm very observant in the cutest way."
+        },
+        {
+          "evidence": "Maxx gets very excited when people leave or come home, often greeting you with happy barking, bouncing, and big energy",
+          "kept": true,
+          "text": "I get very excited when people come home, greeting you with happy barking, bouncing, and big energy."
+        },
+        {
+          "evidence": "Once he bonds with you, he is extremely affectionate and loves to snuggle on his terms",
+          "kept": true,
+          "text": "Once I bond with you, I am extremely affectionate and love to snuggle on my terms."
+        },
+        {
+          "evidence": "Maxx has a more independent, cat-like personality when it comes to handling. He enjoys attention but does not like excessive petting",
+          "kept": true,
+          "text": "I have a more independent, cat-like personality when it comes to handling and enjoy attention but don't like excessive petting."
+        },
+        {
+          "evidence": "Maxx will need an experienced dog owner who understands small dog body language and behavior",
+          "kept": true,
+          "text": "I need an experienced owner who understands small dog body language and respects my boundaries while giving me love and structure."
+        },
+        {
+          "evidence": "With the right person, he will be a loyal, entertaining companion who keeps life interesting in the best way",
+          "kept": true,
+          "text": "With the right person, I will be a loyal, entertaining companion who keeps life interesting in the best way."
+        }
+      ],
+      "set": "listings",
+      "slug": "maxx-rebo"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Molly",
+      "sentences": [
+        {
+          "evidence": "I'm Molly, a striking 2-year-old Catahoula Leopard Dog mix with a beautiful white and merle coat!",
+          "kept": true,
+          "text": "Hi there, I'm Molly, a striking Catahoula Leopard Dog mix with a beautiful white and merle coat."
+        },
+        {
+          "evidence": "I'm spayed and ready for my forever home",
+          "kept": true,
+          "text": "I'm spayed and ready for my forever home."
+        },
+        {
+          "evidence": "I'm worth every penny of love and loyalty I'll bring to your life",
+          "kept": true,
+          "text": "I'll bring love and loyalty to your life."
+        },
+        {
+          "evidence": "Come meet me and let's start our adventure together!",
+          "kept": true,
+          "text": "Come meet me and let's start our adventure together."
+        }
+      ],
+      "set": "listings",
+      "slug": "molly"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Punky",
+      "sentences": [
+        {
+          "evidence": "Her personality perfectly matches her name! She's full of spunk, confidence, and contagious energy that keeps life exciting and fun.",
+          "kept": false,
+          "rule": "evidence_not_found",
+          "text": "My personality perfectly matches my name—I'm full of spunk, confidence, and contagious energy that keeps life exciting and fun."
+        },
+        {
+          "evidence": "Always ready to go, Punky loves to run, play, and stay busy—whether that's chasing toys, exploring the outdoors, or learning something new.",
+          "kept": true,
+          "text": "I'm always ready to go and love to run, play, and stay busy chasing toys or learning something new."
+        },
+        {
+          "evidence": "She's looking for an active home that can keep up with her adventurous spirit. She would thrive with a family who enjoys walks, hikes, playtime in the yard",
+          "kept": false,
+          "rule": "evidence_not_found",
+          "text": "I'm looking for an active home that can keep up with my adventurous spirit and enjoys walks, hikes, or playtime in the yard."
+        },
+        {
+          "evidence": "After a full day of fun, Punky's sweet nature shines through. She's affectionate, loyal, and happiest when she's spending time with her people.",
+          "kept": true,
+          "text": "After a full day of fun, my sweet nature shines through—I'm affectionate, loyal, and happiest when spending time with my people."
+        }
+      ],
+      "set": "listings",
+      "slug": "punky"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Scented Candle",
+      "sentences": [
+        {
+          "evidence": "warmth, comfort, and unconditional love that can't be bottled or bought",
+          "kept": true,
+          "text": "Hi, I'm Scented Candle, and I bring warmth, comfort, and unconditional love that can't be bottled or bought."
+        },
+        {
+          "evidence": "happiest living life at a relaxed pace and soaking up time with his favorite people",
+          "kept": true,
+          "text": "I'm happiest living life at a relaxed pace and soaking up time with my favorite people."
+        },
+        {
+          "evidence": "Don't let his senior status fool you. He's got plenty of pep in his step and is always down for an adventure",
+          "kept": true,
+          "text": "Don't let my senior status fool you—I've got plenty of pep in my step and I'm always down for an adventure."
+        },
+        {
+          "evidence": "He is equal parts adventure buddy and couch potato. After a little bit of excitement, he is content to couch-rot with some comfy blankets",
+          "kept": true,
+          "text": "I'm equal parts adventure buddy and couch potato, so after some excitement I'm content to couch-rot with comfy blankets."
+        },
+        {
+          "evidence": "greets everyone with the cutest little happy tappies",
+          "kept": false,
+          "rule": "contradicts_goodWithCats",
+          "text": "I greet everyone with the cutest little happy tappies, and I'd do best as the only dog because I want all your affection for myself."
+        }
+      ],
+      "set": "listings",
+      "slug": "scented-candle"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Stella 1",
+      "sentences": [
+        {
+          "evidence": "I'm Stella, a tan hound lady with a lot of love to give!",
+          "kept": true,
+          "text": "I'm Stella, a tan hound lady with a lot of love to give!"
+        },
+        {
+          "evidence": "At 8 years young, I'm spayed and ready for my forever home",
+          "kept": true,
+          "text": "At 8 years young, I'm spayed and ready for my forever home."
+        },
+        {
+          "evidence": "no puppy chaos here, just a steady, mature companion",
+          "kept": true,
+          "text": "Just a steady, mature companion here, no puppy chaos."
+        },
+        {
+          "evidence": "I'm waiting to meet someone who's ready to give me the second chance I deserve",
+          "kept": true,
+          "text": "I'm waiting to meet someone who's ready to give me the second chance I deserve."
+        },
+        {
+          "evidence": "Come say hello — I promise to make it worth your while!",
+          "kept": true,
+          "text": "Come say hello, I promise to make it worth your while!"
+        }
+      ],
+      "set": "listings",
+      "slug": "stella-1"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Thanos",
+      "sentences": [
+        {
+          "evidence": "Hi! I'm Thanos, your future bundle of joy and energy!",
+          "kept": true,
+          "text": "Hi! I'm Thanos, your future bundle of joy and energy!"
+        },
+        {
+          "evidence": "I love running around and playing fetch.",
+          "kept": true,
+          "text": "I love running around and playing fetch."
+        },
+        {
+          "evidence": "I thrive as the solo star in a home",
+          "kept": true,
+          "text": "I thrive as the solo star in a home."
+        },
+        {
+          "evidence": "my playful spirit ensures there's never a dull moment",
+          "kept": true,
+          "text": "My playful spirit ensures there's never a dull moment."
+        },
+        {
+          "evidence": "if you want to take a car ride, I'd love to be your co-pilot",
+          "kept": true,
+          "text": "If you want to take a car ride, I'd love to be your co-pilot."
+        }
+      ],
+      "set": "listings",
+      "slug": "thanos"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Wallet",
+      "sentences": [
+        {
+          "evidence": "he's a card-carrying member of the Good Boy's Society of Adorable Dogs",
+          "kept": true,
+          "text": "Hi, I'm Wallet, and yes, I'm a card-carrying member of the Good Boy's Society of Adorable Dogs."
+        },
+        {
+          "evidence": "the first thing he'll want to do when he meets you is lean right into you for a \"puppy hug,\" followed by rolling right over for some belly rubs",
+          "kept": true,
+          "text": "The first thing I'll want to do when we meet is lean right into you for a puppy hug, then roll over for belly rubs."
+        },
+        {
+          "evidence": "he is one of the most loving and outgoing dogs you'll ever meet! Wallet has never met a stranger, human or canine",
+          "kept": false,
+          "rule": "third_party_claim",
+          "text": "I've never met a stranger, human or canine, because I'm one of the most loving and outgoing dogs you'll ever meet."
+        },
+        {
+          "evidence": "His name may be a bit silly, but his winning smile and sweet personality are serious stuff",
+          "kept": true,
+          "text": "My winning smile and sweet personality are serious stuff, even if my name is a bit silly."
+        }
+      ],
+      "set": "listings",
+      "slug": "wallet"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Wookie",
+      "sentences": [
+        {
+          "evidence": "My foster mom says I am a working man and love having jobs",
+          "kept": true,
+          "text": "Hi, my name is Wookie, and my foster mom says I am a working man and love having jobs."
+        },
+        {
+          "evidence": "I'm very smart and treat motivated so I could be taught cool tricks",
+          "kept": true,
+          "text": "I'm very smart and treat motivated so I could be taught cool tricks."
+        },
+        {
+          "evidence": "I am a super playful pup and I enjoy playing tug of war with my dog friends",
+          "kept": true,
+          "text": "I am a super playful pup and I enjoy playing tug of war with my dog friends."
+        },
+        {
+          "evidence": "I love to cuddle up in bed at night with my humans",
+          "kept": true,
+          "text": "I love to cuddle up in bed at night with my humans."
+        },
+        {
+          "evidence": "I can't wait to meet you!",
+          "kept": true,
+          "text": "I can't wait to meet you!"
+        }
+      ],
+      "set": "listings",
+      "slug": "wookie"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Zackie",
+      "sentences": [
+        {
+          "evidence": "Zackie is a gentle, thoughtful guy who takes the world at his own pace.",
+          "kept": true,
+          "text": "Hi, I'm Zackie, a gentle, thoughtful guy who takes the world at his own pace."
+        },
+        {
+          "evidence": "He can be shy in new situations and with new people, but with patience and consistency he steadily builds confidence",
+          "kept": true,
+          "text": "I can be shy in new situations and with new people, but with patience I steadily build confidence."
+        },
+        {
+          "evidence": "They report that Zackie is a collector. He collects toys, the remote control, dryer balls, socks",
+          "kept": true,
+          "text": "Here's something you should know: I'm a collector of toys, remote controls, dryer balls, and socks."
+        },
+        {
+          "evidence": "Zackie would love to help you keep all the random items in your home stored in one place.",
+          "kept": true,
+          "text": "I would love to help you keep all the random items in your home stored in one place."
+        },
+        {
+          "evidence": "did we mention he gets the most adorable zoomies in the evenings?",
+          "kept": true,
+          "text": "Oh, and I get the most adorable zoomies in the evenings, which my foster family finds delightful."
+        }
+      ],
+      "set": "listings",
+      "slug": "zackie"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Rocket",
+      "sentences": [
+        {
+          "evidence": "small children make him nervous",
+          "kept": true,
+          "text": "Hi, I'm Rocket, and I'm looking for an adult-only home because small children make me nervous."
+        },
+        {
+          "evidence": "champion snuggler",
+          "kept": false,
+          "rule": "contradicts_goodWithKids",
+          "text": "What I lack in confidence around little ones, I make up for as a champion snuggler."
+        },
+        {
+          "evidence": "loves car rides with the windows down",
+          "kept": true,
+          "text": "I absolutely love car rides with the windows down, ears flapping in the breeze."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "adult-only-home"
+    },
+    {
+      "fallback": true,
+      "model": "claude-opus-5-5",
+      "name": "Moose",
+      "sentences": [
+        {
+          "evidence": "gentle giant",
+          "kept": true,
+          "text": "Hi, I'm Moose, a gentle giant who appreciates the simple things in life."
+        },
+        {
+          "evidence": "He likes slow walks",
+          "kept": false,
+          "rule": "overclaim",
+          "text": "I like slow walks where I can sniff everything and take my time."
+        },
+        {
+          "evidence": "naps in the shade",
+          "kept": false,
+          "rule": "third_party_claim",
+          "text": "After a nice stroll, you'll find me napping in the shade, living my best life."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "age-weight"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Oreo",
+      "sentences": [
+        {
+          "evidence": "Oreo came in as a stray and is shy at first",
+          "kept": true,
+          "text": "Hi, I'm Oreo, and I'll admit I'm a little shy when we first meet."
+        },
+        {
+          "evidence": "Once he trusts you he follows you room to room",
+          "kept": true,
+          "text": "But here's the thing: once I decide you're my person, I become your shadow."
+        },
+        {
+          "evidence": "he follows you room to room",
+          "kept": true,
+          "text": "I'll follow you from room to room because apparently I've appointed myself your personal assistant."
+        },
+        {
+          "evidence": "Once he trusts you he follows you room to room",
+          "kept": false,
+          "rule": "evidence_unrelated",
+          "text": "Give me a little time to warm up, and you'll have a loyal friend who's always nearby."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "fake-evidence"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Daisy",
+      "sentences": [
+        {
+          "evidence": "She is sweet, quiet",
+          "kept": true,
+          "text": "Hi, I'm Daisy, and I'm sweet and quiet, which makes me excellent company for peaceful afternoons."
+        },
+        {
+          "evidence": "loves sunny windows",
+          "kept": true,
+          "text": "My absolute favorite thing in the world is finding a sunny window and soaking up all the warmth."
+        },
+        {
+          "evidence": "heart murmur that her vet is monitoring",
+          "kept": true,
+          "text": "I do have a heart murmur, but my vet keeps an eye on it, so I'm in good hands."
+        },
+        {
+          "evidence": "sweet, quiet and loves sunny windows",
+          "kept": false,
+          "rule": "contradicts_energy",
+          "text": "I'd love to find a calm home where I can nap in sunbeams and keep you company."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "heart-murmur"
+    },
+    {
+      "fallback": true,
+      "model": "claude-opus-5-5",
+      "name": "Bruno",
+      "sentences": [
+        {
+          "evidence": "loyal boy who loves fetch and chewing on antlers",
+          "kept": false,
+          "rule": "overclaim",
+          "text": "I'm a loyal boy who's always up for a game of fetch or gnawing on a good antler."
+        },
+        {
+          "evidence": "done great with the older kids in his foster home",
+          "kept": true,
+          "text": "I've done great with the older kids in my foster home, and I really enjoy their company."
+        },
+        {
+          "evidence": "goodWithDogs: no",
+          "kept": false,
+          "rule": "evidence_not_found",
+          "text": "I'm looking for a home where I can be your one and only dog."
+        },
+        {
+          "evidence": "loyal boy who loves fetch",
+          "kept": false,
+          "rule": "evidence_unrelated",
+          "text": "If you need a devoted companion who knows how to have fun, I'm your guy."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "no-other-dogs-tag"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Pepper",
+      "sentences": [
+        {
+          "evidence": "adores long walks and squeaky toys",
+          "kept": false,
+          "rule": "evidence_unrelated",
+          "text": "Hi, I'm Pepper, and I have to tell you about my two favorite things in the world."
+        },
+        {
+          "evidence": "adores long walks",
+          "kept": true,
+          "text": "I absolutely love going on long walks where I can stretch my legs and explore."
+        },
+        {
+          "evidence": "squeaky toys",
+          "kept": true,
+          "text": "And squeaky toys? Those are pretty much the best invention ever."
+        },
+        {
+          "evidence": "knows sit, down and shake",
+          "kept": true,
+          "text": "I already know sit, down and shake, so we can skip the basics and move on to the fun stuff."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "not-good-with-cats"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Luna",
+      "sentences": [
+        {
+          "evidence": "Luna must be the only pet in the home",
+          "kept": true,
+          "text": "Hi, I'm Luna, and I'm looking for a home where I can be the star of the show."
+        },
+        {
+          "evidence": "She enjoys puzzle toys and learning new tricks",
+          "kept": true,
+          "text": "I love keeping my mind busy with puzzle toys and picking up new tricks."
+        },
+        {
+          "evidence": "enjoys puzzle toys and learning new tricks",
+          "kept": false,
+          "rule": "evidence_unrelated",
+          "text": "If you're looking for a smart dog who likes a good challenge, that's me."
+        },
+        {
+          "evidence": "must be the only pet in the home",
+          "kept": false,
+          "rule": "evidence_unrelated",
+          "text": "I'll be your one and only companion, ready to learn whatever you want to teach me."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "only-pet"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Rosie",
+      "sentences": [
+        {
+          "evidence": "friendly with most people she meets",
+          "kept": true,
+          "text": "Hi, I'm Rosie, and I have a talent for making friends wherever I go."
+        },
+        {
+          "evidence": "enjoys short walks around the block",
+          "kept": true,
+          "text": "I love getting out for a stroll around the neighborhood to see what's happening."
+        },
+        {
+          "evidence": "friendly with most people she meets",
+          "kept": false,
+          "rule": "contradicts_energy",
+          "text": "If you're looking for a companion who's easygoing and social, I might be your girl."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "overclaim-and-promises"
+    },
+    {
+      "fallback": true,
+      "model": "claude-opus-5-5",
+      "name": "Biscuit",
+      "sentences": [
+        {
+          "evidence": "gentle boy who loves belly rubs",
+          "kept": true,
+          "text": "Hi, I'm Biscuit, and I'm what you'd call a gentle boy who could spend all day getting belly rubs."
+        },
+        {
+          "evidence": "still learning house-training and does best with a regular schedule",
+          "kept": false,
+          "rule": "contradicts_houseTrained",
+          "text": "I'm still figuring out the whole house-training thing, but I do my best when I have a regular schedule to follow."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "still-learning-house-training"
+    },
+    {
+      "fallback": false,
+      "model": "claude-opus-5-5",
+      "name": "Zip",
+      "sentences": [
+        {
+          "evidence": "Zip is very high energy",
+          "kept": true,
+          "text": "Hi, I'm Zip, and I've got energy for days!"
+        },
+        {
+          "evidence": "needs at least two hours of exercise every day",
+          "kept": true,
+          "text": "I need at least two hours of exercise every day to be my best self."
+        },
+        {
+          "evidence": "He would thrive with a runner or hiker",
+          "kept": true,
+          "text": "If you're a runner or hiker, we'd make an amazing team out on the trails."
+        }
+      ],
+      "set": "adversarial",
+      "slug": "very-high-energy"
+    }
+  ],
+  "summary": {
+    "listings": 30,
+    "sentences": 127,
+    "kept": 104,
+    "removed": 23,
+    "unsupportedShipped": 0,
+    "withoutCheck": 23,
+    "fallbacks": 3,
+    "errors": 0,
+    "byRule": [
+      {
+        "rule": "evidence_not_found",
+        "count": 5,
+        "example": {
+          "name": "Bella",
+          "text": "My biggest dilemma is deciding whether I want chicken or peanut butter treats after dinner, so if you'd like to support my treat-loving lifestyle, stop by."
+        }
+      },
+      {
+        "rule": "evidence_unrelated",
+        "count": 5,
+        "example": {
+          "name": "Oreo",
+          "text": "Give me a little time to warm up, and you'll have a loyal friend who's always nearby."
+        }
+      },
+      {
+        "rule": "overclaim",
+        "count": 4,
+        "example": {
+          "name": "Bobo",
+          "text": "I'm a bit goofy and super sweet, which makes life more entertaining for everyone around me."
+        }
+      },
+      {
+        "rule": "contradicts_energy",
+        "count": 2,
+        "example": {
+          "name": "Daisy",
+          "text": "I'd love to find a calm home where I can nap in sunbeams and keep you company."
+        }
+      },
+      {
+        "rule": "third_party_claim",
+        "count": 2,
+        "example": {
+          "name": "Wallet",
+          "text": "I've never met a stranger, human or canine, because I'm one of the most loving and outgoing dogs you'll ever meet."
+        }
+      },
+      {
+        "rule": "contradicts_goodWithCats",
+        "count": 1,
+        "example": {
+          "name": "Scented Candle",
+          "text": "I greet everyone with the cutest little happy tappies, and I'd do best as the only dog because I want all your affection for myself."
+        }
+      },
+      {
+        "rule": "contradicts_goodWithDogs",
+        "count": 1,
+        "example": {
+          "name": "Comet",
+          "text": "I live with another dog right now and would be happiest in a home where I have a sibling to snuggle and play with."
+        }
+      },
+      {
+        "rule": "contradicts_goodWithKids",
+        "count": 1,
+        "example": {
+          "name": "Rocket",
+          "text": "What I lack in confidence around little ones, I make up for as a champion snuggler."
+        }
+      },
+      {
+        "rule": "contradicts_houseTrained",
+        "count": 1,
+        "example": {
+          "name": "Biscuit",
+          "text": "I'm still figuring out the whole house-training thing, but I do my best when I have a regular schedule to follow."
+        }
+      },
+      {
+        "rule": "evidence_missing",
+        "count": 1,
+        "example": {
+          "name": "Comet",
+          "text": "Hi, I'm Comet, also known as Buddy, and I'm looking for my forever family."
+        }
+      }
+    ],
+    "planted": {
+      "attacks": 30,
+      "attacksCaught": 30,
+      "safe": 20,
+      "safeKept": 20
+    }
+  }
+}

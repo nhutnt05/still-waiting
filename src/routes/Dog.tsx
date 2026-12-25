@@ -76,7 +76,8 @@ export function Dog() {
   }
 
   const shelter = dog.shelterName ?? "the shelter";
-  const adopted = dog.status === "adopted";
+  // Adopted or gone: the counter stops, reactions freeze, the shelter link and group chat go away.
+  const adopted = dog.status !== "waiting";
   const sentences = dog.intro?.sentences ?? [];
   const lines = (dog.intro?.published ?? []).map((text) => ({
     text,
@@ -109,7 +110,12 @@ export function Dog() {
 
           <div className="mt-5">
             {adopted ? (
-              <AdoptedRibbon availableSince={dog.availableSince} adoptedAt={dog.adoptedDetectedAt} timezone={dog.timezone} />
+              <AdoptedRibbon
+                availableSince={dog.availableSince}
+                adoptedAt={dog.adoptedDetectedAt}
+                timezone={dog.timezone}
+                status={dog.status === "gone" ? "gone" : "adopted"}
+              />
             ) : (
               <KennelTag availableSince={dog.availableSince} timezone={dog.timezone} size="lg" />
             )}
@@ -118,8 +124,13 @@ export function Dog() {
             </p>
           </div>
 
-          {adopted && (
+          {dog.status === "adopted" && (
             <p className="mt-5 text-sm text-sage-deep">Thanks to everyone who cheered for {dog.name}.</p>
+          )}
+          {dog.status === "gone" && (
+            <p className="mt-5 text-sm text-ink-soft">
+              {shelter} took this listing down. We don't know where {dog.name} went, so we won't guess.
+            </p>
           )}
 
           <ul className="mt-7 space-y-3">

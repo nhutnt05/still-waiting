@@ -11,6 +11,9 @@ export function Header() {
         <a className="link" href="/#how">
           How it works
         </a>
+        <Link className="link" to="/proof">
+          Proof
+        </Link>
       </nav>
     </header>
   );

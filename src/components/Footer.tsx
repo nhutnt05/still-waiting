@@ -6,7 +6,7 @@ export function Footer() {
         Intros are written by AI from each shelter's own notes, and every sentence is checked against those notes
         before it is shown. We link to the shelter; adoptions happen there.
       </p>
-      <p className="mt-4">Built with Convex, Firecrawl and Anchor Browser.</p>
+      <p className="mt-4">Built with Convex, Firecrawl, Anchor Browser and Photon.</p>
     </footer>
   );
 }

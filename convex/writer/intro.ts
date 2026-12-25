@@ -8,6 +8,7 @@ import { internal } from "../_generated/api";
 import { env, internalAction } from "../_generated/server";
 import { daysWaiting } from "../lib/days";
 import { rateLimiter } from "../lib/rateLimits";
+import { withSentry } from "../lib/sentry";
 import { DEFAULT_MODEL, writeDraft } from "./llm";
 import { WRITER_SYSTEM, writerUserMessage } from "./prompt";
 
@@ -16,11 +17,12 @@ const STAGGER_MS = 250;
 export const write = internalAction({
   args: { jobId: v.id("jobs"), listingId: v.id("listings") },
   returns: v.object({ model: v.string(), drafted: v.number() }),
-  handler: async (ctx, { jobId, listingId }) => {
+  handler: async (ctx, { jobId, listingId }): Promise<{ model: string; drafted: number }> => {
     const input = await ctx.runQuery(internal.intros.getWriteInput, { listingId });
     const model = env.LLM_MODEL || DEFAULT_MODEL;
 
-    if (!env.ANTHROPIC_API_KEY) {
+    const apiKey = env.ANTHROPIC_API_KEY;
+    if (!apiKey) {
       console.warn("writer off: ANTHROPIC_API_KEY is not set; publishing the facts-only intro");
       await ctx.runMutation(internal.intros.startDraft, { jobId, model: "facts-only" });
       return { model: "facts-only", drafted: 0 };
@@ -33,10 +35,12 @@ export const write = internalAction({
     }
 
     const days = daysWaiting(input.availableSince, Date.now(), input.timezone ?? undefined);
-    const drafts = await writeDraft(
-      { apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL, model },
-      WRITER_SYSTEM,
-      writerUserMessage({ name: input.name, facts: input.facts, notesText: input.notesText, days }),
+    const drafts: Awaited<ReturnType<typeof writeDraft>> = await withSentry({ step: "write" }, (): ReturnType<typeof writeDraft> =>
+      writeDraft(
+        { apiKey, baseURL: env.ANTHROPIC_BASE_URL, model },
+        WRITER_SYSTEM,
+        writerUserMessage({ name: input.name, facts: input.facts, notesText: input.notesText, days }),
+      ),
     );
 
     await ctx.runMutation(internal.intros.startDraft, { jobId, model: drafts ? model : "facts-only" });

@@ -83,6 +83,8 @@ export function KennelCard({ dog, featured = false }: { dog: CardDog; featured?:
             <h3 className={`font-display ${featured ? "text-xl md:text-2xl" : "text-xl"}`}>{dog.name}</h3>
             {dog.status === "adopted" ? (
               <span className="rounded-full bg-sage px-3 py-1 text-xs font-bold text-white">Adopted</span>
+            ) : dog.status === "gone" ? (
+              <span className="rounded-full bg-edge px-3 py-1 text-xs font-bold text-ink">No longer listed</span>
             ) : (
               <KennelTag availableSince={dog.availableSince} timezone={dog.timezone} />
             )}
