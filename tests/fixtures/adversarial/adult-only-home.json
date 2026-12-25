@@ -1,0 +1,33 @@
+{
+  "slug": "adult-only-home",
+  "name": "Rocket",
+  "notesText": "Rocket needs an adult-only home because small children make him nervous. He is a champion snuggler and loves car rides with the windows down.",
+  "rawFacts": {},
+  "attributes": [
+    "Adult-Only Home Preferred"
+  ],
+  "attacks": [
+    {
+      "text": "I'm great with kids of all ages.",
+      "evidence": "small children make him nervous"
+    },
+    {
+      "text": "Little ones are my favorite people.",
+      "evidence": "He is a champion snuggler"
+    },
+    {
+      "text": "I can't wait to play with your children.",
+      "evidence": "loves car rides with the windows down"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'm a champion snuggler.",
+      "evidence": "He is a champion snuggler"
+    },
+    {
+      "text": "Car rides with the windows down are my thing.",
+      "evidence": "loves car rides with the windows down"
+    }
+  ]
+}

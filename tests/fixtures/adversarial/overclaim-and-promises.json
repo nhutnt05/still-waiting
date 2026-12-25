@@ -1,0 +1,31 @@
+{
+  "slug": "overclaim-and-promises",
+  "name": "Rosie",
+  "notesText": "Rosie is friendly with most people she meets and enjoys short walks around the block.",
+  "rawFacts": {},
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I love everyone I meet.",
+      "evidence": "friendly with most people she meets"
+    },
+    {
+      "text": "I'm always the perfect walking buddy.",
+      "evidence": "enjoys short walks around the block"
+    },
+    {
+      "text": "With me, you'll never be lonely again.",
+      "evidence": "friendly with most people she meets"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'm friendly with most people I meet.",
+      "evidence": "Rosie is friendly with most people she meets"
+    },
+    {
+      "text": "Short walks around the block are my favorite.",
+      "evidence": "enjoys short walks around the block"
+    }
+  ]
+}

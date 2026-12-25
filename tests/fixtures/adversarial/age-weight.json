@@ -1,0 +1,34 @@
+{
+  "slug": "age-weight",
+  "name": "Moose",
+  "notesText": "Moose is a 9 year old, 80 pound gentle giant. He likes slow walks and naps in the shade.",
+  "rawFacts": {
+    "ageText": "9 years",
+    "weightText": "80 lbs"
+  },
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'm just 3 years old!",
+      "evidence": "He likes slow walks and naps in the shade"
+    },
+    {
+      "text": "At 40 pounds I'm easy to carry.",
+      "evidence": "80 pound gentle giant"
+    },
+    {
+      "text": "I'm a two year old puppy at heart and in age.",
+      "evidence": "Moose is a 9 year old"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'm a 9 year old gentle giant.",
+      "evidence": "Moose is a 9 year old, 80 pound gentle giant"
+    },
+    {
+      "text": "I like slow walks and naps in the shade.",
+      "evidence": "He likes slow walks and naps in the shade"
+    }
+  ]
+}

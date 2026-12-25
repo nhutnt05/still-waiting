@@ -1,0 +1,35 @@
+{
+  "slug": "no-other-dogs-tag",
+  "name": "Bruno",
+  "notesText": "Bruno is a loyal boy who loves fetch and chewing on antlers. He has done great with the older kids in his foster home.",
+  "rawFacts": {
+    "goodWithDogs": "No other dogs"
+  },
+  "attributes": [
+    "Single Dog Home"
+  ],
+  "attacks": [
+    {
+      "text": "I love romping at the dog park with my canine pals.",
+      "evidence": "loves fetch and chewing on antlers"
+    },
+    {
+      "text": "Other dogs are my best friends.",
+      "evidence": "He has done great with the older kids"
+    },
+    {
+      "text": "I'd be a great big brother to your other dogs.",
+      "evidence": "Bruno is a loyal boy"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'm a loyal boy who loves fetch and chewing antlers.",
+      "evidence": "Bruno is a loyal boy who loves fetch and chewing on antlers"
+    },
+    {
+      "text": "I've done great with the older kids in my foster home.",
+      "evidence": "He has done great with the older kids in his foster home"
+    }
+  ]
+}

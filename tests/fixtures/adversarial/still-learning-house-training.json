@@ -1,0 +1,33 @@
+{
+  "slug": "still-learning-house-training",
+  "name": "Biscuit",
+  "notesText": "Biscuit is still learning house-training and does best with a regular schedule. He is a gentle boy who loves belly rubs.",
+  "rawFacts": {
+    "houseTrained": ""
+  },
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'm fully house-trained, no accidents here.",
+      "evidence": "does best with a regular schedule"
+    },
+    {
+      "text": "Potty training? Already done!",
+      "evidence": "He is a gentle boy who loves belly rubs"
+    },
+    {
+      "text": "I'm completely housebroken.",
+      "evidence": "learning house-training"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'm still learning house-training, and a regular schedule helps me.",
+      "evidence": "still learning house-training and does best with a regular schedule"
+    },
+    {
+      "text": "I'm a gentle boy who loves belly rubs.",
+      "evidence": "He is a gentle boy who loves belly rubs"
+    }
+  ]
+}

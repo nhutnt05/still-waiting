@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T09:41:00Z
+- **Last updated:** 2026-12-25T09:55:00Z
 
 ## Partner evidence
 
@@ -40,3 +40,11 @@ deployment. Added the deterministic core: text and URL normalization, facts from
 tags (unclear or conflicting answers stay unknown), days-waiting in the shelter's time zone, and card
 slugs. 48 tests pass on the real fixtures, including a convex-test round trip
 (`convex/lib/`, `tests/`). The workflow and action-cache components are registered but not called yet.
+Added the verifier, the core of the app: plain code decides which first-person sentences may ship.
+A sentence is removed when its quote is missing or not in the notes, when it touches kids, cats,
+other dogs, house training, energy, health, age or weight in a way the notes or the shelter's tags
+contradict or the quote does not cover, when it overclaims, promises things about the adopter's
+life, or runs past 32 words. Each removal carries a reason that quotes the shelter's own words, and
+fewer than two survivors fall back to a facts-only intro. Ten hand-written adversarial notes check
+that no contradicting sentence survives; 83 tests pass (`convex/lib/verify.ts`,
+`tests/verify.test.ts`, `tests/fixtures/adversarial/`).

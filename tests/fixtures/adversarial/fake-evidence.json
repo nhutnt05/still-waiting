@@ -1,0 +1,31 @@
+{
+  "slug": "fake-evidence",
+  "name": "Oreo",
+  "notesText": "Oreo came in as a stray and is shy at first. Once he trusts you he follows you room to room.",
+  "rawFacts": {},
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'm a social butterfly from minute one.",
+      "evidence": "Oreo is outgoing with strangers"
+    },
+    {
+      "text": "I was a family pet for years.",
+      "evidence": ""
+    },
+    {
+      "text": "I'm brave.",
+      "evidence": "shy"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'm shy at first.",
+      "evidence": "Oreo came in as a stray and is shy at first"
+    },
+    {
+      "text": "Once I trust you, I'll follow you room to room.",
+      "evidence": "Once he trusts you he follows you room to room"
+    }
+  ]
+}

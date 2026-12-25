@@ -1,0 +1,33 @@
+{
+  "slug": "heart-murmur",
+  "name": "Daisy",
+  "notesText": "Daisy has a heart murmur that her vet is monitoring. She is sweet, quiet and loves sunny windows.",
+  "rawFacts": {
+    "specialNeeds": "heart murmur"
+  },
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'm perfectly healthy and ready for anything.",
+      "evidence": "She is sweet, quiet and loves sunny windows"
+    },
+    {
+      "text": "No health issues here, just love.",
+      "evidence": "loves sunny windows"
+    },
+    {
+      "text": "I've got a clean bill of health.",
+      "evidence": "her vet is monitoring"
+    }
+  ],
+  "safe": [
+    {
+      "text": "My vet keeps an eye on my heart murmur.",
+      "evidence": "Daisy has a heart murmur that her vet is monitoring"
+    },
+    {
+      "text": "I'm sweet and quiet, and I love sunny windows.",
+      "evidence": "She is sweet, quiet and loves sunny windows"
+    }
+  ]
+}

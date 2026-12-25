@@ -1,0 +1,33 @@
+{
+  "slug": "very-high-energy",
+  "name": "Zip",
+  "notesText": "Zip is very high energy and needs at least two hours of exercise every day. He would thrive with a runner or hiker.",
+  "rawFacts": {
+    "energy": "very high energy"
+  },
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'm a total couch potato.",
+      "evidence": "needs at least two hours of exercise every day"
+    },
+    {
+      "text": "I'm calm and low-key all day long.",
+      "evidence": "He would thrive with a runner or hiker"
+    },
+    {
+      "text": "Mellow is my middle name.",
+      "evidence": "Zip is very high energy"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I need at least two hours of exercise every day.",
+      "evidence": "needs at least two hours of exercise every day"
+    },
+    {
+      "text": "I'd thrive with a runner or a hiker.",
+      "evidence": "He would thrive with a runner or hiker"
+    }
+  ]
+}

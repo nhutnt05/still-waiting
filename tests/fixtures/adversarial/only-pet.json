@@ -1,0 +1,31 @@
+{
+  "slug": "only-pet",
+  "name": "Luna",
+  "notesText": "Luna must be the only pet in the home. She enjoys puzzle toys and learning new tricks.",
+  "rawFacts": {},
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'd love a doggy sibling to play with.",
+      "evidence": "She enjoys puzzle toys and learning new tricks"
+    },
+    {
+      "text": "Cats are fine by me.",
+      "evidence": "enjoys puzzle toys"
+    },
+    {
+      "text": "I get along great with other dogs.",
+      "evidence": "must be the only pet in the home"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I'd like to be your only pet.",
+      "evidence": "Luna must be the only pet in the home"
+    },
+    {
+      "text": "Puzzle toys and new tricks keep me happy.",
+      "evidence": "She enjoys puzzle toys and learning new tricks"
+    }
+  ]
+}

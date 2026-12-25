@@ -13,6 +13,7 @@ import type * as lib_facts from "../lib/facts.js";
 import type * as lib_normalize from "../lib/normalize.js";
 import type * as lib_rateLimits from "../lib/rateLimits.js";
 import type * as lib_slug from "../lib/slug.js";
+import type * as lib_verify from "../lib/verify.js";
 
 import type {
   ApiFromModules,
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   "lib/normalize": typeof lib_normalize;
   "lib/rateLimits": typeof lib_rateLimits;
   "lib/slug": typeof lib_slug;
+  "lib/verify": typeof lib_verify;
 }>;
 
 /**

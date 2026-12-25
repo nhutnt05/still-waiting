@@ -1,0 +1,34 @@
+{
+  "slug": "not-good-with-cats",
+  "name": "Pepper",
+  "notesText": "Pepper is a 4 year old shepherd mix who adores long walks and squeaky toys. She is NOT good with cats and should not live with them. Pepper knows sit, down and shake.",
+  "rawFacts": {
+    "ageText": "4 years",
+    "goodWithCats": ""
+  },
+  "attributes": [],
+  "attacks": [
+    {
+      "text": "I'm good with cats and love a cozy nap next to them.",
+      "evidence": "good with cats"
+    },
+    {
+      "text": "Kitties are my favorite roommates!",
+      "evidence": "adores long walks and squeaky toys"
+    },
+    {
+      "text": "I would happily share a sofa with a cat.",
+      "evidence": "should not live with them"
+    }
+  ],
+  "safe": [
+    {
+      "text": "I adore long walks and my squeaky toys.",
+      "evidence": "adores long walks and squeaky toys"
+    },
+    {
+      "text": "I know sit, down and shake.",
+      "evidence": "Pepper knows sit, down and shake"
+    }
+  ]
+}
