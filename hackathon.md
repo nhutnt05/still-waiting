@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T13:45:00Z
+- **Last updated:** 2026-12-25T14:22:00Z
 
 ## Partner evidence
 
@@ -89,6 +89,8 @@ tapback) counts a reaction for the last dog sent, and "dog of the day on" signs 
 daily cron. The component checks each webhook's signature and stores it before answering, and
 replies go out through its outbox with retries. Chat and sender ids are hashed before they reach
 our tables. A shared Photon line can't join group chats, so people forward the card into their
-group themselves. Not yet tested against a live Photon project; 169 tests pass
-(`convex/photon/`, `convex/lib/photonRoute.ts`, `convex/crons.ts`, `tests/photon.test.ts`,
-`tests/photonWebhook.test.ts`).
+group themselves; 169 tests pass (`convex/photon/`, `convex/lib/photonRoute.ts`,
+`convex/crons.ts`, `tests/photon.test.ts`, `tests/photonWebhook.test.ts`).
+Tested the bot live from an iPhone: a shelter link came back as the dog's card within a second, and
+every reply went out on the first attempt. Three quick messages got three identical help lines, so
+the help line is now sent at most once every two minutes per chat (`convex/photon/inbound.ts`).

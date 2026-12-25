@@ -208,9 +208,15 @@ describe("inbound handler (Mode B)", () => {
     expect(await t.mutation(internal.photon.dogOfTheDay.sendAll, {})).toBe(0);
   });
 
+  test("a burst of chatter gets one help line, not one per message", async () => {
+    const { t } = await setup();
+    for (let i = 0; i < 3; i++) await t.mutation(internal.photon.inbound.handle, turn([msg("hi")]));
+    expect(sent.map((s) => s.text)).toEqual([HELP_TEXT]);
+  });
+
   test("more than 20 messages a minute from one chat are ignored", async () => {
     const { t } = await setup();
-    for (let i = 0; i < 22; i++) await t.mutation(internal.photon.inbound.handle, turn([msg("hi")]));
+    for (let i = 0; i < 22; i++) await t.mutation(internal.photon.inbound.handle, turn([msg("dog of the day on")]));
     expect(sent).toHaveLength(20);
   });
 

@@ -14,4 +14,6 @@ export const rateLimiter = new RateLimiter(components.rateLimiter, {
   react: { kind: "token bucket", rate: 30, period: MINUTE, capacity: 30 },
   // Inbound iMessages: 20 per minute per Photon space.
   photonInbound: { kind: "token bucket", rate: 20, period: MINUTE, capacity: 20 },
+  // The iMessage help line: once per 2 minutes per chat, so a burst of messages gets one answer.
+  photonHelp: { kind: "token bucket", rate: 1, period: 2 * MINUTE, capacity: 1 },
 });

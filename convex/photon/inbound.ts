@@ -105,9 +105,12 @@ export const handle = internalMutation({
           );
           break;
         }
-        case "help":
-          await reply(HELP_TEXT);
+        case "help": {
+          // Several messages sent together are separate turns; answer the burst once.
+          const help = await rateLimiter.limit(ctx, "photonHelp", { key: spaceHash });
+          if (help.ok) await reply(HELP_TEXT);
           break;
+        }
         case "ignore":
           break;
       }
