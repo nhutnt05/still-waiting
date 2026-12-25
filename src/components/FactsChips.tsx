@@ -16,7 +16,7 @@ function Chip({ label, value }: { label: string; value: Tri }) {
     value === "yes"
       ? "border-sage/40 bg-sage/10 text-sage-deep"
       : value === "no"
-        ? "border-strike/30 bg-strike/5 text-strike"
+        ? "border-strike/30 bg-strike/5 text-strike-deep"
         : "border-edge bg-paper text-ink-soft";
   const Icon = value === "yes" ? Check : value === "no" ? X : HelpCircle;
   const spoken = value === "yes" ? "yes" : value === "no" ? "no" : "unknown";

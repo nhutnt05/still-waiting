@@ -2,7 +2,8 @@
 // the "Still waiting" cork wall (realtime), how it works, footer.
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
-import { KennelCard } from "@/components/KennelCard";
+import { DogPhoto, KennelCard } from "@/components/KennelCard";
+import { SITE } from "@/lib/site";
 import { PasteBox } from "@/components/PasteBox";
 import { SampleChips } from "@/components/SampleChips";
 import { PawMark } from "@/components/PawMark";
@@ -29,7 +30,11 @@ export function Home() {
           {featured ? (
             <KennelCard dog={featured} featured />
           ) : (
-            <div className="card-paper animate-pulse" style={{ aspectRatio: "4 / 6.2" }} aria-hidden />
+            <div className="card-paper p-3 md:p-4" aria-hidden>
+              {/* The hero photo index.html preloaded, shown before the wall's data arrives. */}
+              <DogPhoto src={SITE ? `${SITE}/photo/_hero` : null} alt="" eager />
+              <div className="h-24 animate-pulse" />
+            </div>
           )}
         </div>
       </section>
@@ -42,11 +47,14 @@ export function Home() {
           <p className="mt-2 max-w-[52ch] text-sm text-ink">
             Longest wait first. Each count comes from the shelter's own intake date.
           </p>
-          {wall && wall.waiting.length === 0 ? (
-            <p className="mt-10 text-sm">No dogs yet. Paste a link above.</p>
+          {wall && wall.waiting.length <= 1 ? (
+            <p className="mt-10 text-sm">
+              {wall.waiting.length === 0 ? "No dogs yet. Paste a link above." : "Paste a link above to pin the next dog here."}
+            </p>
           ) : (
             <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {(wall?.waiting ?? Array.from({ length: 6 }, () => null)).map((dog, i) => (
+              {/* The hero dog is pinned above; the wall shows everyone else. */}
+              {(wall?.waiting.slice(1) ?? Array.from({ length: 6 }, () => null)).map((dog, i) => (
                 <li key={dog?.slug ?? i}>
                   {dog ? (
                     <KennelCard dog={dog} />
@@ -121,7 +129,7 @@ function HowItWorks() {
             <span className="absolute left-0 top-[55%] h-[2.5px] w-full rounded-full bg-strike" />
           </span>
         </p>
-        <p aria-hidden className="mt-1 text-xs text-strike">
+        <p aria-hidden className="mt-1 text-xs text-strike-deep">
           Removed — shelter notes say "No cats for Brody, please, as he's not quite sure how to share space with
           feline friends."
         </p>

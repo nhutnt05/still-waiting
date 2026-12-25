@@ -1,3 +1,4 @@
+@import "./styles/fonts.css";
 @import "./styles/tokens.css";
 @tailwind base;
 @tailwind components;
@@ -90,4 +91,54 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Small motions (docs/04 §1 Motion), plain CSS so no animation library ships in the bundle.
+   The reduced-motion rule above shortens all of them to nothing. */
+@layer utilities {
+  .anim-fade-up {
+    animation: fade-up 300ms ease-out both;
+  }
+  .anim-fade-down {
+    animation: fade-down 200ms ease-out both;
+  }
+  .anim-pop {
+    animation: pop 180ms ease-out both;
+  }
+  .anim-strike {
+    transform-origin: left;
+    animation: strike 400ms ease-out both;
+  }
+  .anim-paw-burst {
+    animation: paw-burst 700ms ease-out forwards;
+  }
+}
+.kennel-tilt {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 200ms ease-out;
+}
+.kennel-tilt:hover,
+.kennel-tilt:focus-visible {
+  transform: translateY(-4px) rotate(0deg);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes strike {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes paw-burst {
+  from { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r)); }
 }

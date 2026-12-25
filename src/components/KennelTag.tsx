@@ -28,8 +28,11 @@ export function KennelTag({ availableSince, timezone, size = "sm" }: Props) {
       {days === null ? (
         <span className={`font-bold ${big ? "text-base" : "text-xs"}`}>Long stay (per shelter)</span>
       ) : (
-        <span className="flex items-baseline gap-2" aria-hidden>
-          <DayCounter days={days} className={big ? "text-3xl md:text-[80px] md:leading-none" : "text-xl leading-none"} />
+        <span className="flex flex-wrap items-baseline gap-x-2" aria-hidden>
+          <DayCounter
+            days={days}
+            className={big ? "text-[44px] leading-none min-[400px]:text-3xl md:text-[80px]" : "text-xl leading-none"}
+          />
           <span className={`font-bold ${big ? "text-base" : "text-xs"}`}>{days === 1 ? "day" : "days"} waiting</span>
         </span>
       )}

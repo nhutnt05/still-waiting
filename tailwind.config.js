@@ -14,7 +14,7 @@ export default {
         ink: { DEFAULT: c("ink"), soft: c("ink-soft") },
         tag: { DEFAULT: c("tag"), deep: c("tag-deep") },
         sage: { DEFAULT: c("sage"), deep: c("sage-deep") },
-        strike: c("strike"),
+        strike: { DEFAULT: c("strike"), deep: c("strike-deep") },
         collar: c("collar"),
         cork: c("cork"),
         edge: c("card-edge"),

@@ -3,7 +3,7 @@
 import { Check, Share2 } from "lucide-react";
 import { useState } from "react";
 
-const SITE = (import.meta.env.VITE_CONVEX_URL as string | undefined)?.replace(/\.convex\.cloud\/?$/, ".convex.site");
+import { SITE } from "@/lib/site";
 
 export function shareUrlFor(slug: string): string {
   return SITE ? `${SITE}/og/${encodeURIComponent(slug)}` : `${window.location.origin}/d/${encodeURIComponent(slug)}`;

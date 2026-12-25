@@ -26,7 +26,7 @@ export function RemovedList({ items }: { items: Removed[] }) {
             </span>
             <div aria-hidden>
               <p className="font-hand text-base text-ink/50 line-through decoration-strike decoration-2">{r.text}</p>
-              {r.reason && <p className="mt-0.5 text-xs text-strike">{r.reason}</p>}
+              {r.reason && <p className="mt-0.5 text-xs text-strike-deep">{r.reason}</p>}
             </div>
           </li>
         ))}

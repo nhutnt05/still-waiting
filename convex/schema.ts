@@ -101,6 +101,7 @@ export default defineSchema({
     rawFacts,
     photoUrl: v.optional(v.string()),
     photoStorageId: v.optional(v.id("_storage")),
+    photoOptimized: v.optional(v.boolean()), // photos.optimize re-encoded it (WebP, ≤ 900 px wide)
     httpStatus: v.optional(v.number()),
     attributes: v.array(v.string()), // shelter's own tags, e.g. "No cats", "Single Dog Home"
     source: v.optional(

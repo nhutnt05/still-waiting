@@ -4,7 +4,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { useSessionId } from "convex-helpers/react/sessions";
 import { Heart, House } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/useNow";
 import { useState } from "react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
@@ -30,15 +30,13 @@ function Confetti() {
   return (
     <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2">
       {paws.map((p, i) => (
-        <motion.span
+        <span
           key={i}
-          className="absolute text-tag"
-          initial={{ x: 0, y: 0, opacity: 1, scale: 0.4, rotate: 0 }}
-          animate={{ x: p.x, y: p.y, opacity: 0, scale: 1, rotate: p.r }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="anim-paw-burst absolute text-tag"
+          style={{ "--x": `${p.x}px`, "--y": `${p.y}px`, "--r": `${p.r}deg` } as React.CSSProperties}
         >
           <PawMark />
-        </motion.span>
+        </span>
       ))}
     </span>
   );
@@ -46,7 +44,7 @@ function Confetti() {
 
 export function ReactionBar({ dogId, slug, name, hearts, fosters, frozen, shareTitle }: Props) {
   const [sessionId] = useSessionId();
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const mine = useQuery(api.reactions.mine, sessionId ? { sessionId, dogId } : "skip");
   const [burst, setBurst] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -87,12 +85,12 @@ export function ReactionBar({ dogId, slug, name, hearts, fosters, frozen, shareT
           onClick={() => tap("heart")}
           disabled={frozen || !sessionId}
           aria-pressed={heartOn}
-          className={`${btn} ${heartOn ? "border-strike/40 bg-strike/10 text-strike" : "border-edge bg-card text-ink hover:border-ink-soft"}`}
+          className={`${btn} ${heartOn ? "border-strike/40 bg-strike/10 text-strike-deep" : "border-edge bg-card text-ink hover:border-ink-soft"}`}
         >
           <Heart size={18} strokeWidth={1.75} aria-hidden fill={heartOn ? "currentColor" : "none"} />
           <span className="tabular-nums">{hearts}</span>
           <span className="sr-only">hearts{heartOn ? ", you hearted " + name : ""}</span>
-          <AnimatePresence>{burst > 0 && <Confetti key={burst} />}</AnimatePresence>
+          {burst > 0 && <Confetti key={burst} />}
         </button>
         <button
           type="button"
@@ -107,7 +105,7 @@ export function ReactionBar({ dogId, slug, name, hearts, fosters, frozen, shareT
         </button>
         <ShareButton slug={slug} title={shareTitle} compact className="ml-auto min-h-[44px] md:ml-0" />
       </div>
-      <p role="status" className="mx-auto max-w-[40rem] text-xs text-strike empty:hidden md:mx-0">
+      <p role="status" className="mx-auto max-w-[40rem] text-xs text-strike-deep empty:hidden md:mx-0">
         {error}
       </p>
     </div>

@@ -7,10 +7,27 @@
     <meta name="theme-color" content="#F6F0E6" />
     <meta name="description" content="Long-stay shelter dogs introduce themselves, and every word is checked against the shelter's own notes." />
     <title>Still Waiting</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=Kalam&display=swap" />
+    <!-- Convex: the websocket and the stored photos come from this origin. -->
+    <link rel="preconnect" href="%VITE_CONVEX_URL%" crossorigin />
+    <link rel="preconnect" href="%VITE_CONVEX_URL%" />
+    <script>
+      // Preload this page's main photo before React starts (convex/http.ts GET /photo/:slug).
+      (function () {
+        var site = "%VITE_CONVEX_URL%".replace(/\.convex\.cloud\/?$/, ".convex.site");
+        var path = location.pathname;
+        var m = path.match(/^\/d\/([^/]+)/);
+        var slug = path === "/" ? "_hero" : m ? m[1] : null;
+        if (!slug || site.indexOf(".convex.site") < 0) return;
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.href = site + "/photo/" + slug;
+        l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin-opsz-600.woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

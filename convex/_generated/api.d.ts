@@ -48,6 +48,7 @@ import type * as photon_dogOfTheDay from "../photon/dogOfTheDay.js";
 import type * as photon_inbound from "../photon/inbound.js";
 import type * as photon_send from "../photon/send.js";
 import type * as photon_status from "../photon/status.js";
+import type * as photos from "../photos.js";
 import type * as proof from "../proof.js";
 import type * as reactions from "../reactions.js";
 import type * as samples from "../samples.js";
@@ -104,6 +105,7 @@ declare const fullApi: ApiFromModules<{
   "photon/inbound": typeof photon_inbound;
   "photon/send": typeof photon_send;
   "photon/status": typeof photon_status;
+  photos: typeof photos;
   proof: typeof proof;
   reactions: typeof reactions;
   samples: typeof samples;

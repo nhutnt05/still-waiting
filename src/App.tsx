@@ -5,10 +5,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Dog } from "@/routes/Dog";
 import { Home } from "@/routes/Home";
-import { NewJob } from "@/routes/NewJob";
-import { NotFound } from "@/routes/NotFound";
 
-// The eval table is only needed on /proof, so it loads on its own.
+// Route-level code splitting (docs/04 §3 Lighthouse). Home and the dog card (where shared links
+// land) ship in the first bundle; the rest load on demand.
+const NewJob = lazy(() => import("@/routes/NewJob").then((m) => ({ default: m.NewJob })));
+const NotFound = lazy(() => import("@/routes/NotFound").then((m) => ({ default: m.NotFound })));
 const Proof = lazy(() => import("@/routes/Proof").then((m) => ({ default: m.Proof })));
 
 export default function App() {
@@ -19,20 +20,15 @@ export default function App() {
       </a>
       <Header />
       <div id="content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/new/:jobId" element={<NewJob />} />
-          <Route path="/d/:slug" element={<Dog />} />
-          <Route
-            path="/proof"
-            element={
-              <Suspense fallback={<main className="wrap min-h-[60vh]" aria-busy />}>
-                <Proof />
-              </Suspense>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<main className="wrap min-h-[60vh]" aria-busy />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/new/:jobId" element={<NewJob />} />
+            <Route path="/d/:slug" element={<Dog />} />
+            <Route path="/proof" element={<Proof />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </div>
       <Footer />
     </>

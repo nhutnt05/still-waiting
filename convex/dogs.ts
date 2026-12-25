@@ -130,6 +130,20 @@ export const listFeatured = query({
   },
 });
 
+/** The hero dog on the home page (listFeatured's first waiting dog), for GET /photo/_hero. */
+export const heroSlug = internalQuery({
+  args: {},
+  returns: v.union(v.string(), v.null()),
+  handler: async (ctx) => {
+    const waiting = await ctx.db
+      .query("dogs")
+      .withIndex("by_featured_and_status", (q) => q.eq("featured", true).eq("status", "waiting"))
+      .take(24);
+    waiting.sort((a, b) => (a.availableSince ?? "9999").localeCompare(b.availableSince ?? "9999"));
+    return waiting[0]?.slug ?? null;
+  },
+});
+
 /** What the OpenGraph page (http.ts GET /og/:slug) needs to unfurl a link. */
 export const ogBySlug = internalQuery({
   args: { slug: v.string() },

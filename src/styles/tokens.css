@@ -5,10 +5,11 @@
   --ink: #2a2420;
   --ink-soft: #6b5f57;
   --tag: #e8743b;
-  --tag-deep: #c25621;
+  --tag-deep: #b04a1a; /* darkened from #c25621 for 4.5:1 text contrast on card and paper */
   --sage: #6f8f72;
   --sage-deep: #4d6b50;
   --strike: #c8423b;
+  --strike-deep: #a8332d; /* strike text on tinted chips (4.5:1) */
   --collar: #3d5a80;
   --cork: #d9b98e;
   --card-edge: #e9dfd0;
@@ -19,10 +20,11 @@
   --ink-rgb: 42 36 32;
   --ink-soft-rgb: 107 95 87;
   --tag-rgb: 232 116 59;
-  --tag-deep-rgb: 194 86 33;
+  --tag-deep-rgb: 176 74 26;
   --sage-rgb: 111 143 114;
   --sage-deep-rgb: 77 107 80;
   --strike-rgb: 200 66 59;
+  --strike-deep-rgb: 168 51 45;
   --collar-rgb: 61 90 128;
   --cork-rgb: 217 185 142;
   --card-edge-rgb: 233 223 208;

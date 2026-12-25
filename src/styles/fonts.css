@@ -1,0 +1,33 @@
+/* Self-hosted fonts (docs/04 §1 Type: "display=swap, preload the two main ones", "fonts subset").
+   Latin subsets copied from Fontsource (SIL Open Font License 1.1): Atkinson Hyperlegible 400/700,
+   Fraunces with the optical-size axis, pinned to weight 600 (fontTools varLib.instancer wght=600,
+   67 KB → 35 KB; the only weight the design uses), Kalam 400. Served from /fonts, so no third-party
+   CSS blocks the first paint; index.html preloads the body and display faces. */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin-opsz-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kalam";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/kalam-latin-400-normal.woff2") format("woff2");
+}

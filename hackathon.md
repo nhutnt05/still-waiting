@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T15:52:00Z
+- **Last updated:** 2026-12-25T16:55:00Z
 
 ## Partner evidence
 
@@ -116,3 +116,13 @@ Confirmed Sentry end to end: a test error thrown in the browser and one reported
 both arrived in the app's own Sentry project, carrying only the exception and the `step` /
 environment tags (no user, IP, request or breadcrumbs). The server now refuses a malformed
 `SENTRY_DSN` instead of passing it to the SDK, which would log it (`convex/lib/sentry.ts`).
+Polish and performance pass before deploy. Fonts are self-hosted latin subsets (Fraunces pinned to the
+one weight the design uses, 67 KB → 35 KB) instead of render-blocking Google CSS. The animation
+library was replaced with CSS keyframes and the Sentry SDK now loads after the page is idle, taking
+the first JavaScript bundle from 206 KB to 95 KB gzipped. Stored photos are re-encoded by a Node action
+with sharp (an external package, per Convex's bundling docs) to 640 px WebP, e.g. 253 KB → 88 KB, and
+a stable `/photo/:slug` redirect lets the page preload its main photo before React starts. Wall cards
+straighten on keyboard focus as well as hover, the featured dog no longer appears twice, and two
+low-contrast text colors were darkened. Local Lighthouse mobile went from Performance 76 / 64
+(home / card) to about 88 / 86, with Accessibility 100 and Best Practices 100 on both
+(`convex/photos.ts`, `convex/http.ts`, `index.html`, `src/styles/fonts.css`, `src/sentry.ts`).

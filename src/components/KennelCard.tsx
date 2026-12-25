@@ -2,6 +2,7 @@
 // Pinned with a thumbtack and tilted by a stable per-slug angle; straightens on hover.
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { photoSrc } from "@/lib/site";
 import { Heart, House } from "lucide-react";
 import { tiltFor } from "@/lib/tilt";
 import { KennelTag } from "./KennelTag";
@@ -52,10 +53,13 @@ export function DogPhoto({
           src={src}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
-          decoding="async"
+          decoding={eager ? "auto" : "async"}
+          // The main photo is the page's largest paint: fetch it first and show it as soon as it
+          // arrives (no fade). Lazy wall photos fade in.
+          {...{ fetchpriority: eager ? "high" : "low" }}
           onLoad={() => setLoaded(true)}
           onError={() => setBroken(true)}
-          className={`h-full w-full object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+          className={`h-full w-full object-cover ${eager ? "" : `transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}`}
         />
       ) : (
         <div className="flex h-full items-center justify-center text-xs text-ink-soft">{broken ? "Photo unavailable" : "No photo yet"}</div>
@@ -65,22 +69,25 @@ export function DogPhoto({
 }
 
 export function KennelCard({ dog, featured = false }: { dog: CardDog; featured?: boolean }) {
+  const Heading = featured ? "h2" : "h3";
   const tilt = tiltFor(dog.slug);
   const alt = `${dog.name}${dog.shelterName ? ` at ${dog.shelterName}` : ""}`;
   return (
     <Link
       to={`/d/${dog.slug}`}
-      className="group relative block rounded-card transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1"
-      style={{ transform: `rotate(${tilt}deg)` }}
-      onMouseEnter={(e) => (e.currentTarget.style.transform = "rotate(0deg) translateY(-4px)")}
-      onMouseLeave={(e) => (e.currentTarget.style.transform = `rotate(${tilt}deg)`)}
+      // docs/04 §1: wall cards tilt −1.5°…1.5° (seeded by slug) and straighten + lift 4px on
+      // hover and on keyboard focus.
+      className="kennel-tilt group relative block rounded-card"
+      style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
     >
       <article className={`card-paper relative p-3 transition-shadow group-hover:shadow-lift ${featured ? "md:p-4" : ""}`}>
         <Thumbtack />
-        <DogPhoto src={dog.photoUrl} alt={alt} eager={featured} />
+        {/* The featured card is the home hero: its photo comes from /photo/_hero, preloaded by index.html. */}
+        <DogPhoto src={featured ? photoSrc("_hero", dog.photoUrl) : dog.photoUrl} alt={alt} eager={featured} />
         <div className="px-1 pb-1 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className={`font-display ${featured ? "text-xl md:text-2xl" : "text-xl"}`}>{dog.name}</h3>
+            {/* The hero's featured card sits right under the h1; wall cards sit under the wall's h2. */}
+            <Heading className={`font-display ${featured ? "text-xl md:text-2xl" : "text-xl"}`}>{dog.name}</Heading>
             {dog.status === "adopted" ? (
               <span className="rounded-full bg-sage px-3 py-1 text-xs font-bold text-white">Adopted</span>
             ) : dog.status === "gone" ? (

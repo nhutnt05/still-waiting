@@ -14,6 +14,7 @@ import { FactsChips } from "@/components/FactsChips";
 import { GroupChatButton } from "@/components/GroupChatButton";
 import { HearMeButton } from "@/components/HearMeButton";
 import { DogPhoto, Thumbtack } from "@/components/KennelCard";
+import { photoSrc, SITE } from "@/lib/site";
 import { KennelTag } from "@/components/KennelTag";
 import { ReactionBar } from "@/components/ReactionBar";
 import { RemovedList } from "@/components/RemovedList";
@@ -69,7 +70,8 @@ export function Dog() {
   if (!dog) {
     return (
       <main className="wrap grid gap-10 pb-28 pt-6 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-16 md:pt-12" aria-busy>
-        <div className="rounded-[10px] bg-edge" style={{ aspectRatio: "4 / 5" }} />
+        {/* Same URL index.html preloaded: the photo shows while the card's data is still on its way. */}
+        <DogPhoto src={slug && SITE ? `${SITE}/photo/${encodeURIComponent(slug)}` : null} alt="" eager />
         <div className="card-paper h-[28rem]" />
       </main>
     );
@@ -99,7 +101,7 @@ export function Dog() {
   return (
     <main className="wrap grid gap-8 pb-32 pt-6 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-16 md:pb-16 md:pt-12">
       <div className="md:sticky md:top-8 md:self-start">
-        <DogPhoto src={dog.photoUrl} alt={alt} eager />
+        <DogPhoto src={photoSrc(dog.slug, dog.photoUrl)} alt={alt} eager />
       </div>
 
       <div className="min-w-0">

@@ -54,7 +54,7 @@ export function PasteBox() {
           {busy ? "Heading over…" : "Let them speak"}
         </button>
       </div>
-      <p id="listing-url-error" role="alert" className="mt-2 min-h-[1.5em] text-xs text-strike">
+      <p id="listing-url-error" role="alert" className="mt-2 min-h-[1.5em] text-xs text-strike-deep">
         {error}
       </p>
     </form>

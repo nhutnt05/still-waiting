@@ -42,7 +42,7 @@ export function SampleChips() {
         ))}
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-xs text-strike">
+        <p role="alert" className="mt-2 text-xs text-strike-deep">
           {error}
         </p>
       )}

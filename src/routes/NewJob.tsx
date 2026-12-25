@@ -142,7 +142,7 @@ export function NewJob() {
               </Link>
             </div>
             {retryError && (
-              <p className="mt-2 text-xs text-strike">{retryError}</p>
+              <p className="mt-2 text-xs text-strike-deep">{retryError}</p>
             )}
           </div>
         )}

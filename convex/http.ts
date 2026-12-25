@@ -59,4 +59,22 @@ ${dog.photoUrl ? `<meta property="og:image" content="${esc(dog.photoUrl)}">` : "
   }),
 });
 
+// GET /photo/:slug (and /photo/_hero for the home page's featured dog) — a stable URL that
+// redirects to the stored photo, so index.html can preload the page's main image before any
+// JavaScript runs (Lighthouse LCP, docs/04 §3).
+http.route({
+  pathPrefix: "/photo/",
+  method: "GET",
+  handler: httpAction(async (ctx, request) => {
+    let slug: string | null = decodeURIComponent(new URL(request.url).pathname.slice("/photo/".length)).trim();
+    if (slug === "_hero") slug = await ctx.runQuery(internal.dogs.heroSlug, {});
+    const dog = slug ? await ctx.runQuery(internal.dogs.ogBySlug, { slug }) : null;
+    if (!dog?.photoUrl) return new Response("no photo", { status: 404, headers: { "cache-control": "public, max-age=60" } });
+    return new Response(null, {
+      status: 302,
+      headers: { location: dog.photoUrl, "cache-control": "public, max-age=300" },
+    });
+  }),
+});
+
 export default http;
