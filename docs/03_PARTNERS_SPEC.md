@@ -93,7 +93,8 @@ The writer inserts sentences into `intros` one by one as they're parsed, so the 
 
 ## 6. Photon iMessage (`convex/photon/*.ts`, `convex/http.ts`)
 
-- Packages: `spectrum-ts` (with its iMessage provider). Env: `SPECTRUM_PROJECT_ID`, `SPECTRUM_PROJECT_SECRET`, `SPECTRUM_WEBHOOK_SECRET`. Read `https://photon.codes/docs/skill.md` and the spectrum-ts iMessage pages first.
+- **Decision (P7, 2026-12-25):** use Photon Beta's Convex component `@photon-ai/convex` (0.3.1), not `spectrum-ts`. Stable spectrum-ts sends only from a long-lived SDK process ("There is no public HTTP send-message endpoint"), which Convex doesn't have; the component verifies + stores webhooks before the 200 and sends through an outbox from the default runtime. Env: `PHOTON_PROJECT_ID`, `PHOTON_API_KEY`, `PHOTON_WEBHOOK_SECRET`, optional `PHOTON_BASE_URL`, plus `PHOTON_BOT_HANDLE` (shown on cards).
+- **Groups:** a shared (free/pro) line "supports direct conversations, not group chats"; groups need a dedicated line. So **Mode B** is what ships.
 - **Write this code fresh for this repo.** Build Break requires a new app, so copy no code from older projects; re-derive it from the docs.
 - **Open question to settle first (before any Photon code):** how does the bot take part in a **group** chat? Can it be added to an existing iMessage group, and does it receive every group message or only mentions and replies? Read the spectrum-ts iMessage "connection and routing" and groups pages, quote them, and pick one of these modes:
   - **Mode A (group):** the bot is a member of the group. A link pasted in the group → card posted to the group; "❤️" / "foster" replies in the group → reactions.

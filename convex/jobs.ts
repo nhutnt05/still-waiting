@@ -9,6 +9,7 @@ import { hashActor } from "./lib/actor";
 import { rateLimiter } from "./lib/rateLimits";
 import { workflow } from "./ingest/workflow";
 import { factsForListing } from "./intros";
+import { sendText } from "./photon/send";
 
 export const FAILED_MESSAGE =
   "We couldn't read that page. It may be private or not an adoption listing. Try again or paste another link.";
@@ -106,5 +107,7 @@ export const onIngestComplete = internalMutation({
       error: FAILED_MESSAGE,
       updatedAt: Date.now(),
     });
+    // Asked for over iMessage: say so there too, in the same user-safe words.
+    if (job.photonSpaceId) await sendText(ctx, job.photonSpaceId, FAILED_MESSAGE);
   },
 });

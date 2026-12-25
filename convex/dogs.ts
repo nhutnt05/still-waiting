@@ -2,8 +2,8 @@
 // Queries never call Date.now(): they return availableSince and the browser counts the days.
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
-import { env, internalMutation, internalQuery, mutation, query, type QueryCtx } from "./_generated/server";
-import type { Doc } from "./_generated/dataModel";
+import { env, internalMutation, internalQuery, mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import type { Doc, Id } from "./_generated/dataModel";
 import { hashActor } from "./lib/actor";
 import { daysWaiting } from "./lib/days";
 import { normalizeUrl } from "./lib/normalize";
@@ -11,52 +11,77 @@ import { rateLimiter } from "./lib/rateLimits";
 import { makeSlug } from "./lib/slug";
 import { factsForListing } from "./intros";
 import { workflow } from "./ingest/workflow";
+import { sendCard } from "./photon/send";
+
+type Source = "web" | "imessage";
+
+/**
+ * Shared by the web form and iMessage: validate, dedupe, rate-limit, insert the job, start the
+ * ingest workflow. `actorKey` is hashed here; raw ids never reach the database.
+ */
+export async function startSubmission(
+  ctx: MutationCtx,
+  input: { url: string; actorKey: string; source: Source; photonSpaceId?: string },
+): Promise<{ jobId: Id<"jobs">; slug: string | null; dogId: Id<"dogs"> | null }> {
+  const normalizedUrl = normalizeUrl(input.url);
+  if (!normalizedUrl) {
+    throw new ConvexError("Paste a public adoption page link that starts with http or https.");
+  }
+
+  // Dedupe: a dog we already made, or a run already in progress, is returned as is.
+  const existing = await ctx.db
+    .query("jobs")
+    .withIndex("by_normalizedUrl", (q) => q.eq("normalizedUrl", normalizedUrl))
+    .order("desc")
+    .first();
+  if (existing && existing.step !== "failed") {
+    const dog = existing.dogId ? await ctx.db.get("dogs", existing.dogId) : null;
+    // A run already in progress from the web: also send its card to this iMessage space.
+    if (!dog && input.photonSpaceId && !existing.photonSpaceId) {
+      await ctx.db.patch("jobs", existing._id, { photonSpaceId: input.photonSpaceId });
+    }
+    return { jobId: existing._id, slug: dog?.slug ?? null, dogId: dog?._id ?? null };
+  }
+
+  const actor = await hashActor(input.actorKey, env.ACTOR_HASH_SECRET);
+  const perActor = await rateLimiter.limit(ctx, "submitUrlPerActor", { key: actor });
+  const global = await rateLimiter.limit(ctx, "submitUrlGlobal");
+  if (!perActor.ok || !global.ok) {
+    throw new ConvexError("Lots of dogs are being introduced right now. Please try again in a few minutes.");
+  }
+
+  const now = Date.now();
+  const url = input.url.trim();
+  const jobId = await ctx.db.insert("jobs", {
+    url,
+    normalizedUrl,
+    source: input.source,
+    step: "queued",
+    draftCount: 0,
+    photonSpaceId: input.photonSpaceId,
+    createdAt: now,
+    updatedAt: now,
+  });
+  const workflowId = await workflow.start(
+    ctx,
+    internal.ingest.workflow.ingestDog,
+    { jobId, url },
+    { onComplete: internal.jobs.onIngestComplete, context: { jobId } },
+  );
+  await ctx.db.patch("jobs", jobId, { workflowId });
+  return { jobId, slug: null, dogId: null };
+}
 
 /** Paste a public adoption page: validate, rate-limit, dedupe, start the ingest workflow. */
 export const submitUrl = mutation({
   args: { url: v.string(), sessionId: v.optional(v.string()) },
   handler: async (ctx, { url, sessionId }) => {
-    const normalizedUrl = normalizeUrl(url);
-    if (!normalizedUrl) {
-      throw new ConvexError("Paste a public adoption page link that starts with http or https.");
-    }
-
-    // Dedupe: a dog we already made, or a run already in progress, is returned as is.
-    const existing = await ctx.db
-      .query("jobs")
-      .withIndex("by_normalizedUrl", (q) => q.eq("normalizedUrl", normalizedUrl))
-      .order("desc")
-      .first();
-    if (existing && existing.step !== "failed") {
-      const dog = existing.dogId ? await ctx.db.get("dogs", existing.dogId) : null;
-      return { jobId: existing._id, slug: dog?.slug ?? null };
-    }
-
-    const actor = await hashActor(sessionId ?? "anonymous", env.ACTOR_HASH_SECRET);
-    const perActor = await rateLimiter.limit(ctx, "submitUrlPerActor", { key: actor });
-    const global = await rateLimiter.limit(ctx, "submitUrlGlobal");
-    if (!perActor.ok || !global.ok) {
-      throw new ConvexError("Lots of dogs are being introduced right now. Please try again in a few minutes.");
-    }
-
-    const now = Date.now();
-    const jobId = await ctx.db.insert("jobs", {
-      url: url.trim(),
-      normalizedUrl,
+    const { jobId, slug } = await startSubmission(ctx, {
+      url,
+      actorKey: `web:${sessionId ?? "anonymous"}`,
       source: "web",
-      step: "queued",
-      draftCount: 0,
-      createdAt: now,
-      updatedAt: now,
     });
-    const workflowId = await workflow.start(
-      ctx,
-      internal.ingest.workflow.ingestDog,
-      { jobId, url: url.trim() },
-      { onComplete: internal.jobs.onIngestComplete, context: { jobId } },
-    );
-    await ctx.db.patch("jobs", jobId, { workflowId });
-    return { jobId, slug: null };
+    return { jobId, slug };
   },
 });
 
@@ -212,6 +237,8 @@ export const publish = internalMutation({
     if (intro) await ctx.db.patch("intros", intro._id, { dogId });
 
     await ctx.db.patch("jobs", jobId, { step: "ready", dogId, updatedAt: now });
+    // Asked for over iMessage: text the card back to that space (docs/03 §6).
+    if (job.photonSpaceId) await sendCard(ctx, job.photonSpaceId, dogId);
     return dogId;
   },
 });

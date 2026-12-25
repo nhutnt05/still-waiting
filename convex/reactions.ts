@@ -4,11 +4,51 @@
 // Dog counters are plain fields updated in the same mutation (what-to-use-when.md: "one simple total").
 import { ConvexError, v } from "convex/values";
 import { vSessionId } from "convex-helpers/server/sessions";
-import { env, mutation, query } from "./_generated/server";
+import type { Doc } from "./_generated/dataModel";
+import { env, mutation, query, type MutationCtx } from "./_generated/server";
 import { hashActor } from "./lib/actor";
 import { rateLimiter } from "./lib/rateLimits";
 
 const kind = v.union(v.literal("heart"), v.literal("foster"));
+
+export type ReactionKind = "heart" | "foster";
+
+/**
+ * Toggle one reaction for an already-hashed actor and update the dog's counter in the same
+ * transaction. Shared by the web card and iMessage replies.
+ */
+export async function toggleReaction(
+  ctx: MutationCtx,
+  dog: Doc<"dogs">,
+  kind: ReactionKind,
+  actorHash: string,
+  via: "web" | "imessage",
+): Promise<{ on: boolean; hearts: number; fosters: number }> {
+  if (dog.status !== "waiting") throw new ConvexError(`${dog.name} has found a home, so reactions are closed.`);
+  const limit = await rateLimiter.limit(ctx, "react", { key: actorHash });
+  if (!limit.ok) throw new ConvexError("That's a lot of love at once. Give it a few seconds.");
+
+  const existing = await ctx.db
+    .query("reactions")
+    .withIndex("by_dog_and_actor_and_kind", (q) => q.eq("dogId", dog._id).eq("actorHash", actorHash).eq("kind", kind))
+    .unique();
+  const field = kind === "heart" ? "hearts" : "fosters";
+  let on: boolean;
+  if (existing) {
+    await ctx.db.delete("reactions", existing._id);
+    on = false;
+  } else {
+    await ctx.db.insert("reactions", { dogId: dog._id, kind, actorHash, via, createdAt: Date.now() });
+    on = true;
+  }
+  const next = Math.max(0, dog[field] + (on ? 1 : -1));
+  await ctx.db.patch("dogs", dog._id, { [field]: next });
+  return {
+    on,
+    hearts: field === "hearts" ? next : dog.hearts,
+    fosters: field === "fosters" ? next : dog.fosters,
+  };
+}
 
 /** Toggle one reaction. Returns whether it is now on and the fresh counts. */
 export const react = mutation({
@@ -17,34 +57,8 @@ export const react = mutation({
   handler: async (ctx, { sessionId, dogId, kind }) => {
     const dog = await ctx.db.get("dogs", dogId);
     if (!dog) throw new ConvexError("That dog's card isn't here any more.");
-    if (dog.status !== "waiting") throw new ConvexError(`${dog.name} has found a home, so reactions are closed.`);
-
     const actorHash = await hashActor(sessionId, env.ACTOR_HASH_SECRET);
-    const limit = await rateLimiter.limit(ctx, "react", { key: actorHash });
-    if (!limit.ok) throw new ConvexError("That's a lot of love at once. Give it a few seconds.");
-
-    const existing = await ctx.db
-      .query("reactions")
-      .withIndex("by_dog_and_actor_and_kind", (q) =>
-        q.eq("dogId", dogId).eq("actorHash", actorHash).eq("kind", kind),
-      )
-      .unique();
-    const field = kind === "heart" ? "hearts" : "fosters";
-    let on: boolean;
-    if (existing) {
-      await ctx.db.delete("reactions", existing._id);
-      on = false;
-    } else {
-      await ctx.db.insert("reactions", { dogId, kind, actorHash, via: "web", createdAt: Date.now() });
-      on = true;
-    }
-    const next = Math.max(0, dog[field] + (on ? 1 : -1));
-    await ctx.db.patch("dogs", dogId, { [field]: next });
-    return {
-      on,
-      hearts: field === "hearts" ? next : dog.hearts,
-      fosters: field === "fosters" ? next : dog.fosters,
-    };
+    return await toggleReaction(ctx, dog, kind, actorHash, "web");
   },
 });
 

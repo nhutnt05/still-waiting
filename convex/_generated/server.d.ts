@@ -37,11 +37,13 @@ type Env = {
   readonly FIRECRAWL_API_KEY: string | undefined;
   readonly HEDRA_API_KEY: string | undefined;
   readonly LLM_MODEL: string | undefined;
+  readonly PHOTON_API_KEY: string | undefined;
+  readonly PHOTON_BASE_URL: string | undefined;
+  readonly PHOTON_BOT_HANDLE: string | undefined;
+  readonly PHOTON_PROJECT_ID: string | undefined;
+  readonly PHOTON_WEBHOOK_SECRET: string | undefined;
   readonly PUBLIC_APP_URL: string | undefined;
   readonly SENTRY_DSN: string | undefined;
-  readonly SPECTRUM_PROJECT_ID: string | undefined;
-  readonly SPECTRUM_PROJECT_SECRET: string | undefined;
-  readonly SPECTRUM_WEBHOOK_SECRET: string | undefined;
 };
 
 /**

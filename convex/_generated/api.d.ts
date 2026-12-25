@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as crons from "../crons.js";
 import type * as dogs from "../dogs.js";
 import type * as fixtures from "../fixtures.js";
 import type * as http from "../http.js";
@@ -29,10 +30,16 @@ import type * as lib_json from "../lib/json.js";
 import type * as lib_listingGate from "../lib/listingGate.js";
 import type * as lib_normalize from "../lib/normalize.js";
 import type * as lib_og from "../lib/og.js";
+import type * as lib_photonRoute from "../lib/photonRoute.js";
 import type * as lib_rateLimits from "../lib/rateLimits.js";
 import type * as lib_slug from "../lib/slug.js";
 import type * as lib_verify from "../lib/verify.js";
 import type * as media from "../media.js";
+import type * as photon_client from "../photon/client.js";
+import type * as photon_dogOfTheDay from "../photon/dogOfTheDay.js";
+import type * as photon_inbound from "../photon/inbound.js";
+import type * as photon_send from "../photon/send.js";
+import type * as photon_status from "../photon/status.js";
 import type * as reactions from "../reactions.js";
 import type * as samples from "../samples.js";
 import type * as seed from "../seed.js";
@@ -47,6 +54,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  crons: typeof crons;
   dogs: typeof dogs;
   fixtures: typeof fixtures;
   http: typeof http;
@@ -68,10 +76,16 @@ declare const fullApi: ApiFromModules<{
   "lib/listingGate": typeof lib_listingGate;
   "lib/normalize": typeof lib_normalize;
   "lib/og": typeof lib_og;
+  "lib/photonRoute": typeof lib_photonRoute;
   "lib/rateLimits": typeof lib_rateLimits;
   "lib/slug": typeof lib_slug;
   "lib/verify": typeof lib_verify;
   media: typeof media;
+  "photon/client": typeof photon_client;
+  "photon/dogOfTheDay": typeof photon_dogOfTheDay;
+  "photon/inbound": typeof photon_inbound;
+  "photon/send": typeof photon_send;
+  "photon/status": typeof photon_status;
   reactions: typeof reactions;
   samples: typeof samples;
   seed: typeof seed;
@@ -110,4 +124,5 @@ export declare const components: {
   workflow: import("@convex-dev/workflow/_generated/component.js").ComponentApi<"workflow">;
   actionCache: import("@convex-dev/action-cache/_generated/component.js").ComponentApi<"actionCache">;
   rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
+  photon: import("@photon-ai/convex/_generated/component.js").ComponentApi<"photon">;
 };

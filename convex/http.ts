@@ -1,4 +1,8 @@
 // HTTP routes (docs/02 §4).
+// POST /photon/webhook — mounted by @photon-ai/convex (README: "photon.registerRoutes(http)"). It
+// verifies the Standard Webhooks signature with PHOTON_WEBHOOK_SECRET (401 on a bad signature or a
+// timestamp more than 5 minutes off, 500 when the secret is unset), stores the message, answers 200,
+// then the scheduler runs photon/inbound.ts.
 // GET /og/:slug — a tiny page with OpenGraph tags so a dog's link unfurls with its photo and
 // "Brody — 1,397 days waiting" in iMessage and social apps, then sends people on to the card.
 // Docs (config/http.mdx): "http.route({ pathPrefix: "/getMessages/", method: "GET", handler: httpAction(...) })".
@@ -7,8 +11,10 @@ import { internal } from "./_generated/api";
 import { env, httpAction } from "./_generated/server";
 import { daysWaiting } from "./lib/days";
 import { ogTitle } from "./lib/og";
+import { photon } from "./photon/client";
 
 const http = httpRouter();
+photon.registerRoutes(http);
 
 const DEV_APP_URL = "http://localhost:5173";
 

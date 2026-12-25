@@ -140,7 +140,7 @@ shares: defineTable({ dogId: v.id("dogs"), spaceHash: v.string(), sentAt: v.numb
 | `seed.run` | internalMutation | loads `tests/fixtures/listings/*.json` snapshots as featured dogs (idempotent) |
 
 ## 4. HTTP (`convex/http.ts`)
-- `POST /photon/webhook`: verify the signature with `SPECTRUM_WEBHOOK_SECRET` (constant-time compare). Reply 200 fast, then schedule `photon.inbound.handle`. Reject with 401 when the signature is invalid, and 503 when the secret is unset.
+- `POST /photon/webhook`: mounted by `@photon-ai/convex` (`photon.registerRoutes(http)`). Standard Webhooks signature with `PHOTON_WEBHOOK_SECRET`; 401 on a bad signature or a timestamp more than 5 minutes off, 500 when the secret is unset; the message is stored before the 200, then `photon/inbound.handle` runs.
 - `GET /og/:slug` (SHOULD): a small HTML page with OpenGraph tags (photo, "Biscuit — 412 days waiting") so links unfurl nicely in iMessage. Redirects humans to `PUBLIC_APP_URL/d/:slug`.
 
 ## 5. Crons (`convex/crons.ts`)

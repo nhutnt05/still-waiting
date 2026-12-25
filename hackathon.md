@@ -7,19 +7,20 @@
 - **Repo:** none
 - **Frontend:** not deployed
 - **Convex deployment:** https://third-koala-339.convex.cloud (dev)
-- **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter
-- **Partner stack:** convex, firecrawl, anchorbrowser
-- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, optimistic updates, HTTP actions, convex-helpers sessions, convex-test
+- **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter, @photon-ai/convex
+- **Partner stack:** convex, firecrawl, anchorbrowser, photon
+- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, optimistic updates, HTTP actions, crons, convex-helpers sessions, convex-test
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T13:25:00Z
+- **Last updated:** 2026-12-25T13:45:00Z
 
 ## Partner evidence
 
 - **Convex:** eight-table schema, a durable ingest workflow (fetch → facts → write → verify → photo → publish) on the workflow component, fetch results cached with the action-cache component, rate limits on submissions and the daily LLM budget, listing photos in file storage, typed env (`convex/schema.ts`, `convex/ingest/workflow.ts`, `convex/ingest/fetch.ts`, `convex/dogs.ts`, `convex/media.ts`)
 - **Firecrawl:** the app's main page reader: one scrape with markdown + JSON-schema extraction per submitted adoption page, cached for 24 h; notes are trusted only if they appear on the page (`convex/ingest/firecrawl.ts`, `convex/ingest/fetch.ts`)
 - **Anchor Browser:** Web Unlocker fallback when Firecrawl fails or finds no notes, followed by one LLM extraction over the page text; the job shows it is using a real browser (`convex/ingest/anchor.ts`, `convex/ingest/fetch.ts`)
+- **Photon:** iMessage bot on the `@photon-ai/convex` component: signed webhooks stored before the 200, link → card replies, ❤️ / "foster" replies and love tapbacks become reactions, a daily dog-of-the-day cron, sends through the component outbox (`convex/photon/`, `convex/http.ts`, `convex/crons.ts`)
 
 ## Log
 
@@ -82,3 +83,12 @@ Link submissions and samples now send the visitor's session id, so the per-perso
 lumps every visitor into one bucket. Three seeded photos were never copied into storage because
 Shelterluv sends them as octet-stream; photos are now recognised by their first bytes. 142 tests
 pass (`convex/media.ts`, `convex/lib/imageType.ts`).
+Added the iMessage bot with Photon's Convex component. Texting the bot a shelter link starts the
+same pipeline and texts the card back when the dog is ready; replying ❤️ or "foster" (or a love
+tapback) counts a reaction for the last dog sent, and "dog of the day on" signs the chat up for a
+daily cron. The component checks each webhook's signature and stores it before answering, and
+replies go out through its outbox with retries. Chat and sender ids are hashed before they reach
+our tables. A shared Photon line can't join group chats, so people forward the card into their
+group themselves. Not yet tested against a live Photon project; 169 tests pass
+(`convex/photon/`, `convex/lib/photonRoute.ts`, `convex/crons.ts`, `tests/photon.test.ts`,
+`tests/photonWebhook.test.ts`).

@@ -60,8 +60,8 @@ Convex ────────────────────────�
 | `ANTHROPIC_API_KEY` | writer (relay key) | yes |
 | `ANTHROPIC_BASE_URL` | writer: the user's relay base URL (api.llmsrelay.com) | yes |
 | `LLM_MODEL` | writer | no (default `claude-opus-5-5`) |
-| `SPECTRUM_PROJECT_ID`, `SPECTRUM_PROJECT_SECRET` | Photon send | for S1 |
-| `SPECTRUM_WEBHOOK_SECRET` | Photon inbound signature | for S1 |
+| `PHOTON_PROJECT_ID`, `PHOTON_API_KEY`, `PHOTON_BOT_HANDLE` | Photon send (@photon-ai/convex) | for S1 |
+| `PHOTON_WEBHOOK_SECRET` | Photon inbound signature (Standard Webhooks) | for S1 |
 | `SENTRY_DSN` | Node actions | no (off when unset) |
 | `VITE_SENTRY_DSN` | browser | no |
 | `PUBLIC_APP_URL` | links in iMessage | yes for S1 |

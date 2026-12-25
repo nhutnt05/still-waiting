@@ -189,5 +189,6 @@ export default defineSchema({
     sentAt: v.number(),
   })
     .index("by_dog", ["dogId"])
-    .index("by_spaceHash_and_dog", ["spaceHash", "dogId"]),
+    .index("by_spaceHash_and_dog", ["spaceHash", "dogId"])
+    .index("by_spaceHash_and_sentAt", ["spaceHash", "sentAt"]),
 });

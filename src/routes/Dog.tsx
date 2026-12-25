@@ -11,6 +11,7 @@ import { ogTitle } from "../../convex/lib/og";
 import { AdoptedRibbon } from "@/components/AdoptedRibbon";
 import { useDays } from "@/components/DayCounter";
 import { FactsChips } from "@/components/FactsChips";
+import { GroupChatButton } from "@/components/GroupChatButton";
 import { HearMeButton } from "@/components/HearMeButton";
 import { DogPhoto, Thumbtack } from "@/components/KennelCard";
 import { KennelTag } from "@/components/KennelTag";
@@ -154,6 +155,7 @@ export function Dog() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <HearMeButton lines={dog.intro?.published ?? []} name={dog.name} />
+            {!adopted && <GroupChatButton slug={dog.slug} name={dog.name} />}
           </div>
 
           <ReactionBar
