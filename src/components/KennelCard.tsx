@@ -1,5 +1,6 @@
 // A dog's kennel card: photo, name, the counter tag and one line in the dog's own hand.
 // Pinned with a thumbtack and tilted by a stable per-slug angle; straightens on hover.
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Heart, House } from "lucide-react";
 import { tiltFor } from "@/lib/tilt";
@@ -42,18 +43,22 @@ export function DogPhoto({
   className?: string;
   eager?: boolean;
 }) {
+  const [broken, setBroken] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   return (
     <div className={`relative overflow-hidden rounded-[10px] bg-edge ${className}`} style={{ aspectRatio: "4 / 5" }}>
-      {src ? (
+      {src && !broken ? (
         <img
           src={src}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          className="h-full w-full object-cover"
+          onLoad={() => setLoaded(true)}
+          onError={() => setBroken(true)}
+          className={`h-full w-full object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
         />
       ) : (
-        <div className="flex h-full items-center justify-center text-xs text-ink-soft">No photo yet</div>
+        <div className="flex h-full items-center justify-center text-xs text-ink-soft">{broken ? "Photo unavailable" : "No photo yet"}</div>
       )}
     </div>
   );

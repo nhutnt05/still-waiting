@@ -10,6 +10,7 @@
 
 import type * as dogs from "../dogs.js";
 import type * as fixtures from "../fixtures.js";
+import type * as http from "../http.js";
 import type * as ingest_anchor from "../ingest/anchor.js";
 import type * as ingest_fetch from "../ingest/fetch.js";
 import type * as ingest_fetchedListing from "../ingest/fetchedListing.js";
@@ -23,13 +24,16 @@ import type * as lib_actor from "../lib/actor.js";
 import type * as lib_contacts from "../lib/contacts.js";
 import type * as lib_days from "../lib/days.js";
 import type * as lib_facts from "../lib/facts.js";
+import type * as lib_imageType from "../lib/imageType.js";
 import type * as lib_json from "../lib/json.js";
 import type * as lib_listingGate from "../lib/listingGate.js";
 import type * as lib_normalize from "../lib/normalize.js";
+import type * as lib_og from "../lib/og.js";
 import type * as lib_rateLimits from "../lib/rateLimits.js";
 import type * as lib_slug from "../lib/slug.js";
 import type * as lib_verify from "../lib/verify.js";
 import type * as media from "../media.js";
+import type * as reactions from "../reactions.js";
 import type * as samples from "../samples.js";
 import type * as seed from "../seed.js";
 import type * as writer_intro from "../writer/intro.js";
@@ -45,6 +49,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   dogs: typeof dogs;
   fixtures: typeof fixtures;
+  http: typeof http;
   "ingest/anchor": typeof ingest_anchor;
   "ingest/fetch": typeof ingest_fetch;
   "ingest/fetchedListing": typeof ingest_fetchedListing;
@@ -58,13 +63,16 @@ declare const fullApi: ApiFromModules<{
   "lib/contacts": typeof lib_contacts;
   "lib/days": typeof lib_days;
   "lib/facts": typeof lib_facts;
+  "lib/imageType": typeof lib_imageType;
   "lib/json": typeof lib_json;
   "lib/listingGate": typeof lib_listingGate;
   "lib/normalize": typeof lib_normalize;
+  "lib/og": typeof lib_og;
   "lib/rateLimits": typeof lib_rateLimits;
   "lib/slug": typeof lib_slug;
   "lib/verify": typeof lib_verify;
   media: typeof media;
+  reactions: typeof reactions;
   samples: typeof samples;
   seed: typeof seed;
   "writer/intro": typeof writer_intro;

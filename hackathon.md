@@ -9,11 +9,11 @@
 - **Convex deployment:** https://third-koala-339.convex.cloud (dev)
 - **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter
 - **Partner stack:** convex, firecrawl, anchorbrowser
-- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, convex-test
+- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, optimistic updates, HTTP actions, convex-helpers sessions, convex-test
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T13:10:00Z
+- **Last updated:** 2026-12-25T13:25:00Z
 
 ## Partner evidence
 
@@ -71,3 +71,14 @@ quoted a real but unrelated line. Added a deterministic gate that refuses pages 
 and a verifier rule that a sentence must share a word with its own quote. The rule removes all four
 invented lines and keeps every one of the 36 real sentences on the dev deployment; 130 tests pass
 (`convex/lib/listingGate.ts`, `convex/lib/verify.ts`, `tests/listingGate.test.ts`).
+Built the dog's card page. Each kept sentence has a paw that opens the shelter's own words with
+the quoted part highlighted, removed sentences stay listed with their reasons, and facts show yes,
+no or unknown. Hearts and "I could foster" are anonymous: a convex-helpers session id is hashed with
+a server secret, never stored, rate-limited, and the counters change in the same mutation. Taps are
+optimistic and the counts sync live across browsers. Shared links go through an HTTP action that
+serves OpenGraph tags so they unfurl with the photo and day count (`src/routes/Dog.tsx`,
+`convex/reactions.ts`, `convex/http.ts`, `tests/reactions.test.ts`).
+Link submissions and samples now send the visitor's session id, so the per-person limit no longer
+lumps every visitor into one bucket. Three seeded photos were never copied into storage because
+Shelterluv sends them as octet-stream; photos are now recognised by their first bytes. 142 tests
+pass (`convex/media.ts`, `convex/lib/imageType.ts`).

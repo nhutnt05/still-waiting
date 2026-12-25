@@ -1,4 +1,5 @@
 // "or try one:" — three real listing snapshots that run the real writer + verifier right away.
+import { useSessionId } from "convex-helpers/react/sessions";
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +9,7 @@ import { errorText } from "@/lib/errors";
 export function SampleChips() {
   const samples = useQuery(api.samples.list);
   const trySample = useMutation(api.samples.trySample);
+  const [sessionId] = useSessionId();
   const navigate = useNavigate();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +27,7 @@ export function SampleChips() {
               setBusy(s.key);
               setError(null);
               try {
-                const { jobId } = await trySample({ key: s.key });
+                const { jobId } = await trySample({ key: s.key, sessionId });
                 navigate(`/new/${jobId}`);
               } catch (err) {
                 setError(errorText(err));

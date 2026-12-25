@@ -2,7 +2,7 @@
 // Queries never call Date.now(): they return availableSince and the browser counts the days.
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
-import { env, internalMutation, mutation, query, type QueryCtx } from "./_generated/server";
+import { env, internalMutation, internalQuery, mutation, query, type QueryCtx } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 import { hashActor } from "./lib/actor";
 import { daysWaiting } from "./lib/days";
@@ -105,6 +105,18 @@ export const listFeatured = query({
   },
 });
 
+/** What the OpenGraph page (http.ts GET /og/:slug) needs to unfurl a link. */
+export const ogBySlug = internalQuery({
+  args: { slug: v.string() },
+  handler: async (ctx, { slug }) => {
+    const dog = await ctx.db
+      .query("dogs")
+      .withIndex("by_slug", (q) => q.eq("slug", slug))
+      .unique();
+    return dog ? await cardSummary(ctx, dog) : null;
+  },
+});
+
 /** Card page: the dog, every sentence with its verdict, the shelter and the source link. */
 export const getBySlug = query({
   args: { slug: v.string() },
@@ -123,6 +135,7 @@ export const getBySlug = query({
     return {
       ...summary,
       facts: dog.facts,
+      adoptedDetectedAt: dog.adoptedDetectedAt ?? null,
       listingUrl: listing?.url ?? null,
       fetchedAt: listing?.fetchedAt ?? null,
       notesText: listing?.notesText ?? "",

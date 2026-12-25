@@ -13,6 +13,20 @@
   --cork: #d9b98e;
   --card-edge: #e9dfd0;
 
+  /* Same colors as RGB channels, so Tailwind opacity modifiers (bg-tag/25) work. */
+  --paper-rgb: 246 240 230;
+  --card-rgb: 255 252 247;
+  --ink-rgb: 42 36 32;
+  --ink-soft-rgb: 107 95 87;
+  --tag-rgb: 232 116 59;
+  --tag-deep-rgb: 194 86 33;
+  --sage-rgb: 111 143 114;
+  --sage-deep-rgb: 77 107 80;
+  --strike-rgb: 200 66 59;
+  --collar-rgb: 61 90 128;
+  --cork-rgb: 217 185 142;
+  --card-edge-rgb: 233 223 208;
+
   --shadow-card: 0 1px 0 var(--card-edge), 0 12px 24px -12px rgba(42, 36, 32, 0.25);
   --shadow-lift: 0 1px 0 var(--card-edge), 0 20px 32px -14px rgba(42, 36, 32, 0.32);
   --radius-card: 14px;

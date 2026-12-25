@@ -1,20 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 // Tokens live in src/styles/tokens.css (docs/04 §1); Tailwind maps them to utilities.
+// rgb(var(--x-rgb) / alpha) keeps opacity modifiers like bg-tag/25 working with CSS variables.
+const c = (name) => `rgb(var(--${name}-rgb) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     screens: { sm: "480px", md: "768px", lg: "1024px", xl: "1280px" },
     extend: {
       colors: {
-        paper: "var(--paper)",
-        card: "var(--card)",
-        ink: { DEFAULT: "var(--ink)", soft: "var(--ink-soft)" },
-        tag: { DEFAULT: "var(--tag)", deep: "var(--tag-deep)" },
-        sage: { DEFAULT: "var(--sage)", deep: "var(--sage-deep)" },
-        strike: "var(--strike)",
-        collar: "var(--collar)",
-        cork: "var(--cork)",
-        edge: "var(--card-edge)",
+        paper: c("paper"),
+        card: c("card"),
+        ink: { DEFAULT: c("ink"), soft: c("ink-soft") },
+        tag: { DEFAULT: c("tag"), deep: c("tag-deep") },
+        sage: { DEFAULT: c("sage"), deep: c("sage-deep") },
+        strike: c("strike"),
+        collar: c("collar"),
+        cork: c("cork"),
+        edge: c("card-edge"),
       },
       fontFamily: {
         display: ['"Fraunces"', "Georgia", "serif"],

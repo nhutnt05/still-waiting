@@ -1,5 +1,6 @@
 // The main action: paste a shelter's adoption link, start the pipeline (dogs.submitUrl).
 import { useMutation } from "convex/react";
+import { useSessionId } from "convex-helpers/react/sessions";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
@@ -7,6 +8,7 @@ import { errorText } from "@/lib/errors";
 
 export function PasteBox() {
   const submit = useMutation(api.dogs.submitUrl);
+  const [sessionId] = useSessionId();
   const navigate = useNavigate();
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ export function PasteBox() {
     setBusy(true);
     setError(null);
     try {
-      const { jobId, slug } = await submit({ url: url.trim() });
+      const { jobId, slug } = await submit({ url: url.trim(), sessionId });
       navigate(slug ? `/d/${slug}` : `/new/${jobId}`);
     } catch (err) {
       setError(errorText(err));
