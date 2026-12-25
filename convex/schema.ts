@@ -64,6 +64,12 @@ export const facts = v.object({
   specialNeeds: v.optional(v.string()),
 });
 
+export const fetchedVia = v.union(
+  v.literal("firecrawl"),
+  v.literal("anchorbrowser"),
+  v.literal("fixture"),
+);
+
 export const jobStep = v.union(
   v.literal("queued"),
   v.literal("fetching"),
@@ -90,11 +96,7 @@ export default defineSchema({
     normalizedUrl: v.string(), // lib/normalize.ts normalizeUrl()
     shelterId: v.id("shelters"),
     fetchedAt: v.number(),
-    fetchedVia: v.union(
-      v.literal("firecrawl"),
-      v.literal("anchorbrowser"),
-      v.literal("fixture"),
-    ),
+    fetchedVia,
     notesText: v.string(), // staff notes exactly as fetched: the verifier's source of truth
     rawFacts,
     photoUrl: v.optional(v.string()),
@@ -137,12 +139,15 @@ export default defineSchema({
       v.object({
         text: v.string(),
         evidence: v.string(), // quote the LLM claims supports the sentence
-        kept: v.boolean(),
+        kept: v.optional(v.boolean()), // undefined while drafting, then the verifier's verdict
         reason: v.optional(v.string()), // user-facing reason it was removed
         rule: v.optional(v.string()), // machine id, e.g. "evidence_not_found", "contradicts_goodWithCats"
       }),
     ),
     stats: v.object({ total: v.number(), kept: v.number(), removed: v.number() }),
+    status: v.union(v.literal("drafting"), v.literal("verified")),
+    fallback: v.boolean(), // true when < 2 sentences survived and the facts-only template is shown
+    published: v.array(v.string()), // what the card shows: kept sentences or the fallback template
   })
     .index("by_jobId", ["jobId"])
     .index("by_dogId", ["dogId"]),
@@ -154,6 +159,8 @@ export default defineSchema({
     step: jobStep,
     error: v.optional(v.string()), // user-safe text only; detail goes to Sentry
     dogId: v.optional(v.id("dogs")),
+    listingId: v.optional(v.id("listings")),
+    via: v.optional(fetchedVia), // which fetcher is running / ran ("Trying a real browser…")
     draftCount: v.number(), // sentences written so far (the UI streams them)
     photonSpaceId: v.optional(v.string()), // reply target when source = imessage; never shown
     workflowId: v.optional(v.string()), // @convex-dev/workflow run driving this job

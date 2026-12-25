@@ -1,0 +1,204 @@
+// Dogs (docs/02 §2–3): submit a URL, read the wall and a card, publish after verification.
+// Queries never call Date.now(): they return availableSince and the browser counts the days.
+import { ConvexError, v } from "convex/values";
+import { internal } from "./_generated/api";
+import { env, internalMutation, mutation, query, type QueryCtx } from "./_generated/server";
+import type { Doc } from "./_generated/dataModel";
+import { hashActor } from "./lib/actor";
+import { daysWaiting } from "./lib/days";
+import { normalizeUrl } from "./lib/normalize";
+import { rateLimiter } from "./lib/rateLimits";
+import { makeSlug } from "./lib/slug";
+import { factsForListing } from "./intros";
+import { workflow } from "./ingest/workflow";
+
+/** Paste a public adoption page: validate, rate-limit, dedupe, start the ingest workflow. */
+export const submitUrl = mutation({
+  args: { url: v.string(), sessionId: v.optional(v.string()) },
+  handler: async (ctx, { url, sessionId }) => {
+    const normalizedUrl = normalizeUrl(url);
+    if (!normalizedUrl) {
+      throw new ConvexError("Paste a public adoption page link that starts with http or https.");
+    }
+
+    // Dedupe: a dog we already made, or a run already in progress, is returned as is.
+    const existing = await ctx.db
+      .query("jobs")
+      .withIndex("by_normalizedUrl", (q) => q.eq("normalizedUrl", normalizedUrl))
+      .order("desc")
+      .first();
+    if (existing && existing.step !== "failed") {
+      const dog = existing.dogId ? await ctx.db.get("dogs", existing.dogId) : null;
+      return { jobId: existing._id, slug: dog?.slug ?? null };
+    }
+
+    const actor = await hashActor(sessionId ?? "anonymous", env.ACTOR_HASH_SECRET);
+    const perActor = await rateLimiter.limit(ctx, "submitUrlPerActor", { key: actor });
+    const global = await rateLimiter.limit(ctx, "submitUrlGlobal");
+    if (!perActor.ok || !global.ok) {
+      throw new ConvexError("Lots of dogs are being introduced right now. Please try again in a few minutes.");
+    }
+
+    const now = Date.now();
+    const jobId = await ctx.db.insert("jobs", {
+      url: url.trim(),
+      normalizedUrl,
+      source: "web",
+      step: "queued",
+      draftCount: 0,
+      createdAt: now,
+      updatedAt: now,
+    });
+    const workflowId = await workflow.start(
+      ctx,
+      internal.ingest.workflow.ingestDog,
+      { jobId, url: url.trim() },
+      { onComplete: internal.jobs.onIngestComplete, context: { jobId } },
+    );
+    await ctx.db.patch("jobs", jobId, { workflowId });
+    return { jobId, slug: null };
+  },
+});
+
+async function cardSummary(ctx: QueryCtx, dog: Doc<"dogs">) {
+  const listing = await ctx.db.get("listings", dog.listingId);
+  const shelter = await ctx.db.get("shelters", dog.shelterId);
+  const intro = await ctx.db
+    .query("intros")
+    .withIndex("by_dogId", (q) => q.eq("dogId", dog._id))
+    .first();
+  const photoUrl = listing?.photoStorageId
+    ? await ctx.storage.getUrl(listing.photoStorageId)
+    : (listing?.photoUrl ?? null);
+  return {
+    _id: dog._id,
+    slug: dog.slug,
+    name: dog.name,
+    status: dog.status,
+    availableSince: dog.availableSince ?? null,
+    timezone: shelter?.timezone ?? null,
+    shelterName: shelter?.name ?? null,
+    photoUrl,
+    firstLine: intro?.published[0] ?? null,
+    hearts: dog.hearts,
+    fosters: dog.fosters,
+  };
+}
+
+/** Home wall: featured dogs still waiting (longest wait first), then happy endings. */
+export const listFeatured = query({
+  args: {},
+  handler: async (ctx) => {
+    const waiting = await ctx.db
+      .query("dogs")
+      .withIndex("by_featured_and_status", (q) => q.eq("featured", true).eq("status", "waiting"))
+      .take(24);
+    waiting.sort((a, b) => (a.availableSince ?? "9999").localeCompare(b.availableSince ?? "9999"));
+    const adopted = await ctx.db
+      .query("dogs")
+      .withIndex("by_featured_and_status", (q) => q.eq("featured", true).eq("status", "adopted"))
+      .take(12);
+    return {
+      waiting: await Promise.all(waiting.map((d) => cardSummary(ctx, d))),
+      adopted: await Promise.all(adopted.map((d) => cardSummary(ctx, d))),
+    };
+  },
+});
+
+/** Card page: the dog, every sentence with its verdict, the shelter and the source link. */
+export const getBySlug = query({
+  args: { slug: v.string() },
+  handler: async (ctx, { slug }) => {
+    const dog = await ctx.db
+      .query("dogs")
+      .withIndex("by_slug", (q) => q.eq("slug", slug))
+      .unique();
+    if (!dog) return null;
+    const summary = await cardSummary(ctx, dog);
+    const listing = await ctx.db.get("listings", dog.listingId);
+    const intro = await ctx.db
+      .query("intros")
+      .withIndex("by_dogId", (q) => q.eq("dogId", dog._id))
+      .first();
+    return {
+      ...summary,
+      facts: dog.facts,
+      listingUrl: listing?.url ?? null,
+      fetchedAt: listing?.fetchedAt ?? null,
+      notesText: listing?.notesText ?? "",
+      intro: intro
+        ? {
+            published: intro.published,
+            fallback: intro.fallback,
+            sentences: intro.sentences,
+            stats: intro.stats,
+            model: intro.model,
+          }
+        : null,
+    };
+  },
+});
+
+/** Last workflow step: create or refresh the dog row, link the intro, mark the job ready. */
+export const publish = internalMutation({
+  args: { jobId: v.id("jobs"), listingId: v.id("listings") },
+  returns: v.id("dogs"),
+  handler: async (ctx, { jobId, listingId }) => {
+    const job = await ctx.db.get("jobs", jobId);
+    const listing = await ctx.db.get("listings", listingId);
+    if (!job || !listing) throw new Error("job or listing missing");
+    const shelter = await ctx.db.get("shelters", listing.shelterId);
+    const { facts, availableSince } = factsForListing(listing);
+    const name = listing.rawFacts.name?.trim() || "A shelter dog";
+    const now = Date.now();
+    const status =
+      listing.rawFacts.adoptionStatusText === "not listed" ? ("gone" as const) : ("waiting" as const);
+
+    const existing = await ctx.db
+      .query("dogs")
+      .withIndex("by_listingId", (q) => q.eq("listingId", listingId))
+      .first();
+    let dogId;
+    if (existing) {
+      await ctx.db.patch("dogs", existing._id, {
+        name,
+        facts,
+        availableSince,
+        featured: existing.featured || job.source === "seed",
+      });
+      dogId = existing._id;
+    } else {
+      const days = daysWaiting(availableSince, now, shelter?.timezone);
+      dogId = await ctx.db.insert("dogs", {
+        slug: makeSlug(name, days, listing.normalizedUrl),
+        listingId,
+        shelterId: listing.shelterId,
+        name,
+        facts,
+        availableSince,
+        status,
+        hearts: 0,
+        fosters: 0,
+        featured: job.source === "seed",
+        createdAt: now,
+      });
+    }
+
+    // One intro per dog: link this job's intro, unlink older ones.
+    const intro = await ctx.db
+      .query("intros")
+      .withIndex("by_jobId", (q) => q.eq("jobId", jobId))
+      .first();
+    const previous = await ctx.db
+      .query("intros")
+      .withIndex("by_dogId", (q) => q.eq("dogId", dogId))
+      .take(10);
+    for (const old of previous) {
+      if (old._id !== intro?._id) await ctx.db.patch("intros", old._id, { dogId: undefined });
+    }
+    if (intro) await ctx.db.patch("intros", intro._id, { dogId });
+
+    await ctx.db.patch("jobs", jobId, { step: "ready", dogId, updatedAt: now });
+    return dogId;
+  },
+});

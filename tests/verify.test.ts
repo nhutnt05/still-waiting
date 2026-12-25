@@ -102,6 +102,21 @@ describe("rule 3: contradicts_<fact>", () => {
   });
 });
 
+describe("rule 3 regression", () => {
+  test("a quote that mentions the topic in the sentence's own words covers it (Wookie)", () => {
+    const c = {
+      notesText: "I am a super playful pup and I enjoy playing tug of war with my dog friends.",
+      facts: { ...UNKNOWN, goodWithDogs: "yes" as const },
+    };
+    expect(
+      verifySentence(
+        { text: "I'm a super playful pup and I enjoy playing tug of war with my dog friends.", evidence: c.notesText },
+        c,
+      ).kept,
+    ).toBe(true);
+  });
+});
+
 describe("rule 4: overclaim", () => {
   test("fails on absolutes the evidence lacks", () => {
     expect(check("I love everyone I meet.", "sniffing every corner of the yard").rule).toBe("overclaim");

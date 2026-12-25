@@ -204,7 +204,8 @@ function checkTriTopic(
 
   // Interpretation: the quote must cover the topic even when the record agrees, so a
   // record "yes" for older kids can't carry "I adore toddlers" on an unrelated quote.
-  if (!spec.cover.test(evidenceWide)) {
+  // Whatever counts as mentioning the topic in a sentence also counts as covering it in a quote.
+  if (!spec.cover.test(evidenceWide) && !spec.mention.test(evidenceWide)) {
     return {
       rule,
       reason:

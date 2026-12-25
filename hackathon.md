@@ -9,17 +9,17 @@
 - **Convex deployment:** https://third-koala-339.convex.cloud (dev)
 - **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter
 - **Partner stack:** convex, firecrawl, anchorbrowser
-- **Convex features:** schema, indexes, components, typed env, convex-test
+- **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, convex-test
 - **Auth:** none
-- **AI models:** none
+- **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T09:55:00Z
+- **Last updated:** 2026-12-25T12:35:00Z
 
 ## Partner evidence
 
-- **Convex:** eight-table schema with typed validators and indexes, workflow / action-cache / rate-limiter components and typed env declared in the app config, rate limits defined on the rate-limiter component (`convex/schema.ts`, `convex/convex.config.ts`, `convex/lib/rateLimits.ts`)
-- **Firecrawl:** scrapes adoption pages with markdown + JSON-schema extraction and searches for candidate listings, in data-collection scripts, not app code yet (`scripts/spike-fetch.ts`, `scripts/find-listings.ts`)
-- **Anchor Browser:** Web Unlocker fallback fetch when Firecrawl can't read a page, in the data-collection script; the path exists but was not needed in the first run (`scripts/spike-fetch.ts`)
+- **Convex:** eight-table schema, a durable ingest workflow (fetch → facts → write → verify → photo → publish) on the workflow component, fetch results cached with the action-cache component, rate limits on submissions and the daily LLM budget, listing photos in file storage, typed env (`convex/schema.ts`, `convex/ingest/workflow.ts`, `convex/ingest/fetch.ts`, `convex/dogs.ts`, `convex/media.ts`)
+- **Firecrawl:** the app's main page reader: one scrape with markdown + JSON-schema extraction per submitted adoption page, cached for 24 h; notes are trusted only if they appear on the page (`convex/ingest/firecrawl.ts`, `convex/ingest/fetch.ts`)
+- **Anchor Browser:** Web Unlocker fallback when Firecrawl fails or finds no notes, followed by one LLM extraction over the page text; the job shows it is using a real browser (`convex/ingest/anchor.ts`, `convex/ingest/fetch.ts`)
 
 ## Log
 
@@ -48,3 +48,11 @@ life, or runs past 32 words. Each removal carries a reason that quotes the shelt
 fewer than two survivors fall back to a facts-only intro. Ten hand-written adversarial notes check
 that no contradicting sentence survives; 83 tests pass (`convex/lib/verify.ts`,
 `tests/verify.test.ts`, `tests/fixtures/adversarial/`).
+Built the ingest pipeline as a durable Convex workflow. Pasting an adoption link validates it,
+rate-limits it, dedupes it and starts the run. Firecrawl reads the page (Anchor Browser's Web
+Unlocker steps in when it can't), Shelterluv's public listing gives the intake date and shelter
+tags, contact details are stripped, an LLM (claude-opus-5-5) writes the dog's first-person draft
+sentence by sentence, the verifier decides what ships, the photo is copied into file storage, and
+the card is published. Seeded the home wall from six real long-stay dogs with the real writer and
+verifier; tests run the whole workflow with the network and LLM mocked, 102 in total
+(`convex/ingest/`, `convex/writer/`, `convex/dogs.ts`, `convex/seed.ts`, `tests/pipeline.test.ts`).
