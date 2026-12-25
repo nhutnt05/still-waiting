@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T15:07:00Z
+- **Last updated:** 2026-12-25T15:52:00Z
 
 ## Partner evidence
 
@@ -21,7 +21,7 @@
 - **Firecrawl:** the app's main page reader: one scrape with markdown + JSON-schema extraction per submitted adoption page, cached for 24 h; notes are trusted only if they appear on the page (`convex/ingest/firecrawl.ts`, `convex/ingest/fetch.ts`)
 - **Anchor Browser:** Web Unlocker fallback when Firecrawl fails or finds no notes, followed by one LLM extraction over the page text; the job shows it is using a real browser (`convex/ingest/anchor.ts`, `convex/ingest/fetch.ts`)
 - **Photon:** iMessage bot on the `@photon-ai/convex` component: signed webhooks stored before the 200, link → card replies, ❤️ / "foster" replies and love tapbacks become reactions, a daily dog-of-the-day cron, sends through the component outbox (`convex/photon/`, `convex/http.ts`, `convex/crons.ts`)
-- **Sentry:** `@sentry/react` in the browser (error boundary around the routes, 10% traces) and `@sentry/node` in the Convex Node actions: the fetch, write and adoption-check steps and unexpected iMessage handler failures report with `step` / `fetchedVia` tags only; data collection is off and a scrubber masks phone numbers, emails and space ids (`src/sentry.ts`, `src/main.tsx`, `convex/lib/sentry.ts`, `convex/lib/scrub.ts`, `convex/sentryReport.ts`). Events not yet confirmed in a Sentry project: DSNs are not set.
+- **Sentry:** `@sentry/react` in the browser (error boundary around the routes, 10% traces) and `@sentry/node` in the Convex Node actions: the fetch, write and adoption-check steps and unexpected iMessage handler failures report with `step` / `fetchedVia` tags only; data collection is off and a scrubber masks phone numbers, emails and space ids (`src/sentry.ts`, `src/main.tsx`, `convex/lib/sentry.ts`, `convex/lib/scrub.ts`, `convex/sentryReport.ts`). Test errors from the browser and from a Convex action both arrived in the `still-waiting` Sentry project with only the `step` / environment tags.
 
 ## Log
 
@@ -112,3 +112,7 @@ written, 23 removed, 0 unsupported claims shipped; 30 of 30 planted false claims
 true ones kept (`convex/eval.ts`, `scripts/eval.ts`, `eval/results.json`, `eval/RESULTS.md`).
 Added the `/proof` page: the eval headline, live counts from `proof.summary`, removals by rule with a
 real example each, and the verifier's rules. 195 tests pass.
+Confirmed Sentry end to end: a test error thrown in the browser and one reported from a Convex action
+both arrived in the app's own Sentry project, carrying only the exception and the `step` /
+environment tags (no user, IP, request or breadcrumbs). The server now refuses a malformed
+`SENTRY_DSN` instead of passing it to the SDK, which would log it (`convex/lib/sentry.ts`).

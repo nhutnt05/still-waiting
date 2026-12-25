@@ -67,3 +67,13 @@ test("proof.summary counts verified intros, removals and adopted dogs", async ()
   expect(s).toMatchObject({ intros: 1, sentences: 3, kept: 2, removed: 1, unsupportedShipped: 0, dogs: { waiting: 0, adopted: 1, gone: 0 } });
   expect(s.byRule).toEqual([{ rule: "overclaim", count: 1, example: { name: "Biscuit", text: "I love everyone." } }]);
 });
+
+describe("SENTRY_DSN check", async () => {
+  const { looksLikeDsn } = await import("../convex/lib/sentry");
+  test("accepts a DSN, refuses tokens and junk", () => {
+    expect(looksLikeDsn("https://abc123def456@o123456.ingest.us.sentry.io/4507")).toBe(true);
+    expect(looksLikeDsn("sntryu_0123abcd")).toBe(false);
+    expect(looksLikeDsn("sntrys_eyJpYXQiOjE")).toBe(false);
+    expect(looksLikeDsn("")).toBe(false);
+  });
+});

@@ -15,10 +15,20 @@ export function sentryReady(): Promise<SentryNode | null> {
   if (sdk) return sdk;
   const dsn = process.env.SENTRY_DSN;
   if (!dsn) return (sdk = Promise.resolve(null));
+  if (!looksLikeDsn(dsn)) {
+    // Never hand a wrong value to the SDK: it would log it (it may be a token).
+    console.warn("sentry off: SENTRY_DSN is not a DSN (expected https://<key>@<org>.ingest.sentry.io/<project>)");
+    return (sdk = Promise.resolve(null));
+  }
   return (sdk = import("@sentry/node").then((Sentry) => {
     initSentry(Sentry, dsn);
     return Sentry;
   }));
+}
+
+/** Sentry DSN shape: https://<public key>@<host>/<project id>. */
+export function looksLikeDsn(value: string): boolean {
+  return /^https:\/\/[0-9a-f]+@[\w.-]+\/\d+$/i.test(value.trim());
 }
 
 function initSentry(Sentry: SentryNode, dsn: string) {
