@@ -179,3 +179,6 @@ those links now go straight to the existing dog, on the web form and in iMessage
 A second live test found the same gap in the link the bot itself sends: the `/og/<slug>` unfurl
 page on the Convex site, which people forward. It now resolves to the dog too, so a forwarded card
 counts its hearts on the right dog. 205 tests pass (`convex/lib/normalize.ts`, `convex/dogs.ts`).
+The footer is now two columns: the honesty note under the wordmark, and the five partners each with
+the job it does in this app (Firecrawl reads the shelter page, Photon runs the iMessage bot, and so
+on), plus links to How it works, Proof and the source on GitHub (`src/components/Footer.tsx`).
