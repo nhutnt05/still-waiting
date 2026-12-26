@@ -158,3 +158,7 @@ struck a sentence against the shelter's record, so a visitor is likely to watch 
 one. The pipeline view no longer shows "Photo unavailable" while the shelter's own image refuses to
 load; it retries with the stored copy. Added the README GIF, recorded from a real sample run on the
 dev deployment (`convex/fixtures.ts`, `convex/samples.ts`, `src/routes/NewJob.tsx`, `docs/demo.gif`).
+The wall's heading is now its one big number: every featured dog's wait added up with the same day
+math as the cards ("Together, these 6 dogs have waited 5,423 days, almost 15 years."). The wall's
+open grid slot holds a dashed "Know a dog who's still waiting?" card that jumps to the paste box, and
+the footer names all five partners (`src/routes/Home.tsx`, `src/components/Footer.tsx`).

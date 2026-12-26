@@ -2,7 +2,9 @@
 // the "Still waiting" cork wall (realtime), how it works, footer.
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
-import { DogPhoto, KennelCard } from "@/components/KennelCard";
+import { DogPhoto, KennelCard, Thumbtack } from "@/components/KennelCard";
+import { daysWaiting } from "../../convex/lib/days";
+import { useNow } from "@/lib/useNow";
 import { SITE } from "@/lib/site";
 import { PasteBox } from "@/components/PasteBox";
 import { SampleChips } from "@/components/SampleChips";
@@ -41,12 +43,7 @@ export function Home() {
 
       <section className="cork py-14 md:py-20" aria-labelledby="wall-title">
         <div className="wrap">
-          <h2 id="wall-title" className="font-display text-xl md:text-2xl">
-            Still waiting
-          </h2>
-          <p className="mt-2 max-w-[52ch] text-sm text-ink">
-            Longest wait first. Each count comes from the shelter's own intake date.
-          </p>
+          <WallHeading dogs={wall?.waiting ?? []} />
           {wall && wall.waiting.length <= 1 ? (
             <p className="mt-10 text-sm">
               {wall.waiting.length === 0 ? "No dogs yet. Paste a link above." : "Paste a link above to pin the next dog here."}
@@ -63,6 +60,11 @@ export function Home() {
                   )}
                 </li>
               ))}
+              {wall && (
+                <li>
+                  <PinNextCard />
+                </li>
+              )}
             </ul>
           )}
           {wall && wall.adopted.length > 0 && (
@@ -82,6 +84,66 @@ export function Home() {
 
       <HowItWorks />
     </main>
+  );
+}
+
+/** The wall's heading is its one big number: every dog's wait added up, with the same day math as
+ * the cards. Falls back to "Still waiting" until there are two dated dogs to add up. */
+function WallHeading({ dogs }: { dogs: Array<{ availableSince: string | null; timezone?: string | null }> }) {
+  const now = useNow();
+  const counts = dogs
+    .map((d) => daysWaiting(d.availableSince, now, d.timezone ?? undefined))
+    .filter((n): n is number => n !== null);
+  const total = counts.reduce((a, b) => a + b, 0);
+  const yearsExact = total / 365.25;
+  const whole = Math.floor(yearsExact);
+  const years =
+    yearsExact < 2 ? "" : yearsExact - whole >= 0.75 ? `, almost ${whole + 1} years` : `, more than ${whole} years`;
+  return (
+    <div className="max-w-[46rem]">
+      <h2 id="wall-title" className="font-display text-[28px] leading-[1.15] text-ink md:text-[40px]">
+        {counts.length >= 2 ? (
+          <>
+            Together, these {counts.length} dogs have waited{" "}
+            <span className="whitespace-nowrap tabular-nums">{total.toLocaleString("en-US")} days</span>
+            {years}.
+          </>
+        ) : (
+          "Still waiting"
+        )}
+      </h2>
+      <p className="mt-3 max-w-[52ch] text-sm text-ink">
+        Longest wait first. Each count comes from the shelter's own intake date and goes up by one every
+        night until someone takes them home.
+      </p>
+    </div>
+  );
+}
+
+/** Fills the wall's open slot with the one thing a visitor can do: bring the next dog. */
+function PinNextCard() {
+  const toPaste = () => {
+    const input = document.getElementById("listing-url") as HTMLInputElement | null;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.setTimeout(() => input?.focus({ preventScroll: true }), 400);
+  };
+  return (
+    <div className="relative flex h-full min-h-[22rem] flex-col items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-ink-soft/40 bg-card/50 px-8 py-12 text-center">
+      <Thumbtack />
+      <PawMark className="h-10 w-10 text-tag-deep" />
+      <p className="mt-5 font-display text-xl leading-tight">Know a dog who's still waiting?</p>
+      <p className="mt-3 max-w-[30ch] text-sm text-ink-soft">
+        Paste their adoption page. In about half a minute they introduce themselves, every sentence
+        checked against the shelter's notes, on a card you can share.
+      </p>
+      <button
+        type="button"
+        onClick={toPaste}
+        className="btn-tag mt-6 min-h-[44px] text-sm"
+      >
+        Paste an adoption page
+      </button>
+    </div>
   );
 }
 
