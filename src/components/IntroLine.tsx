@@ -43,7 +43,10 @@ export function IntroLine({ text, verdict, reason, size = "md" }: Props) {
 
   return (
     <li className={`anim-fade-up list-none font-hand text-ink ${textSize}`}>
-      {text}
+      {text.slice(0, text.lastIndexOf(" ") + 1)}
+      {/* The last word and the paw wrap together, so the paw never sits alone on a line. */}
+      <span className="whitespace-nowrap">
+      {text.slice(text.lastIndexOf(" ") + 1)}
       <span className="ml-1.5 inline-flex h-5 w-5 translate-y-[3px] items-center justify-center">
         {verdict === "kept" ? (
           <span className="anim-pop text-sage-deep">
@@ -52,6 +55,7 @@ export function IntroLine({ text, verdict, reason, size = "md" }: Props) {
         ) : (
           <span className="h-1.5 w-1.5 rounded-full bg-edge" aria-hidden />
         )}
+      </span>
       </span>
     </li>
   );

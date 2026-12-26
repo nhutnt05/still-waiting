@@ -5,15 +5,15 @@
 - **What it does:** Long-stay shelter dogs introduce themselves in first person from the shelter's own notes, with every sentence checked against those notes and a live days-waiting counter.
 - **Live app:** https://nhutnt05-still-waiting.vercel.app
 - **Repo:** https://github.com/nhutnt05/still-waiting
-- **Frontend:** Vercel, https://nhutnt05-still-waiting.vercel.app
-- **Convex deployment:** https://marvelous-mink-544.convex.cloud (prod)
+- **Frontend:** Vercel
+- **Convex deployment:** https://marvelous-mink-544.convex.cloud
 - **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter, @photon-ai/convex
-- **Partner stack:** convex, firecrawl, anchorbrowser, photon, sentry
+- **Partner stack:** convex, firecrawl, photon, sentry, anchorbrowser
 - **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, optimistic updates, HTTP actions, crons, convex-helpers sessions, convex-test
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-26T03:20:00Z
+- **Last updated:** 2026-12-26T04:10:00Z
 
 ## Partner evidence
 
@@ -127,6 +127,7 @@ low-contrast text colors were darkened. Local Lighthouse mobile went from Perfor
 (home / card) to about 88 / 86, with Accessibility 100 and Best Practices 100 on both
 (`convex/photos.ts`, `convex/http.ts`, `index.html`, `src/styles/fonts.css`, `src/sentry.ts`).
 
+### 2026-12-26 - d45cc8f
 Deployed: Convex production (`marvelous-mink-544`) and the frontend on Vercel, built with
 `npx convex deploy --cmd 'npm run build'` per Convex's Vercel hosting docs (`vercel.json`). Seeded six
 real long-stay dogs on prod; all six intros verified with 0 unsupported sentences. Smoke test on the
@@ -139,3 +140,14 @@ one (stored as a Config variable on Vercel, since a DSN is meant to be public), 
 live site arrived in Sentry and the console is clean. Lighthouse mobile on the live site: home
 Performance 86–89, card 82–86, Accessibility 100 and Best Practices 100 on both; Performance on this
 machine swings because headless Chrome rasterizes on the CPU here.
+
+### 2026-12-26 - working tree
+Replaced the template README with the project's own: what it does, the five pipeline steps, the
+verifier's rules table, the eval table copied from `eval/RESULTS.md`, the partner and Convex feature
+tables linked to the files that show them, local setup with env var names only, ethics, known
+limits and credits to the nine shelters whose public listings are used. Added a GitHub Actions
+workflow that runs the typecheck and the 200 tests on every push (`README.md`,
+`.github/workflows/ci.yml`).
+A design pass on the live site fixed a wall counter that showed "0 days waiting" until the card
+scrolled further up; digits now stay hidden until the count starts. On phones the paw mark no longer
+wraps onto a line of its own (`src/components/DayCounter.tsx`, `src/routes/Dog.tsx`).

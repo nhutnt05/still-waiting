@@ -108,7 +108,7 @@ export function Dog() {
         <article className="card-paper relative p-5 md:p-8">
           <Thumbtack />
           <h1 className="font-display text-[40px] leading-[1.05] md:text-[64px]">{dog.name}</h1>
-          {meta && <p className="mt-2 text-sm capitalize text-ink-soft">{meta}</p>}
+          {meta && <p className="mt-2 text-sm text-ink-soft first-letter:uppercase">{meta}</p>}
 
           <div className="mt-5">
             {adopted ? (
@@ -139,8 +139,12 @@ export function Dog() {
             {lines.map((l, i) => (
               <li key={i} className="list-none">
                 <p className="font-hand text-[22px] leading-[1.45] text-ink md:text-[26px]">
-                  {l.text}
-                  <PawButton id={`src-${i}`} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? null : i)} />
+                  {l.text.slice(0, l.text.lastIndexOf(" ") + 1)}
+                  {/* The last word and the paw wrap together, so the paw never sits alone on a line. */}
+                  <span className="whitespace-nowrap">
+                    {l.text.slice(l.text.lastIndexOf(" ") + 1)}
+                    <PawButton id={`src-${i}`} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? null : i)} />
+                  </span>
                 </p>
                 <SourcePanel
                   id={`src-${i}`}

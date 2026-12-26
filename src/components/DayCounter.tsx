@@ -23,7 +23,7 @@ function useSeenOnce(ref: React.RefObject<Element | null>): boolean {
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -66,7 +66,12 @@ export function DayCounter({ days, className = "" }: { days: number; className?:
     <span
       ref={ref}
       className={`font-display tabular-nums ${className}`}
-      style={{ fontVariantNumeric: "tabular-nums", minWidth: `${String(days).length}ch` }}
+      // Before it has been seen, the digits are invisible rather than a "0" that reads as a real count.
+      style={{
+        fontVariantNumeric: "tabular-nums",
+        minWidth: `${String(days).length}ch`,
+        visibility: inView || reduced || done.current ? "visible" : "hidden",
+      }}
     >
       {shown.toLocaleString("en-US")}
     </span>
