@@ -2,6 +2,8 @@
 
 Record at 1080p, browser zoom 125 %, big cursor, notifications off, a clean browser profile. Add burned-in captions (the voice-over lines below). Upload to YouTube as unlisted and put the link in the README and the submission form.
 
+Published: https://youtu.be/FV4O32NXII0
+
 **Before recording**
 - Rehearse the paste on the dev deployment (`npm run dev`) with the same link, so you know how long it takes and whether a sentence gets struck. Each URL is deduplicated per deployment, so the first paste on prod is the one you film.
 - Link for the live paste: an unused real listing such as **Punky** `https://new.shelterluv.com/embed/animal/APSN-A-75960` (the eval struck two of its four sentences). Have backups ready (Corey `ANL-A-82851`, Bobo `HSTB-A-149443`, both struck once for overclaiming) in case the dog has been adopted. The home page's sample chips (Scented Candle, Comet, Wallet) are also good fallbacks: they replay a saved listing through the real writer and check in a few seconds. A pasted link takes about 30 s, so cut the waiting in editing.

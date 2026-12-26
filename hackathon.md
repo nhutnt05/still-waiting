@@ -169,4 +169,5 @@ still listed have waited between them (computed in the browser with the same day
 cards), hearts from visitors and iMessage groups, "I could foster" offers, shelters represented and
 cards sent into group chats. It claims no adoptions, since those happen with the shelter. Covered by
 a new `convex-test` case; 201 tests pass (`convex/proof.ts`, `src/routes/Proof.tsx`,
-`tests/proof.test.ts`). Recorded a 74-second demo video of the live site with voice-over.
+`tests/proof.test.ts`). Recorded a 74-second demo video of the live site with voice-over
+(https://youtu.be/FV4O32NXII0), linked from the README.

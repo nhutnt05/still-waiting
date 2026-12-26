@@ -5,7 +5,7 @@
 ![A dog card: the days-waiting counter ticks up, the intro writes itself, and one sentence is struck through in red because the shelter notes don't support it](docs/demo.gif)
 
 - **Live app:** https://nhutnt05-still-waiting.vercel.app
-- **Demo video (75 s):** _coming soon_
+- **Demo video (74 s):** https://youtu.be/FV4O32NXII0
 - **Proof page (live numbers):** https://nhutnt05-still-waiting.vercel.app/proof
 - **Build log:** [hackathon.md](hackathon.md)
 
