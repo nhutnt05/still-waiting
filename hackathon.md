@@ -168,6 +168,11 @@ the footer names all five partners (`src/routes/Home.tsx`, `src/components/Foote
 still listed have waited between them (computed in the browser with the same day math as the
 cards), hearts from visitors and iMessage groups, "I could foster" offers, shelters represented and
 cards sent into group chats. It claims no adoptions, since those happen with the shelter. Covered by
-a new `convex-test` case; 201 tests pass (`convex/proof.ts`, `src/routes/Proof.tsx`,
+a new `convex-test` case (`convex/proof.ts`, `src/routes/Proof.tsx`,
 `tests/proof.test.ts`). Recorded a 74-second demo video of the live site with voice-over
 (https://youtu.be/FV4O32NXII0), linked from the README.
+Moved the Photon webhook to the production deployment and checked it end to end: a shelter link sent
+in an iMessage group came back as the dog's card and a ❤️ reply counted on it. That test showed
+that pasting one of our own card links (`/d/<slug>`) started a scrape of our own site and failed;
+those links now go straight to the existing dog, on the web form and in iMessage. 204 tests pass
+(`convex/lib/normalize.ts`, `convex/dogs.ts`, `tests/normalize.test.ts`, `tests/pipeline.test.ts`).

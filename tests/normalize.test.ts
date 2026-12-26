@@ -4,6 +4,7 @@ import {
   normalizeForMatch,
   normalizeText,
   normalizeUrl,
+  ownCardSlug,
 } from "../convex/lib/normalize";
 import { fixture } from "./fixtures";
 
@@ -59,5 +60,20 @@ describe("normalizeUrl", () => {
     expect(normalizeUrl("http://127.0.0.1/dog")).toBeNull();
     expect(normalizeUrl("http://[::1]/dog")).toBeNull();
     expect(normalizeUrl("not a url")).toBeNull();
+  });
+});
+
+describe("ownCardSlug", () => {
+  const app = "https://nhutnt05-still-waiting.vercel.app";
+  test("reads the slug from our own card link", () => {
+    expect(ownCardSlug(`${app}/d/scented-candle-274d-saau`, app)).toBe("scented-candle-274d-saau");
+    expect(ownCardSlug(`${app}/d/bobo-211d-yegb/?ref=chat`, app)).toBe("bobo-211d-yegb");
+  });
+  test("ignores other hosts, other paths and a missing app URL", () => {
+    expect(ownCardSlug("https://new.shelterluv.com/d/scented-candle-274d-saau", app)).toBeNull();
+    expect(ownCardSlug(`${app}/proof`, app)).toBeNull();
+    expect(ownCardSlug(`${app}/d/a/b`, app)).toBeNull();
+    expect(ownCardSlug(`${app}/d/x`, undefined)).toBeNull();
+    expect(ownCardSlug("not a url", app)).toBeNull();
   });
 });

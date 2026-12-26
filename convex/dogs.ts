@@ -6,7 +6,7 @@ import { env, internalMutation, internalQuery, mutation, query, type MutationCtx
 import type { Doc, Id } from "./_generated/dataModel";
 import { hashActor } from "./lib/actor";
 import { daysWaiting } from "./lib/days";
-import { normalizeUrl } from "./lib/normalize";
+import { normalizeUrl, ownCardSlug } from "./lib/normalize";
 import { rateLimiter } from "./lib/rateLimits";
 import { makeSlug } from "./lib/slug";
 import { factsForListing } from "./intros";
@@ -22,7 +22,20 @@ type Source = "web" | "imessage";
 export async function startSubmission(
   ctx: MutationCtx,
   input: { url: string; actorKey: string; source: Source; photonSpaceId?: string },
-): Promise<{ jobId: Id<"jobs">; slug: string | null; dogId: Id<"dogs"> | null }> {
+): Promise<{ jobId: Id<"jobs"> | null; slug: string | null; dogId: Id<"dogs"> | null }> {
+  // Our own card link (shared from the site into a chat or pasted back): the dog already exists.
+  const ownSlug = ownCardSlug(input.url, env.PUBLIC_APP_URL);
+  if (ownSlug) {
+    const dog = await ctx.db
+      .query("dogs")
+      .withIndex("by_slug", (q) => q.eq("slug", ownSlug))
+      .unique();
+    if (!dog) {
+      throw new ConvexError("That card isn't on Still Waiting. Paste the shelter's adoption page instead.");
+    }
+    return { jobId: null, slug: dog.slug, dogId: dog._id };
+  }
+
   const normalizedUrl = normalizeUrl(input.url);
   if (!normalizedUrl) {
     throw new ConvexError("Paste a public adoption page link that starts with http or https.");

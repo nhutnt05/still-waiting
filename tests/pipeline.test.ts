@@ -108,7 +108,8 @@ afterEach(() => {
 describe("submitUrl → ingest workflow", () => {
   test("a Shelterluv page becomes a verified dog card", async () => {
     const t = setup();
-    const { jobId, slug } = await t.mutation(api.dogs.submitUrl, { url: `${BRODY_URL}?utm=x` });
+    const { jobId: maybeJob, slug } = await t.mutation(api.dogs.submitUrl, { url: `${BRODY_URL}?utm=x` });
+    const jobId = maybeJob!;
     expect(slug).toBeNull();
     await drain(t);
 
@@ -142,6 +143,20 @@ describe("submitUrl → ingest workflow", () => {
     expect(mocks.scrape).toHaveBeenCalledTimes(1);
   });
 
+  test("our own card link points at the existing dog instead of scraping our site", async () => {
+    vi.stubEnv("PUBLIC_APP_URL", "https://still-waiting.example");
+    const t = setup();
+    await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    await drain(t);
+    const { slug } = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    const own = await t.mutation(api.dogs.submitUrl, { url: `https://www.still-waiting.example/d/${slug}/` });
+    expect(own).toEqual({ jobId: null, slug });
+    expect(mocks.scrape).toHaveBeenCalledTimes(1);
+    await expect(
+      t.mutation(api.dogs.submitUrl, { url: "https://still-waiting.example/d/nobody-1d-zzzz" }),
+    ).rejects.toThrow(/isn't on Still Waiting/);
+  });
+
   test("Firecrawl failure falls back to Anchor Browser + LLM extraction", async () => {
     mocks.scrape.mockRejectedValue(new Error("403 bot wall"));
     mocks.anchor.mockResolvedValue({
@@ -150,7 +165,7 @@ describe("submitUrl → ingest workflow", () => {
     });
     mocks.extract.mockResolvedValue({ name: "Brody", staffNotes: BRODY_NOTES, goodWithCats: "No" });
     const t = setup();
-    const { jobId } = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    const jobId = (await t.mutation(api.dogs.submitUrl, { url: BRODY_URL })).jobId!;
     await drain(t);
     const job = await t.query(api.jobs.get, { jobId });
     expect(job?.step).toBe("ready");
@@ -161,7 +176,7 @@ describe("submitUrl → ingest workflow", () => {
   test("an unparseable LLM reply publishes the facts-only intro", async () => {
     mocks.writeDraft.mockResolvedValue(null);
     const t = setup();
-    const { jobId } = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    const jobId = (await t.mutation(api.dogs.submitUrl, { url: BRODY_URL })).jobId!;
     await drain(t);
     const job = await t.query(api.jobs.get, { jobId });
     const card = await t.query(api.dogs.getBySlug, { slug: job!.slug! });
@@ -174,7 +189,7 @@ describe("submitUrl → ingest workflow", () => {
     mocks.scrape.mockRejectedValue(new Error("boom"));
     mocks.anchor.mockRejectedValue(new Error("boom"));
     const t = setup();
-    const { jobId } = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    const jobId = (await t.mutation(api.dogs.submitUrl, { url: BRODY_URL })).jobId!;
     await drain(t);
     const failed = await t.query(api.jobs.get, { jobId });
     expect(failed?.step).toBe("failed");

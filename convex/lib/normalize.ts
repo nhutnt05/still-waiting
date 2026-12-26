@@ -66,3 +66,23 @@ export function isPublicHost(host: string): boolean {
   if (host.includes(":") || host.startsWith("[")) return false; // IPv6 literal
   return host.includes(".");
 }
+
+/**
+ * A link to one of our own cards (`<app>/d/<slug>`) names a dog we already made: return its slug so
+ * the caller can look it up instead of scraping our own site. Any other link returns null.
+ */
+export function ownCardSlug(input: string, appUrl: string | undefined): string | null {
+  if (!appUrl) return null;
+  let url: URL;
+  let app: URL;
+  try {
+    url = new URL(input.trim());
+    app = new URL(appUrl);
+  } catch {
+    return null;
+  }
+  const host = (h: string) => h.toLowerCase().replace(/^www\./, "");
+  if (host(url.host) !== host(app.host)) return null;
+  const match = /^\/d\/([a-z0-9-]+)\/?$/.exec(url.pathname);
+  return match ? match[1] : null;
+}
