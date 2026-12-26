@@ -8,7 +8,7 @@ import { normalizeUrl } from "./lib/normalize";
 import { rateLimiter } from "./lib/rateLimits";
 import { SAMPLES, startFixtureJob, upsertFixtureListing } from "./fixtures";
 
-const sampleKey = v.union(v.literal("stella"), v.literal("maxx"), v.literal("duncan"));
+const sampleKey = v.union(v.literal("candle"), v.literal("comet"), v.literal("wallet"));
 
 /** Chip labels: name and shelter, straight from the snapshot. */
 export const list = query({

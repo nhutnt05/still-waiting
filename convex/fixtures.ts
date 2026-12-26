@@ -14,9 +14,9 @@ import jordan from "../tests/fixtures/listings/jordan-new-shelterluv-com.json";
 import marlene from "../tests/fixtures/listings/marlene-new-shelterluv-com.json";
 import kane from "../tests/fixtures/listings/kane-new-shelterluv-com.json";
 import wookie from "../tests/fixtures/listings/wookie-new-shelterluv-com.json";
-import stella from "../tests/fixtures/listings/stella-1-new-shelterluv-com.json";
-import maxx from "../tests/fixtures/listings/maxx-rebo-new-shelterluv-com.json";
-import duncan from "../tests/fixtures/listings/duncan-new-shelterluv-com.json";
+import candle from "../tests/fixtures/listings/scented-candle-new-shelterluv-com.json";
+import comet from "../tests/fixtures/listings/comet-new-shelterluv-com.json";
+import wallet from "../tests/fixtures/listings/wallet-new-shelterluv-com.json";
 
 export type Fixture = {
   url: string;
@@ -31,8 +31,10 @@ export type Fixture = {
 /** The seeded home wall. */
 export const FEATURED: Fixture[] = [brody, florence, jordan, marlene, kane, wookie];
 
-/** The three "or try one" chips on the home page. */
-export const SAMPLES = { stella, maxx, duncan } satisfies Record<string, Fixture>;
+/** The three "or try one" chips on the home page. Chosen from listings where the eval run
+ * (eval/results.json) struck a sentence against the shelter's record (cats, other dogs, a promise
+ * about the adopter), so a visitor is likely to watch the check remove something. */
+export const SAMPLES = { candle, comet, wallet } satisfies Record<string, Fixture>;
 export type SampleKey = keyof typeof SAMPLES;
 
 const RAW_FACT_KEYS = [

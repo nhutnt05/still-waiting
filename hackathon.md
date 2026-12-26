@@ -153,3 +153,8 @@ scrolled further up; digits now stay hidden until the count starts. On phones th
 wraps onto a line of its own, and the card's "What we removed" list now starts open so the
 struck-through sentences and their reasons show under the intro (`src/components/DayCounter.tsx`,
 `src/routes/Dog.tsx`, `src/components/RemovedList.tsx`).
+The home page's sample chips now replay Scented Candle, Comet and Wallet, listings where the eval
+struck a sentence against the shelter's record, so a visitor is likely to watch the check remove
+one. The pipeline view no longer shows "Photo unavailable" while the shelter's own image refuses to
+load; it retries with the stored copy. Added the README GIF, recorded from a real sample run on the
+dev deployment (`convex/fixtures.ts`, `convex/samples.ts`, `src/routes/NewJob.tsx`, `docs/demo.gif`).

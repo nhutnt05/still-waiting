@@ -38,11 +38,14 @@ export function DogPhoto({
   alt,
   className = "",
   eager = false,
+  brokenLabel = "Photo unavailable",
 }: {
   src: string | null;
   alt: string;
   className?: string;
   eager?: boolean;
+  /** Shown when the image fails to load. */
+  brokenLabel?: string;
 }) {
   const [broken, setBroken] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -62,7 +65,7 @@ export function DogPhoto({
           className={`h-full w-full object-cover ${eager ? "" : `transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}`}
         />
       ) : (
-        <div className="flex h-full items-center justify-center text-xs text-ink-soft">{broken ? "Photo unavailable" : "No photo yet"}</div>
+        <div className="flex h-full items-center justify-center text-xs text-ink-soft">{broken ? brokenLabel : "No photo yet"}</div>
       )}
     </div>
   );

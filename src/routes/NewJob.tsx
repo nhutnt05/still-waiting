@@ -177,6 +177,10 @@ export function NewJob() {
               style={{ opacity: job?.photoUrl ? 1 : 0.5 }}
             >
               <DogPhoto
+                // The shelter's own image URL can refuse to load in the browser; the copy in Convex
+                // storage arrives at the last step, and a new key gives it a fresh try.
+                key={job?.photoUrl ?? "none"}
+                brokenLabel={job?.step === "ready" ? "Photo unavailable" : "Photo on its way"}
                 src={job?.photoUrl ?? null}
                 alt={
                   name
