@@ -54,3 +54,8 @@ export const MIN_DATA_COLLECTION = {
   queues: false,
   stackFrameVariables: false,
 };
+
+/** Sentry DSN shape: https://<public key>@<host>/<project id>. Auth tokens and handoff codes fail. */
+export function looksLikeDsn(value: string): boolean {
+  return /^https:\/\/[0-9a-f]+@[\w.-]+\/\d+$/i.test(value.trim());
+}

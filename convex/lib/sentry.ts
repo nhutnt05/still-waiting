@@ -5,7 +5,7 @@
 //   "flush(timeout?): Promise<boolean>" — Convex actions end when the handler returns, so we flush
 //   before rethrowing.
 // Tags are only `step` and `fetchedVia`; no notes, ids, phone numbers or space ids (rule 7).
-import { MIN_DATA_COLLECTION, scrubEvent } from "./scrub";
+import { MIN_DATA_COLLECTION, looksLikeDsn, scrubEvent } from "./scrub";
 
 type SentryNode = typeof import("@sentry/node");
 let sdk: Promise<SentryNode | null> | null = null;
@@ -26,10 +26,7 @@ export function sentryReady(): Promise<SentryNode | null> {
   }));
 }
 
-/** Sentry DSN shape: https://<public key>@<host>/<project id>. */
-export function looksLikeDsn(value: string): boolean {
-  return /^https:\/\/[0-9a-f]+@[\w.-]+\/\d+$/i.test(value.trim());
-}
+export { looksLikeDsn };
 
 function initSentry(Sentry: SentryNode, dsn: string) {
   Sentry.init({

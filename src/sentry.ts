@@ -6,7 +6,8 @@
 // beforeSend drops user/request/breadcrumbs and masks phone- or email-shaped text.
 import { MIN_DATA_COLLECTION, scrubEvent } from "../convex/lib/scrub";
 
-const dsn = import.meta.env.VITE_SENTRY_DSN as string | undefined;
+// vite.config.ts lets only a real DSN through; anything else arrives as "".
+const dsn = (import.meta.env.VITE_SENTRY_DSN as string | undefined) || undefined;
 
 export const sentryOn = Boolean(dsn);
 

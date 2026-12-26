@@ -3,17 +3,17 @@
 - **Project:** Still Waiting
 - **Event:** Build Break
 - **What it does:** Long-stay shelter dogs introduce themselves in first person from the shelter's own notes, with every sentence checked against those notes and a live days-waiting counter.
-- **Live app:** not deployed
-- **Repo:** none
-- **Frontend:** not deployed
-- **Convex deployment:** https://third-koala-339.convex.cloud (dev)
+- **Live app:** https://nhutnt05-still-waiting.vercel.app
+- **Repo:** https://github.com/nhutnt05/still-waiting
+- **Frontend:** Vercel, https://nhutnt05-still-waiting.vercel.app
+- **Convex deployment:** https://marvelous-mink-544.convex.cloud (prod)
 - **Components:** @convex-dev/workflow, @convex-dev/action-cache, @convex-dev/rate-limiter, @photon-ai/convex
 - **Partner stack:** convex, firecrawl, anchorbrowser, photon, sentry
 - **Convex features:** schema, indexes, queries, mutations, actions, Node actions, durable workflows, action cache, rate limits, file storage, typed env, realtime queries, optimistic updates, HTTP actions, crons, convex-helpers sessions, convex-test
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-25T16:55:00Z
+- **Last updated:** 2026-12-26T10:30:00Z
 
 ## Partner evidence
 
@@ -126,3 +126,15 @@ straighten on keyboard focus as well as hover, the featured dog no longer appear
 low-contrast text colors were darkened. Local Lighthouse mobile went from Performance 76 / 64
 (home / card) to about 88 / 86, with Accessibility 100 and Best Practices 100 on both
 (`convex/photos.ts`, `convex/http.ts`, `index.html`, `src/styles/fonts.css`, `src/sentry.ts`).
+
+Deployed: Convex production (`marvelous-mink-544`) and the frontend on Vercel, built with
+`npx convex deploy --cmd 'npm run build'` per Convex's Vercel hosting docs (`vercel.json`). Seeded six
+real long-stay dogs on prod; all six intros verified with 0 unsupported sentences. Smoke test on the
+live site: three new real shelter links pasted in the browser each reached a verified card in
+27–42 s, a heart tapped in one browser appeared in a second browser and cleared on undo, `/proof`
+shows the eval and live counts, and a test error from a prod Convex action reached Sentry. The build
+now drops any `VITE_SENTRY_DSN` that is not DSN-shaped so a pasted token never ships in the public
+bundle (`vite.config.ts`, `convex/lib/scrub.ts`). Lighthouse mobile on the live site: Accessibility
+100, Best Practices 96 (the one console error was the malformed browser DSN); Performance on this
+machine swings 55–82 because headless Chrome rasterizes on the CPU here, while a local build against
+the prod backend scores 86–92 with 70 ms blocking time.
