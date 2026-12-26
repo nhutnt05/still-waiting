@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** claude-opus-5-5
 - **Started:** 2026-12-25T08:02:40Z
-- **Last updated:** 2026-12-26T10:30:00Z
+- **Last updated:** 2026-12-26T03:20:00Z
 
 ## Partner evidence
 
@@ -134,7 +134,8 @@ live site: three new real shelter links pasted in the browser each reached a ver
 27–42 s, a heart tapped in one browser appeared in a second browser and cleared on undo, `/proof`
 shows the eval and live counts, and a test error from a prod Convex action reached Sentry. The build
 now drops any `VITE_SENTRY_DSN` that is not DSN-shaped so a pasted token never ships in the public
-bundle (`vite.config.ts`, `convex/lib/scrub.ts`). Lighthouse mobile on the live site: Accessibility
-100, Best Practices 96 (the one console error was the malformed browser DSN); Performance on this
-machine swings 55–82 because headless Chrome rasterizes on the CPU here, while a local build against
-the prod backend scores 86–92 with 70 ms blocking time.
+bundle (`vite.config.ts`, `convex/lib/scrub.ts`). After the browser DSN was replaced with the real
+one (stored as a Config variable on Vercel, since a DSN is meant to be public), a test error from the
+live site arrived in Sentry and the console is clean. Lighthouse mobile on the live site: home
+Performance 86–89, card 82–86, Accessibility 100 and Best Practices 100 on both; Performance on this
+machine swings because headless Chrome rasterizes on the CPU here.
