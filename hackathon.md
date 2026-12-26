@@ -150,4 +150,6 @@ workflow that runs the typecheck and the 200 tests on every push (`README.md`,
 `.github/workflows/ci.yml`).
 A design pass on the live site fixed a wall counter that showed "0 days waiting" until the card
 scrolled further up; digits now stay hidden until the count starts. On phones the paw mark no longer
-wraps onto a line of its own (`src/components/DayCounter.tsx`, `src/routes/Dog.tsx`).
+wraps onto a line of its own, and the card's "What we removed" list now starts open so the
+struck-through sentences and their reasons show under the intro (`src/components/DayCounter.tsx`,
+`src/routes/Dog.tsx`, `src/components/RemovedList.tsx`).

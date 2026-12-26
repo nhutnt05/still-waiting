@@ -1,5 +1,6 @@
 // "What we removed (n)": the trust feature (docs/04 §2.3.4). Visible but quiet: a native
-// <details> so it works with keyboard and screen readers for free.
+// <details> so it works with keyboard and screen readers for free. Open by default so the check
+// is the first thing a visitor sees under the intro; it can still be collapsed.
 import { ChevronDown } from "lucide-react";
 
 type Removed = { text: string; reason?: string };
@@ -13,7 +14,7 @@ export function RemovedList({ items }: { items: Removed[] }) {
     );
   }
   return (
-    <details className="group mt-6 rounded-[10px] border border-edge bg-paper/60 px-4 py-3">
+    <details open className="group mt-6 rounded-[10px] border border-edge bg-paper/60 px-4 py-3">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-ink-soft [&::-webkit-details-marker]:hidden">
         What we removed ({items.length})
         <ChevronDown size={16} strokeWidth={1.75} aria-hidden className="transition-transform group-open:rotate-180" />
