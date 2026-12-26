@@ -127,7 +127,7 @@ The writer calls Claude (`claude-opus-5-5`) through the Anthropic SDK ([`convex/
 | File storage for dog photos | [`convex/media.ts`](convex/media.ts) |
 | Typed environment variables (`defineApp({ env })`) | [`convex/convex.config.ts`](convex/convex.config.ts) |
 | Anonymous sessions (`convex-helpers`), with actor ids hashed by a server secret | [`src/main.tsx`](src/main.tsx), [`convex/lib/actor.ts`](convex/lib/actor.ts) |
-| Tests with `convex-test`: 204 tests in 15 files | [`tests/`](tests/) |
+| Tests with `convex-test`: 205 tests in 15 files | [`tests/`](tests/) |
 
 ## Run it locally
 
@@ -158,7 +158,7 @@ Then load six real long-stay dogs and run the checks:
 ```bash
 npx convex run seed:run   # runs six real listings through the full pipeline
 npm run typecheck
-npm test                  # 204 tests, no network
+npm test                  # 205 tests, no network
 npx tsx scripts/eval.ts   # optional: the 30-listing eval (calls the LLM)
 ```
 

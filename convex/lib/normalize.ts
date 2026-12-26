@@ -68,21 +68,28 @@ export function isPublicHost(host: string): boolean {
 }
 
 /**
- * A link to one of our own cards (`<app>/d/<slug>`) names a dog we already made: return its slug so
- * the caller can look it up instead of scraping our own site. Any other link returns null.
+ * A link to one of our own cards names a dog we already made: the site's `<app>/d/<slug>` or the
+ * unfurl page the bot sends, `<convex site>/og/<slug>`. Return its slug so the caller can look it
+ * up instead of scraping our own pages. Any other link returns null.
  */
-export function ownCardSlug(input: string, appUrl: string | undefined): string | null {
-  if (!appUrl) return null;
+export function ownCardSlug(input: string, appUrl: string | undefined, siteUrl?: string): string | null {
   let url: URL;
-  let app: URL;
   try {
     url = new URL(input.trim());
-    app = new URL(appUrl);
   } catch {
     return null;
   }
   const host = (h: string) => h.toLowerCase().replace(/^www\./, "");
-  if (host(url.host) !== host(app.host)) return null;
-  const match = /^\/d\/([a-z0-9-]+)\/?$/.exec(url.pathname);
+  const sameHost = (base: string | undefined) => {
+    if (!base) return false;
+    try {
+      return host(new URL(base).host) === host(url.host);
+    } catch {
+      return false;
+    }
+  };
+  const prefix = sameHost(appUrl) ? "d" : sameHost(siteUrl) ? "og" : null;
+  if (!prefix) return null;
+  const match = new RegExp(`^/${prefix}/([a-z0-9-]+)/?$`).exec(url.pathname);
   return match ? match[1] : null;
 }

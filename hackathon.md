@@ -176,3 +176,6 @@ in an iMessage group came back as the dog's card and a ❤️ reply counted on i
 that pasting one of our own card links (`/d/<slug>`) started a scrape of our own site and failed;
 those links now go straight to the existing dog, on the web form and in iMessage. 204 tests pass
 (`convex/lib/normalize.ts`, `convex/dogs.ts`, `tests/normalize.test.ts`, `tests/pipeline.test.ts`).
+A second live test found the same gap in the link the bot itself sends: the `/og/<slug>` unfurl
+page on the Convex site, which people forward. It now resolves to the dog too, so a forwarded card
+counts its hearts on the right dog. 205 tests pass (`convex/lib/normalize.ts`, `convex/dogs.ts`).

@@ -23,8 +23,9 @@ export async function startSubmission(
   ctx: MutationCtx,
   input: { url: string; actorKey: string; source: Source; photonSpaceId?: string },
 ): Promise<{ jobId: Id<"jobs"> | null; slug: string | null; dogId: Id<"dogs"> | null }> {
-  // Our own card link (shared from the site into a chat or pasted back): the dog already exists.
-  const ownSlug = ownCardSlug(input.url, env.PUBLIC_APP_URL);
+  // Our own card link (the site's /d/ page or the bot's /og/ link, forwarded or pasted back):
+  // the dog already exists, so answer with it instead of scraping our own pages.
+  const ownSlug = ownCardSlug(input.url, env.PUBLIC_APP_URL, env.CONVEX_SITE_URL);
   if (ownSlug) {
     const dog = await ctx.db
       .query("dogs")

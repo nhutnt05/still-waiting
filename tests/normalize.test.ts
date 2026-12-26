@@ -69,6 +69,12 @@ describe("ownCardSlug", () => {
     expect(ownCardSlug(`${app}/d/scented-candle-274d-saau`, app)).toBe("scented-candle-274d-saau");
     expect(ownCardSlug(`${app}/d/bobo-211d-yegb/?ref=chat`, app)).toBe("bobo-211d-yegb");
   });
+  test("reads the slug from the bot's unfurl link on the Convex site", () => {
+    const site = "https://marvelous-mink-544.convex.site";
+    expect(ownCardSlug(`${site}/og/scented-candle-274d-saau`, app, site)).toBe("scented-candle-274d-saau");
+    expect(ownCardSlug(`${site}/d/scented-candle-274d-saau`, app, site)).toBeNull();
+    expect(ownCardSlug(`${app}/og/scented-candle-274d-saau`, app, site)).toBeNull();
+  });
   test("ignores other hosts, other paths and a missing app URL", () => {
     expect(ownCardSlug("https://new.shelterluv.com/d/scented-candle-274d-saau", app)).toBeNull();
     expect(ownCardSlug(`${app}/proof`, app)).toBeNull();

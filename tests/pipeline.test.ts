@@ -151,6 +151,9 @@ describe("submitUrl → ingest workflow", () => {
     const { slug } = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
     const own = await t.mutation(api.dogs.submitUrl, { url: `https://www.still-waiting.example/d/${slug}/` });
     expect(own).toEqual({ jobId: null, slug });
+    vi.stubEnv("CONVEX_SITE_URL", "https://test-site.convex.site");
+    const unfurl = await t.mutation(api.dogs.submitUrl, { url: `https://test-site.convex.site/og/${slug}` });
+    expect(unfurl).toEqual({ jobId: null, slug });
     expect(mocks.scrape).toHaveBeenCalledTimes(1);
     await expect(
       t.mutation(api.dogs.submitUrl, { url: "https://still-waiting.example/d/nobody-1d-zzzz" }),
