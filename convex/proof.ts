@@ -6,6 +6,7 @@ import { query } from "./_generated/server";
 
 const MAX_INTROS = 1000;
 const MAX_DOGS = 1000;
+const MAX_SHARES = 5000;
 
 export const summary = query({
   args: {},
@@ -18,6 +19,15 @@ export const summary = query({
     unsupportedShipped: v.number(),
     byRule: v.array(v.object({ rule: v.string(), count: v.number(), example: v.object({ name: v.string(), text: v.string() }) })),
     dogs: v.object({ waiting: v.number(), adopted: v.number(), gone: v.number() }),
+    // What the cards have done so far. Day counts are added up in the browser from these dates
+    // (queries never call Date.now()), with the same math as each card.
+    impact: v.object({
+      hearts: v.number(),
+      fosters: v.number(),
+      shelters: v.number(),
+      chatShares: v.number(),
+      waitingSince: v.array(v.object({ availableSince: v.string(), timezone: v.union(v.string(), v.null()) })),
+    }),
   }),
   handler: async (ctx) => {
     const intros = (await ctx.db.query("intros").order("desc").take(MAX_INTROS)).filter(
@@ -47,6 +57,19 @@ export const summary = query({
       }
     }
     const count = (status: "waiting" | "adopted" | "gone") => dogs.filter((d) => d.status === status).length;
+    const shelterIds = [...new Set(dogs.map((d) => d.shelterId))];
+    const shelters = await Promise.all(shelterIds.map((id) => ctx.db.get("shelters", id)));
+    const timezoneOf = new Map(shelterIds.map((id, i) => [id, shelters[i]?.timezone ?? null]));
+    const chatShares = (await ctx.db.query("shares").take(MAX_SHARES)).length;
+    const impact = {
+      hearts: dogs.reduce((a, d) => a + d.hearts, 0),
+      fosters: dogs.reduce((a, d) => a + d.fosters, 0),
+      shelters: shelterIds.length,
+      chatShares,
+      waitingSince: dogs
+        .filter((d) => d.status === "waiting" && d.availableSince)
+        .map((d) => ({ availableSince: d.availableSince!, timezone: timezoneOf.get(d.shelterId) ?? null })),
+    };
     return {
       intros: intros.length,
       sentences,
@@ -56,6 +79,7 @@ export const summary = query({
       unsupportedShipped,
       byRule: [...rules.entries()].map(([rule, x]) => ({ rule, ...x })).sort((a, b) => b.count - a.count),
       dogs: { waiting: count("waiting"), adopted: count("adopted"), gone: count("gone") },
+      impact,
     };
   },
 });

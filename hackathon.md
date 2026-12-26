@@ -162,3 +162,11 @@ The wall's heading is now its one big number: every featured dog's wait added up
 math as the cards ("Together, these 6 dogs have waited 5,423 days, almost 15 years."). The wall's
 open grid slot holds a dashed "Know a dog who's still waiting?" card that jumps to the paste box, and
 the footer names all five partners (`src/routes/Home.tsx`, `src/components/Footer.tsx`).
+
+### 2026-12-26 - working tree (proof impact)
+`/proof` now shows what the cards have done, read straight from the database: the days the dogs
+still listed have waited between them (computed in the browser with the same day math as the
+cards), hearts from visitors and iMessage groups, "I could foster" offers, shelters represented and
+cards sent into group chats. It claims no adoptions, since those happen with the shelter. Covered by
+a new `convex-test` case; 201 tests pass (`convex/proof.ts`, `src/routes/Proof.tsx`,
+`tests/proof.test.ts`). Recorded a 74-second demo video of the live site with voice-over.

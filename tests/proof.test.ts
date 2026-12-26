@@ -68,6 +68,30 @@ test("proof.summary counts verified intros, removals and adopted dogs", async ()
   expect(s.byRule).toEqual([{ rule: "overclaim", count: 1, example: { name: "Biscuit", text: "I love everyone." } }]);
 });
 
+test("proof.summary impact adds up reactions, shelters, chat shares and waiting dates", async () => {
+  const t = convexTest(schema, modules);
+  await t.run(async (ctx) => {
+    const a = await ctx.db.insert("shelters", { name: "A", domain: "a.example", timezone: "America/New_York" });
+    const b = await ctx.db.insert("shelters", { name: "B", domain: "b.example" });
+    const facts = { goodWithKids: "unknown", goodWithCats: "unknown", goodWithDogs: "unknown", houseTrained: "unknown", energy: "unknown" } as const;
+    const listing = (shelterId: typeof a, url: string) =>
+      ctx.db.insert("listings", { url, normalizedUrl: url, shelterId, fetchedAt: 0, fetchedVia: "fixture", notesText: "n", rawFacts: {}, attributes: [] });
+    const waitingDog = await ctx.db.insert("dogs", { slug: "w", listingId: await listing(a, "u1"), shelterId: a, name: "W", facts, availableSince: "2024-01-02", status: "waiting", hearts: 3, fosters: 1, featured: true, createdAt: 0 });
+    await ctx.db.insert("dogs", { slug: "n", listingId: await listing(b, "u2"), shelterId: b, name: "N", facts, status: "waiting", hearts: 2, fosters: 0, featured: false, createdAt: 0 });
+    await ctx.db.insert("dogs", { slug: "g", listingId: await listing(b, "u3"), shelterId: b, name: "G", facts, availableSince: "2023-05-01", status: "adopted", hearts: 1, fosters: 1, featured: false, createdAt: 0 });
+    await ctx.db.insert("shares", { dogId: waitingDog, spaceHash: "h", sentAt: 0 });
+  });
+  const s = await t.query(api.proof.summary, {});
+  expect(s.impact).toEqual({
+    hearts: 6,
+    fosters: 2,
+    shelters: 2,
+    chatShares: 1,
+    // Only waiting dogs with a known date: no date is never guessed, and adopted dogs stop counting.
+    waitingSince: [{ availableSince: "2024-01-02", timezone: "America/New_York" }],
+  });
+});
+
 describe("SENTRY_DSN check", async () => {
   const { looksLikeDsn } = await import("../convex/lib/sentry");
   test("accepts a DSN, refuses tokens and junk", () => {

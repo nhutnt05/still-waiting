@@ -6,6 +6,8 @@ import { api } from "../../convex/_generated/api";
 import { ruleLabel, type EvalSummary } from "../../convex/lib/evalSummary";
 import results from "../../eval/results.json";
 import { sentryOn } from "@/sentry";
+import { daysWaiting } from "../../convex/lib/days";
+import { useNow } from "@/lib/useNow";
 
 const evalRun = results as unknown as { ranAt: string; model: string; summary: EvalSummary };
 const REPO = (import.meta.env.VITE_REPO_URL as string | undefined)?.replace(/\/$/, "");
@@ -33,6 +35,55 @@ function Stat({ value, label, zero }: { value: string; label: string; zero?: boo
       </div>
       <div className={`mt-2 text-sm ${zero ? "font-bold" : "text-ink-soft"}`}>{label}</div>
     </div>
+  );
+}
+
+type ImpactData = {
+  hearts: number;
+  fosters: number;
+  shelters: number;
+  chatShares: number;
+  waitingSince: Array<{ availableSince: string; timezone: string | null }>;
+};
+
+/** What the cards have done so far: real counts, and the days added up with the cards' own math. */
+function Impact({ impact }: { impact: ImpactData }) {
+  const now = useNow();
+  const days = impact.waitingSince
+    .map((d) => daysWaiting(d.availableSince, now, d.timezone ?? undefined))
+    .filter((x): x is number => x !== null);
+  const total = days.reduce((a, b) => a + b, 0);
+  return (
+    <section aria-labelledby="impact-title" className="mt-12">
+      <h2 id="impact-title" className="max-w-[40ch] font-display text-[26px] leading-[1.2] md:text-[34px]">
+        {days.length > 0 ? (
+          <>
+            The {days.length} dogs still waiting on this site have spent{" "}
+            <span className="whitespace-nowrap tabular-nums">{total.toLocaleString("en-US")} days</span> between
+            them waiting for a home.
+          </>
+        ) : (
+          "What the cards have done so far"
+        )}
+      </h2>
+      <dl className="mt-6 grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+        {[
+          ["hearts from visitors and group chats", impact.hearts],
+          ["people who said \u201cI could foster\u201d", impact.fosters],
+          ["shelters whose dogs are here", impact.shelters],
+          ["cards sent into iMessage groups", impact.chatShares],
+        ].map(([label, value]) => (
+          <div key={label as string} className="border-t-2 border-ink pt-2">
+            <dd className="font-display text-3xl tabular-nums">{n(value as number)}</dd>
+            <dt className="text-ink-soft">{label as string}</dt>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 max-w-[60ch] text-xs text-ink-soft">
+        Counts come straight from the database. Each person counts once per dog; adoption itself happens with
+        the shelter, so we don't claim any.
+      </p>
+    </section>
   );
 }
 
@@ -99,6 +150,8 @@ export function Proof() {
           ))}
         </dl>
       </section>
+
+      {live && <Impact impact={live.impact} />}
 
       <section aria-labelledby="rules-title" className="mt-12">
         <h2 id="rules-title" className="font-display text-xl md:text-2xl">
