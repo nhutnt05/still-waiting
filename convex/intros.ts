@@ -95,3 +95,42 @@ export const applyVerification = internalMutation({
     });
   },
 });
+
+/**
+ * Re-run the current verifier on a dog's stored draft, after a fix to convex/lib/verify.ts. Same
+ * pure check as applyVerification on the same sentences and evidence; no LLM call, nothing new is
+ * written by the model. Internal only: `npx convex run intros:reverify '{"slug":"..."}'`.
+ */
+export const reverify = internalMutation({
+  args: { slug: v.string() },
+  returns: v.object({ before: v.number(), after: v.number() }),
+  handler: async (ctx, { slug }) => {
+    const dog = await ctx.db
+      .query("dogs")
+      .withIndex("by_slug", (q) => q.eq("slug", slug))
+      .unique();
+    if (!dog) throw new Error("no dog with that slug");
+    const intro = await ctx.db
+      .query("intros")
+      .withIndex("by_dogId", (q) => q.eq("dogId", dog._id))
+      .first();
+    const listing = await ctx.db.get("listings", dog.listingId);
+    if (!intro || !listing) throw new Error("dog has no intro or listing");
+    const shelter = await ctx.db.get("shelters", listing.shelterId);
+    const { facts, availableSince } = factsForListing(listing);
+    const result = verifyIntro({
+      sentences: intro.sentences.map(({ text, evidence }) => ({ text, evidence })),
+      notesText: listing.notesText,
+      facts,
+      name: listing.rawFacts.name ?? "this dog",
+      days: daysWaiting(availableSince, Date.now(), shelter?.timezone),
+    });
+    await ctx.db.patch("intros", intro._id, {
+      sentences: result.sentences,
+      stats: result.stats,
+      fallback: result.fallback,
+      published: result.published,
+    });
+    return { before: intro.stats.removed, after: result.stats.removed };
+  },
+});

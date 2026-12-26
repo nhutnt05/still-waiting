@@ -133,6 +133,18 @@ describe("submitUrl → ingest workflow", () => {
     expect(mocks.anchor).not.toHaveBeenCalled();
   });
 
+  test("reverify re-runs the current check on the stored draft and changes nothing when it agrees", async () => {
+    const t = setup();
+    await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    await drain(t);
+    const { slug } = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });
+    const before = await t.query(api.dogs.getBySlug, { slug: slug! });
+    expect(await t.mutation(internal.intros.reverify, { slug: slug! })).toEqual({ before: 1, after: 1 });
+    const after = await t.query(api.dogs.getBySlug, { slug: slug! });
+    expect(after?.intro).toEqual(before?.intro);
+    expect(mocks.scrape).toHaveBeenCalledTimes(1);
+  });
+
   test("the same URL is deduped to the same job and slug", async () => {
     const t = setup();
     const first = await t.mutation(api.dogs.submitUrl, { url: BRODY_URL });

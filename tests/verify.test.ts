@@ -96,6 +96,17 @@ describe("rule 3: contradicts_<fact>", () => {
     expect(check("I'm 6 years old.", "Max is a 6 year old").kept).toBe(true);
     expect(check("I'm a 55 pound hound.", "55 pound hound").kept).toBe(true);
   });
+  test("a decimal weight is read whole, not as its last digit", () => {
+    const small = {
+      notesText: "Maxx is a 9.5 pound guy full of personality and curiosity.",
+      facts: { ...UNKNOWN, weightLbs: 9.5 },
+    };
+    const sentence = { text: "I'm a 9.5-pound guy full of personality.", evidence: "Maxx is a 9.5 pound guy full of personality" };
+    expect(verifySentence(sentence, small).kept).toBe(true);
+    expect(verifySentence({ ...sentence, text: "I'm a 19.5-pound guy full of personality." }, small).rule).toBe(
+      "contradicts_weight",
+    );
+  });
   test("a number with no record to check is removed", () => {
     const c = { notesText: "Coco is a 2 year old terrier who loves fetch.", facts: UNKNOWN };
     expect(verifySentence({ text: "I'm two years old.", evidence: "Coco is a 2 year old terrier" }, c).rule).toBe("contradicts_age");

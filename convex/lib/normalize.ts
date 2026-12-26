@@ -25,11 +25,13 @@ export function normalizeText(input: string): string {
 
 /**
  * Looser form for evidence matching: normalizeText, then drop punctuation so
- * "housebroken, and crate-trained" matches "housebroken and crate trained".
+ * "housebroken, and crate-trained" matches "housebroken and crate trained". A decimal point
+ * between digits stays, so "9.5-pound" reads as 9.5 and not as a separate 5.
  */
 export function normalizeForMatch(input: string): string {
   return normalizeText(input)
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/[^\p{L}\p{N}\s.]/gu, " ")
+    .replace(/(?<!\d)\.|\.(?!\d)/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

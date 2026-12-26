@@ -182,3 +182,10 @@ counts its hearts on the right dog. 205 tests pass (`convex/lib/normalize.ts`, `
 The footer is now two columns: the honesty note under the wordmark, and the five partners each with
 the job it does in this app (Firecrawl reads the shelter page, Photon runs the iMessage bot, and so
 on), plus links to How it works, Proof and the source on GitHub (`src/components/Footer.tsx`).
+A full check of the live site before submitting found one false removal: "I'm a 9.5-pound guy" was
+struck as "says 9.5 lbs, not 5", because text normalisation split the decimal and the weight rule
+read the 5. Decimal points between digits now survive normalisation, with tests for the case. An
+internal `intros:reverify` re-runs the fixed check on a dog's stored draft, without calling the
+model, so the card can be corrected. Comet, Bella and Maxx Rebo joined the home wall so visitors
+can open cards where the check removed a sentence. 208 tests pass (`convex/lib/normalize.ts`,
+`convex/intros.ts`, `tests/verify.test.ts`, `tests/normalize.test.ts`, `tests/pipeline.test.ts`).

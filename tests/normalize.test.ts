@@ -38,6 +38,10 @@ describe("containsNormalized", () => {
   test("empty evidence never matches", () => {
     expect(containsNormalized(notes, "  ...  ")).toBe(false);
   });
+  test("normalizeForMatch keeps a decimal point between digits", () => {
+    expect(normalizeForMatch("I'm a 9.5-pound guy.")).toBe("i m a 9.5 pound guy");
+    expect(normalizeForMatch("Weighs 3.5 lbs. Loves naps...")).toBe("weighs 3.5 lbs loves naps");
+  });
   test("normalizeForMatch removes punctuation", () => {
     expect(normalizeForMatch("crate-trained, (8–10+)")).toBe("crate trained 8 10");
   });
