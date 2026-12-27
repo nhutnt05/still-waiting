@@ -189,3 +189,14 @@ internal `intros:reverify` re-runs the fixed check on a dog's stored draft, with
 model, so the card can be corrected. Comet, Bella and Maxx Rebo joined the home wall so visitors
 can open cards where the check removed a sentence. 208 tests pass (`convex/lib/normalize.ts`,
 `convex/intros.ts`, `tests/verify.test.ts`, `tests/normalize.test.ts`, `tests/pipeline.test.ts`).
+
+### 2026-12-27 - working tree (shelter scan)
+New: "Who has waited longest at your shelter?" Paste a whole shelter's adoptable-dogs page and the
+app finds its Shelterluv list (from the URL, the standard embed snippet in the page, or Firecrawl's
+rendered HTML for JavaScript embeds), ranks every dog by intake date in plain code, and starts
+checked intros for the three longest waits through the existing workflow; the rest get an
+Introduce button. Tried on Asheville Humane Society's own site: 48 dogs ranked, three cards ready in
+about a minute. New `shelterScans` table, scan rate limits, `/shelter/:scanId` page and a home
+section; 214 tests pass (`convex/lib/shelterScan.ts`, `convex/ingest/shelterScan.ts`,
+`convex/scans.ts`, `src/routes/Shelter.tsx`, `src/components/ShelterScanBox.tsx`,
+`tests/shelterScan.test.ts`).

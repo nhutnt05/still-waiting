@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 import { PasteBox } from "@/components/PasteBox";
 import { SampleChips } from "@/components/SampleChips";
 import { PawMark } from "@/components/PawMark";
+import { ShelterScanBox } from "@/components/ShelterScanBox";
 
 export function Home() {
   const wall = useQuery(api.dogs.listFeatured);
@@ -38,6 +39,21 @@ export function Home() {
               <div className="h-24 animate-pulse" />
             </div>
           )}
+        </div>
+      </section>
+
+      <section id="shelter" className="border-y border-edge bg-card/60 py-12 md:py-16" aria-labelledby="shelter-title">
+        <div className="wrap grid gap-8 md:grid-cols-[1fr_1.15fr] md:items-start md:gap-16">
+          <div>
+            <h2 id="shelter-title" className="font-display text-[28px] leading-[1.15] md:text-[36px]">
+              Who has waited longest at your shelter?
+            </h2>
+            <p className="mt-3 max-w-[46ch] text-sm text-ink-soft md:text-base">
+              Paste a shelter's adoptable-dogs page. We rank every dog by days waiting, and the three who've waited
+              longest introduce themselves, every sentence checked.
+            </p>
+          </div>
+          <ShelterScanBox />
         </div>
       </section>
 

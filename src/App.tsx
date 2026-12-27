@@ -11,6 +11,7 @@ import { Home } from "@/routes/Home";
 const NewJob = lazy(() => import("@/routes/NewJob").then((m) => ({ default: m.NewJob })));
 const NotFound = lazy(() => import("@/routes/NotFound").then((m) => ({ default: m.NotFound })));
 const Proof = lazy(() => import("@/routes/Proof").then((m) => ({ default: m.Proof })));
+const Shelter = lazy(() => import("@/routes/Shelter").then((m) => ({ default: m.Shelter })));
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/new/:jobId" element={<NewJob />} />
             <Route path="/d/:slug" element={<Dog />} />
             <Route path="/proof" element={<Proof />} />
+            <Route path="/shelter/:scanId" element={<Shelter />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -193,4 +193,31 @@ export default defineSchema({
     .index("by_dog", ["dogId"])
     .index("by_spaceHash_and_dog", ["spaceHash", "dogId"])
     .index("by_spaceHash_and_sentAt", ["spaceHash", "sentAt"]),
+
+  // "Who has waited longest here?": one scan of a whole shelter's Shelterluv list. Only the top
+  // dogs are kept; the top three get intros through the normal pipeline (jobId links them).
+  shelterScans: defineTable({
+    url: v.string(),
+    normalizedUrl: v.string(),
+    status: v.union(v.literal("scanning"), v.literal("ready"), v.literal("failed")),
+    error: v.optional(v.string()), // user-safe text only
+    via: v.optional(v.union(v.literal("url"), v.literal("page"), v.literal("firecrawl"))),
+    shelterluvId: v.optional(v.number()),
+    shelterName: v.optional(v.string()),
+    totalDogs: v.optional(v.number()),
+    dogs: v.array(
+      v.object({
+        uniqueId: v.string(),
+        name: v.string(),
+        intakeDate: v.string(), // YYYY-MM-DD; the browser counts the days
+        url: v.string(),
+        photoUrl: v.optional(v.string()),
+        breed: v.optional(v.string()),
+        sex: v.optional(v.string()),
+        jobId: v.optional(v.id("jobs")),
+      }),
+    ),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index("by_normalizedUrl", ["normalizedUrl"]),
 });

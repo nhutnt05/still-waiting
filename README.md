@@ -27,6 +27,12 @@ Every shelter has dogs that wait for months or years, usually not because of the
 
 A daily job rechecks each listing, so a dog that gets adopted shows a ribbon instead of a counter.
 
+### Who has waited longest at your shelter?
+
+Paste a **whole shelter's** adoptable-dogs page (its own website or its Shelterluv page). Still Waiting finds the shelter's Shelterluv list, ranks every dog by the intake date on that list, and the **three who have waited longest introduce themselves** through the same checked pipeline. Anyone further down the list gets an **Introduce** button. Try it on [Asheville Humane Society's dogs page](https://www.ashevillehumane.org/adopt/dogs-adopt/): 48 dogs, and the one at the top has been there since November 2025.
+
+The ranking is plain code ([`convex/lib/shelterScan.ts`](convex/lib/shelterScan.ts)). Finding the list tries the URL itself, then the page's HTML (the standard Shelterluv embed snippet), then Firecrawl's rendered HTML for sites that load the embed with JavaScript ([`convex/ingest/shelterScan.ts`](convex/ingest/shelterScan.ts), [`convex/scans.ts`](convex/scans.ts), [`src/routes/Shelter.tsx`](src/routes/Shelter.tsx)).
+
 ## How it works
 
 ```
@@ -101,7 +107,7 @@ Every partner below is called by a real code path; nothing is installed for show
 | Partner | What it does here | Files |
 |---|---|---|
 | **Convex** | The whole backend: database, durable ingest workflow, realtime pipeline and reactions, file storage for photos, HTTP actions, crons, rate limits, typed env. | [`convex/schema.ts`](convex/schema.ts), [`convex/ingest/workflow.ts`](convex/ingest/workflow.ts), [`convex/convex.config.ts`](convex/convex.config.ts) |
-| **Firecrawl** | Reads every pasted adoption page: one `scrape` call returns markdown plus a JSON extraction of name, photo, facts and the staff's notes. The verifier only trusts notes it can find in that markdown. | [`convex/ingest/firecrawl.ts`](convex/ingest/firecrawl.ts), [`convex/ingest/fetch.ts`](convex/ingest/fetch.ts) |
+| **Firecrawl** | Reads every pasted adoption page: one `scrape` call returns markdown plus a JSON extraction of name, photo, facts and the staff's notes. The verifier only trusts notes it can find in that markdown. For a whole-shelter scan, a `rawHtml` scrape finds the Shelterluv embed on sites that load it with JavaScript. | [`convex/ingest/firecrawl.ts`](convex/ingest/firecrawl.ts), [`convex/ingest/fetch.ts`](convex/ingest/fetch.ts) |
 | **Anchor Browser** | The fallback when Firecrawl errors, hits a bot wall or finds no notes: Web Unlocker renders the page in a real browser, and the pipeline shows "Trying a real browser…". | [`convex/ingest/anchor.ts`](convex/ingest/anchor.ts) |
 | **Photon** | An iMessage bot on the `@photon-ai/convex` component. Text it a shelter link and it replies with the dog's card; ❤️ or "I could foster" in the group updates the card's counts on the web; "dog of the day on" subscribes the chat to a daily dog. | [`convex/photon/inbound.ts`](convex/photon/inbound.ts), [`convex/photon/send.ts`](convex/photon/send.ts), [`convex/photon/dogOfTheDay.ts`](convex/photon/dogOfTheDay.ts), [`convex/lib/photonRoute.ts`](convex/lib/photonRoute.ts) |
 | **Sentry** | Errors from Convex actions (`@sentry/node`) and the browser (`@sentry/react`, loaded after the page is idle). Every collection option is off and events are scrubbed of phone- or email-shaped text before sending. | [`convex/lib/sentry.ts`](convex/lib/sentry.ts), [`convex/lib/scrub.ts`](convex/lib/scrub.ts), [`src/sentry.ts`](src/sentry.ts) |
@@ -127,7 +133,7 @@ The writer calls Claude (`claude-opus-5-5`) through the Anthropic SDK ([`convex/
 | File storage for dog photos | [`convex/media.ts`](convex/media.ts) |
 | Typed environment variables (`defineApp({ env })`) | [`convex/convex.config.ts`](convex/convex.config.ts) |
 | Anonymous sessions (`convex-helpers`), with actor ids hashed by a server secret | [`src/main.tsx`](src/main.tsx), [`convex/lib/actor.ts`](convex/lib/actor.ts) |
-| Tests with `convex-test`: 208 tests in 15 files | [`tests/`](tests/) |
+| Tests with `convex-test`: 214 tests in 16 files | [`tests/`](tests/) |
 
 ## Run it locally
 
@@ -158,7 +164,7 @@ Then load six real long-stay dogs and run the checks:
 ```bash
 npx convex run seed:run   # runs six real listings through the full pipeline
 npm run typecheck
-npm test                  # 208 tests, no network
+npm test                  # 214 tests, no network
 npx tsx scripts/eval.ts   # optional: the 30-listing eval (calls the LLM)
 ```
 
@@ -175,6 +181,7 @@ To deploy: `npx convex deploy`, and on Vercel set the build command to `npx conv
 ## What it can't do yet
 
 - **No shelter-side login.** Staff can't edit an intro, mark a dog adopted, or remove a card themselves yet; the daily recheck of the listing is the only way a card changes.
+- **Shelter scans need Shelterluv.** The ranking reads the shelter's public Shelterluv list; shelters on other systems (Petfinder, RescueGroups, their own database) can't be ranked yet, only pasted one dog at a time.
 - **Tested on US shelters, mostly Shelterluv.** All 20 eval listings are Shelterluv pages from 9 shelters. Other sites go through the generic path and may have no day counter.
 - **English only.** The fact parser and the verifier's topic rules are English keyword families.
 - **The check is keyword-based.** It catches contradictions on the topics it knows (kids, cats, dogs, house-training, energy, health, age, weight). A false claim on a topic outside those families is only caught when its quote doesn't match.

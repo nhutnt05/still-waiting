@@ -79,3 +79,13 @@ export async function scrapeWithFirecrawl(url: string, apiKey: string): Promise<
     httpStatus: doc.metadata?.statusCode,
   };
 }
+
+/**
+ * Rendered HTML only, no JSON extraction: enough to find the Shelterluv embed on a shelter's own
+ * website. Same v2 `scrape` call as above with `formats: ["rawHtml"]`.
+ */
+export async function scrapeRawHtml(url: string, apiKey: string): Promise<string> {
+  const fc = new Firecrawl({ apiKey });
+  const doc = await fc.scrape(url, { formats: ["rawHtml"], timeout: 30_000 });
+  return doc.rawHtml ?? "";
+}

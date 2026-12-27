@@ -8,6 +8,9 @@ export const rateLimiter = new RateLimiter(components.rateLimiter, {
   // New URLs: 5 per hour per actor (salted session hash), 60 per hour across everyone.
   submitUrlPerActor: { kind: "token bucket", rate: 5, period: HOUR, capacity: 5 },
   submitUrlGlobal: { kind: "fixed window", rate: 60, period: HOUR },
+  // Whole-shelter scans: 3 per hour per actor, 30 per hour across everyone.
+  scanPerActor: { kind: "token bucket", rate: 3, period: HOUR, capacity: 3 },
+  scanGlobal: { kind: "fixed window", rate: 30, period: HOUR },
   // LLM cost cap: 120 intros per day for the whole app.
   llmWrite: { kind: "fixed window", rate: 120, period: DAY },
   // Hearts / "I'd foster" taps: 30 per minute per actor.
