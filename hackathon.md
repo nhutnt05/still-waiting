@@ -214,3 +214,7 @@ Society, Zackie has waited 401 days" with his photo and the ranked total, then o
 share text is pure and tested, and day counts use the same math as the page; 216 tests pass
 (`convex/lib/og.ts`, `convex/http.ts`, `convex/scans.ts`, `src/routes/Shelter.tsx`,
 `src/components/ShareButton.tsx`, `tests/shelterScan.test.ts`).
+
+### 2026-12-27 - demo video v2 published
+The 95-second demo that opens with the shelter scan is up: https://youtu.be/WIZpl250GhQ (linked from
+the README, `docs/DEMO_SCRIPT.md`). The gallery entry now uses it and the ranked-list cover.

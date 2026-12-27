@@ -23,6 +23,8 @@ Version 1 (75 s, published at https://youtu.be/FV4O32NXII0) is kept below. Versi
 
 **Word count:** about 175 words for 90 s, a calm pace. If it runs long, cut the paw tap (52–62 s) first, then the 7–12 s shelter-site scroll.
 
+**Published:** https://youtu.be/WIZpl250GhQ
+
 **Recorded 27/12** as `still-waiting-demo-v2.mp4` (95 s, 1080p, burned-in captions, Windows TTS voice). The shelter's own website showed a blank Shelterluv widget that day, so scene 2 shows a montage of the list's photos instead of the site.
 
 **Fallbacks:** if Bella has been adopted and her page is gone, use the Comet strike from v1. If the shelter page has changed, scan any other Shelterluv shelter's dogs page and use whichever top-three card shows a strike.
