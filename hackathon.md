@@ -200,3 +200,9 @@ about a minute. New `shelterScans` table, scan rate limits, `/shelter/:scanId` p
 section; 214 tests pass (`convex/lib/shelterScan.ts`, `convex/ingest/shelterScan.ts`,
 `convex/scans.ts`, `src/routes/Shelter.tsx`, `src/components/ShelterScanBox.tsx`,
 `tests/shelterScan.test.ts`).
+
+### 2026-12-27 - shelter scan live on prod
+First prod scan of Asheville Humane Society: ranked in 3 s, three checked intros in 43 s (one of
+Bella's five sentences removed, its quote isn't in the notes). New 90-second demo script that opens
+with the scan, and a gallery cover taken from the ranked page (`docs/DEMO_SCRIPT.md`,
+`docs/cover_shelter.jpg`).

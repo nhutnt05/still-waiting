@@ -1,4 +1,33 @@
-# Demo video — 75 seconds (docs/05 §3)
+# Demo video v2: 90 seconds, leading with the shelter scan
+
+Version 1 (75 s, published at https://youtu.be/FV4O32NXII0) is kept below. Version 2 opens with what only Still Waiting does: paste a shelter's page and see who has waited longest. Same recording setup as v1: 1080p, browser zoom 125 %, big cursor, notifications off, clean profile, burned-in captions.
+
+**Before recording**
+- The Asheville scan already exists on prod: `/shelter/k575pvv9pts3vdqn594pvf24ds8mwnx0`. Clicking the **Asheville Humane Society** chip within 6 hours of the last scan reuses it (ranked in about 3 s). After 6 hours it scans again (about 3 s to rank, about 45 s for the top three intros). The three dogs' cards already exist, so their intros stay the same either way.
+- **Zackie** `/d/zackie-401d-vzb8`: 6 sentences, nothing removed, a clean example of paw marks.
+- **Bella** `/d/bella-263d-ug6b`: 1 of 5 sentences removed ("My biggest dilemma is deciding whether I want chicken or peanut butter treats after dinner." The quoted words aren't in the shelter notes). This is the strike shot.
+- Say the day count shown on screen. Zackie is at 401 days on 27/12 and adds one each day.
+- Phone: the iMessage group with the bot, as in v1. Send Bella's card once before recording.
+
+| Time | Picture | Voice-over / caption |
+|---|---|---|
+| 0–7 s | Cold open: Zackie's card. The kennel tag counter ticks up and lands on today's number. Slow push-in on the photo. | "Zackie has been waiting **401 days** for a home." _(say the number on screen)_ |
+| 7–12 s | Hard cut to the Asheville Humane Society dogs page: a wall of 48 dogs. Slow scroll. | "He's one of forty-eight dogs at his shelter. Nobody scrolls that far." |
+| 12–22 s | Still Waiting home page, the "Who has waited longest at your shelter?" box. Paste the Asheville page, or click the chip, and press **Find who's waited longest**. The scanning steps appear. | "So paste the shelter's page. Still Waiting reads its whole list and ranks every dog by the day they arrived." |
+| 22–35 s | The ranked page: the heading "these dogs have waited longest", the line "Together, the 12 below have waited 2,275 days". The counters on the top three tick up. Scroll to the list from 4 to 12. | "Here is who's been forgotten longest. Together, these twelve have waited over two thousand days. The three at the top get to introduce themselves." |
+| 35–52 s | Click **Read Bella's checked intro**. The sentences appear; the last one is struck in red with its reason. Hold on the reason for 2 s. | "An AI writes in the dog's voice. Then plain code checks every sentence against the shelter's own notes. This one isn't in the notes, so it's removed. The dog can't lie about itself." |
+| 52–62 s | Tap a paw mark next to a kept sentence; the popover shows the exact shelter line. | "Every sentence that stays carries a paw. Tap it to see the shelter's own words behind it." |
+| 62–77 s | Split screen: phone sends Bella's card into the group, the bot replies, a friend taps ❤️; the heart count goes up live on the laptop. | "Long-stay dogs get found when a friend shares them. Send the card to your group chat, a friend hearts it, and it updates live everywhere." |
+| 77–85 s | `/proof`: the headline numbers. | "Tested on thirty listings: twenty-three sentences removed, zero unsupported claims shipped." |
+| 85–90 s | End card: app name, `nhutnt05-still-waiting.vercel.app`, logos Convex, Firecrawl, Anchor Browser, Photon, Sentry. | "Still Waiting. Paste your shelter. Built on Convex." |
+
+**Word count:** about 175 words for 90 s, a calm pace. If it runs long, cut the paw tap (52–62 s) first, then the 7–12 s shelter-site scroll.
+
+**Fallbacks:** if Bella has been adopted and her page is gone, use the Comet strike from v1. If the shelter page has changed, scan any other Shelterluv shelter's dogs page and use whichever top-three card shows a strike.
+
+---
+
+# Demo video v1 — 75 seconds (docs/05 §3)
 
 Record at 1080p, browser zoom 125 %, big cursor, notifications off, a clean browser profile. Add burned-in captions (the voice-over lines below). Upload to YouTube as unlisted and put the link in the README and the submission form.
 
