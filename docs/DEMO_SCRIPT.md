@@ -12,7 +12,7 @@ Version 1 (75 s, published at https://youtu.be/FV4O32NXII0) is kept below. Versi
 | Time | Picture | Voice-over / caption |
 |---|---|---|
 | 0–7 s | Cold open: Zackie's card. The kennel tag counter ticks up and lands on today's number. Slow push-in on the photo. | "Zackie has been waiting **401 days** for a home." _(say the number on screen)_ |
-| 7–12 s | Hard cut to the Asheville Humane Society dogs page: a wall of 48 dogs. Slow scroll. | "He's one of forty-eight dogs at his shelter. Nobody scrolls that far." |
+| 7–12 s | Hard cut to a wall of all 48 dogs on Asheville Humane Society's Shelterluv list (their own photos, from the same list the scan reads). Slow scroll. | "He's one of forty-eight dogs on his shelter's list. Nobody scrolls that far." |
 | 12–22 s | Still Waiting home page, the "Who has waited longest at your shelter?" box. Paste the Asheville page, or click the chip, and press **Find who's waited longest**. The scanning steps appear. | "So paste the shelter's page. Still Waiting reads its whole list and ranks every dog by the day they arrived." |
 | 22–35 s | The ranked page: the heading "these dogs have waited longest", the line "Together, the 12 below have waited 2,275 days". The counters on the top three tick up. Scroll to the list from 4 to 12. | "Here is who's been forgotten longest. Together, these twelve have waited over two thousand days. The three at the top get to introduce themselves." |
 | 35–52 s | Click **Read Bella's checked intro**. The sentences appear; the last one is struck in red with its reason. Hold on the reason for 2 s. | "An AI writes in the dog's voice. Then plain code checks every sentence against the shelter's own notes. This one isn't in the notes, so it's removed. The dog can't lie about itself." |
@@ -22,6 +22,8 @@ Version 1 (75 s, published at https://youtu.be/FV4O32NXII0) is kept below. Versi
 | 85–90 s | End card: app name, `nhutnt05-still-waiting.vercel.app`, logos Convex, Firecrawl, Anchor Browser, Photon, Sentry. | "Still Waiting. Paste your shelter. Built on Convex." |
 
 **Word count:** about 175 words for 90 s, a calm pace. If it runs long, cut the paw tap (52–62 s) first, then the 7–12 s shelter-site scroll.
+
+**Recorded 27/12** as `still-waiting-demo-v2.mp4` (95 s, 1080p, burned-in captions, Windows TTS voice). The shelter's own website showed a blank Shelterluv widget that day, so scene 2 shows a montage of the list's photos instead of the site.
 
 **Fallbacks:** if Bella has been adopted and her page is gone, use the Comet strike from v1. If the shelter page has changed, scan any other Shelterluv shelter's dogs page and use whichever top-three card shows a strike.
 
