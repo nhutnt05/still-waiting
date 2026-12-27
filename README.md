@@ -29,9 +29,9 @@ A daily job rechecks each listing, so a dog that gets adopted shows a ribbon ins
 
 ### Who has waited longest at your shelter?
 
-Paste a **whole shelter's** adoptable-dogs page (its own website or its Shelterluv page). Still Waiting finds the shelter's Shelterluv list, ranks every dog by the intake date on that list, and the **three who have waited longest introduce themselves** through the same checked pipeline. Anyone further down the list gets an **Introduce** button. Try it on [Asheville Humane Society's dogs page](https://www.ashevillehumane.org/adopt/dogs-adopt/): 48 dogs, and the one at the top has been there since November 2025.
+Paste a **whole shelter's** adoptable-dogs page (its own website or its Shelterluv page). Still Waiting finds the shelter's Shelterluv list, ranks every dog by the intake date on that list, and the **three who have waited longest introduce themselves** through the same checked pipeline. Anyone further down the list gets an **Introduce** button, and **Share this list** gives a link that unfurls as "At Asheville Humane Society, Zackie has waited 401 days" with his photo. Try it on [Asheville Humane Society's dogs page](https://www.ashevillehumane.org/adopt/dogs-adopt/): 48 dogs, and the one at the top has been there since November 2025.
 
-The ranking is plain code ([`convex/lib/shelterScan.ts`](convex/lib/shelterScan.ts)). Finding the list tries the URL itself, then the page's HTML (the standard Shelterluv embed snippet), then Firecrawl's rendered HTML for sites that load the embed with JavaScript ([`convex/ingest/shelterScan.ts`](convex/ingest/shelterScan.ts), [`convex/scans.ts`](convex/scans.ts), [`src/routes/Shelter.tsx`](src/routes/Shelter.tsx)).
+The ranking is plain code ([`convex/lib/shelterScan.ts`](convex/lib/shelterScan.ts)). Finding the list tries the URL itself, then the page's HTML (the standard Shelterluv embed snippet), then Firecrawl's rendered HTML for sites that load the embed with JavaScript ([`convex/ingest/shelterScan.ts`](convex/ingest/shelterScan.ts), [`convex/scans.ts`](convex/scans.ts), [`src/routes/Shelter.tsx`](src/routes/Shelter.tsx)). The share page is a Convex HTTP route, `GET /shelter-og/:scanId` in [`convex/http.ts`](convex/http.ts).
 
 ## How it works
 
@@ -133,7 +133,7 @@ The writer calls Claude (`claude-opus-5-5`) through the Anthropic SDK ([`convex/
 | File storage for dog photos | [`convex/media.ts`](convex/media.ts) |
 | Typed environment variables (`defineApp({ env })`) | [`convex/convex.config.ts`](convex/convex.config.ts) |
 | Anonymous sessions (`convex-helpers`), with actor ids hashed by a server secret | [`src/main.tsx`](src/main.tsx), [`convex/lib/actor.ts`](convex/lib/actor.ts) |
-| Tests with `convex-test`: 214 tests in 16 files | [`tests/`](tests/) |
+| Tests with `convex-test`: 216 tests in 16 files | [`tests/`](tests/) |
 
 ## Run it locally
 
@@ -164,7 +164,7 @@ Then load six real long-stay dogs and run the checks:
 ```bash
 npx convex run seed:run   # runs six real listings through the full pipeline
 npm run typecheck
-npm test                  # 214 tests, no network
+npm test                  # 216 tests, no network
 npx tsx scripts/eval.ts   # optional: the 30-listing eval (calls the LLM)
 ```
 

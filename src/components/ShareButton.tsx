@@ -5,6 +5,11 @@ import { useState } from "react";
 
 import { SITE } from "@/lib/site";
 
+/** A shelter's ranked list, via its OpenGraph page (convex/http.ts /shelter-og/:scanId). */
+export function shelterShareUrl(scanId: string): string {
+  return SITE ? `${SITE}/shelter-og/${encodeURIComponent(scanId)}` : `${window.location.origin}/shelter/${encodeURIComponent(scanId)}`;
+}
+
 export function shareUrlFor(slug: string): string {
   return SITE ? `${SITE}/og/${encodeURIComponent(slug)}` : `${window.location.origin}/d/${encodeURIComponent(slug)}`;
 }
@@ -20,27 +25,31 @@ export async function copyText(text: string): Promise<boolean> {
 
 export function ShareButton({
   slug,
+  url,
   title,
+  label = "Share",
   className = "",
   compact = false,
 }: {
-  slug: string;
+  slug?: string;
+  url?: string; // overrides the dog link built from slug
   title: string;
+  label?: string;
   className?: string;
   compact?: boolean; // icon only below 480px
 }) {
   const [copied, setCopied] = useState(false);
   async function onShare() {
-    const url = shareUrlFor(slug);
+    const link = url ?? shareUrlFor(slug ?? "");
     if (navigator.share) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, url: link });
         return;
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
       }
     }
-    if (await copyText(url)) {
+    if (await copyText(link)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
@@ -53,7 +62,7 @@ export function ShareButton({
     >
       {copied ? <Check size={16} strokeWidth={2} aria-hidden /> : <Share2 size={16} strokeWidth={1.75} aria-hidden />}
       <span aria-live="polite" className={compact ? "sr-only sm:not-sr-only" : ""}>
-        {copied ? "Link copied" : "Share"}
+        {copied ? "Link copied" : label}
       </span>
     </button>
   );

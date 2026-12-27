@@ -206,3 +206,11 @@ First prod scan of Asheville Humane Society: ranked in 3 s, three checked intros
 Bella's five sentences removed, its quote isn't in the notes). New 90-second demo script that opens
 with the scan, and a gallery cover taken from the ranked page (`docs/DEMO_SCRIPT.md`,
 `docs/cover_shelter.jpg`).
+
+### 2026-12-27 - share a shelter's list
+A shelter's ranked list now has **Share this list**. The link is a Convex HTTP route
+(`GET /shelter-og/:scanId`) that unfurls in iMessage and social apps as "At Asheville Humane
+Society, Zackie has waited 401 days" with his photo and the ranked total, then opens the list. The
+share text is pure and tested, and day counts use the same math as the page; 216 tests pass
+(`convex/lib/og.ts`, `convex/http.ts`, `convex/scans.ts`, `src/routes/Shelter.tsx`,
+`src/components/ShareButton.tsx`, `tests/shelterScan.test.ts`).

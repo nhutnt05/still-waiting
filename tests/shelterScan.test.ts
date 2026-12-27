@@ -7,6 +7,7 @@ import schema from "../convex/schema";
 import { modules } from "../convex/test.setup";
 import { api } from "../convex/_generated/api";
 import { findShelterluvRefs, rankDogs, shelterIdFromUrl } from "../convex/lib/shelterScan";
+import { shelterShareText } from "../convex/lib/og";
 
 const mocks = vi.hoisted(() => ({ rawHtml: vi.fn(), scrape: vi.fn(), writeDraft: vi.fn() }));
 
@@ -144,6 +145,26 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+describe("shelter share text", () => {
+  test("leads with the longest wait and totals only real day counts", () => {
+    const out = shelterShareText("Asheville Humane Society", 48, [
+      { name: "Zackie", days: 401 },
+      { name: "Bella", days: 263 },
+      { name: "Nodate", days: null },
+    ]);
+    expect(out.title).toBe("At Asheville Humane Society, Zackie has waited 401 days · Still Waiting");
+    expect(out.description).toBe(
+      "48 dogs are listed. Together, the 2 who've waited longest have waited 664 days. Meet them, in their own words, checked against the shelter's notes.",
+    );
+  });
+
+  test("never invents a number when no dog has a date", () => {
+    const out = shelterShareText(null, null, [{ name: "Pip", days: null }]);
+    expect(out.title).toBe("The dogs who've waited longest at this shelter · Still Waiting");
+    expect(out.description).not.toMatch(/\d/);
+  });
+});
+
 describe("scans", () => {
   test("a shelter's own site is read with Firecrawl, ranked, and the top three get intros", async () => {
     const t = setup();
@@ -159,6 +180,14 @@ describe("scans", () => {
     expect(scan?.dogs.slice(0, 3).every((d) => d.step === "ready" && d.slug)).toBe(true);
     expect(scan?.dogs[3].jobId).toBeNull();
     expect(mocks.rawHtml).toHaveBeenCalledTimes(1);
+
+    // The share link unfurls with the longest wait and sends people on to the list.
+    const og = await t.fetch(`/shelter-og/${scanId}`, { method: "GET" });
+    expect(og.status).toBe(200);
+    const html = await og.text();
+    expect(html).toMatch(/og:title" content="At Test Shelter, Old Gus has waited [\d,]+ days/);
+    expect(html).toContain(`/shelter/${scanId}`);
+    expect((await t.fetch("/shelter-og/not-a-scan", { method: "GET", redirect: "manual" })).status).toBe(302);
 
     // The same page again within hours reuses the scan.
     expect((await t.mutation(api.scans.start, { url: "https://shelter.example/adopt/" })).scanId).toBe(scanId);

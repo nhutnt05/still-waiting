@@ -10,6 +10,7 @@ import type { Id } from "../../convex/_generated/dataModel";
 import { daysWaiting } from "../../convex/lib/days";
 import { DogPhoto } from "@/components/KennelCard";
 import { KennelTag } from "@/components/KennelTag";
+import { ShareButton, shelterShareUrl } from "@/components/ShareButton";
 import { errorText } from "@/lib/errors";
 import { formatSince } from "@/lib/tilt";
 import { useNow } from "@/lib/useNow";
@@ -99,6 +100,13 @@ function Ranked({ scan }: { scan: ScanView }) {
           Ranked by the intake date on the shelter's own Shelterluv list. The three at the top introduce themselves,
           and every sentence is checked against the shelter's notes before it's shown.
         </p>
+        <div className="mt-6">
+          <ShareButton
+            url={shelterShareUrl(scan._id)}
+            title={longest ? `At ${shelter}, ${longest.name} has waited longest` : `The dogs who've waited longest at ${shelter}`}
+            label="Share this list"
+          />
+        </div>
       </section>
 
       <section className="cork py-12 md:py-16" aria-label="The three longest waits">

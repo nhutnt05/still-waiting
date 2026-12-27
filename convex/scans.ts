@@ -4,7 +4,7 @@
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import { env, internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
+import { env, internalMutation, internalQuery, mutation, query, type MutationCtx } from "./_generated/server";
 import { startSubmission } from "./dogs";
 import { hashActor } from "./lib/actor";
 import { normalizeUrl } from "./lib/normalize";
@@ -163,6 +163,21 @@ export const get = query({
       shelterName: scan.shelterName ?? null,
       totalDogs: scan.totalDogs ?? null,
       dogs,
+    };
+  },
+});
+
+/** The share page (convex/http.ts GET /shelter-og/:scanId): a ready scan's name, count and ranking. */
+export const ogById = internalQuery({
+  args: { scanId: v.string() },
+  handler: async (ctx, { scanId }) => {
+    const id = ctx.db.normalizeId("shelterScans", scanId);
+    const scan = id ? await ctx.db.get("shelterScans", id) : null;
+    if (!scan || scan.status !== "ready") return null;
+    return {
+      shelterName: scan.shelterName ?? null,
+      totalDogs: scan.totalDogs ?? null,
+      dogs: scan.dogs.map((d) => ({ name: d.name, intakeDate: d.intakeDate, photoUrl: d.photoUrl ?? null })),
     };
   },
 });
